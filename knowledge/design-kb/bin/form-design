@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""form-design CLI：把设计知识库变成 Agent 可以直接调用的命令。
+
+用法:
+  form-design ask "海报字体怎么选"
+  form-design list styles|effects|recipes|audit|topics
+  form-design style editorial
+  form-design effect parallax
+  form-design recipe --scene 招生海报
+  form-design audit --json
+  form-design mcp            # 启动 MCP stdio 服务
+
+所有输出都是 JSON（--pretty 可读性更好），方便 Agent 直接解析。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+if ROOT.name == "bin":
+    ROOT = ROOT.parent
+KB = ROOT / "knowledge"
+
+
+def load(name: str):
+    path = KB / f"{name}.json"
+    if not path.exists():
+        raise SystemExit(f"缺少知识文件：{path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _norm(text: str) -> str:
+    return "".join(str(text).lower().split())
+
+
+def _match(query: str, haystack: str) -> bool:
+    q, h = _norm(query), _norm(haystack)
+    if not q:
+        return True
+    if q in h:
+        return True
+    # 中文按 2 字滑窗，英文按整词
+    tokens = [q[i:i + 2] for i in range(len(q) - 1)] if len(q) > 1 else [q]
+    return any(t in h for t in tokens if len(t) > 1)
+
+
+def search(query: str, limit: int = 8) -> dict:
+    """跨知识库检索：规则、风格、效果、配方都会被检索。"""
+    results: list[dict] = []
+    topics = []
+    for name in ("typography", "color", "layout"):
+        for t in load(name).get("topics", []):
+            topics.append(t)
+    for t in topics:
+        blob = " ".join([t.get("title", ""), t.get("summary", ""), " ".join(t.get("rules", [])),
+                         " ".join(t.get("keywords", []))])
+        if _match(query, blob):
+            results.append({"type": "rule", "score": 3, "id": t["id"], "title": t["title"],
+                            "summary": t.get("summary", ""), "rules": t.get("rules", []),
+                            "checks": t.get("checks", [])})
+
+    for s in load("styles").get("styles", []):
+        blob = " ".join([s["name"], s.get("look", ""), s.get("feel", ""), s.get("use", ""),
+                         " ".join(s.get("keywords", []))])
+        if _match(query, blob):
+            results.append({"type": "style", "score": 3, "id": s["id"], "title": s["name"],
+                            "look": s.get("look"), "feel": s.get("feel"), "use": s.get("use"),
+                            "avoid": s.get("avoid"), "color": s.get("color"),
+                            "typography": s.get("typography"), "pitfalls": s.get("pitfalls")})
+
+    for e in load("effects").get("effects", []):
+        blob = " ".join([e["name"], e.get("what", ""), " ".join(e.get("keywords", []))])
+        if _match(query, blob):
+            results.append({"type": "effect", "score": 2, "id": e["id"], "title": e["name"],
+                            "what": e.get("what"), "how": e.get("how"), "when": e.get("when"),
+                            "avoid": e.get("avoid"), "cost": e.get("cost")})
+
+    for r in load("recipes").get("recipes", []):
+        blob = " ".join([r["scene"], r.get("style", ""), " ".join(r.get("keywords", []))])
+        if _match(query, blob):
+            results.append({"type": "recipe", "score": 4, "id": r["id"], "title": r["scene"],
+                            "style": r.get("style"), "output": r.get("output"),
+                            "rules": r.get("rules"), "copy_limit": r.get("copy_limit")})
+
+    results.sort(key=lambda x: (-x["score"], x["title"]))
+    return {"query": query, "count": len(results), "results": results[:limit]}
+
+
+def audit() -> dict:
+    groups = load("audit").get("groups", [])
+    items = [i for g in groups for i in g.get("items", [])]
+    return {"total": len(items), "groups": groups,
+            "tip": "逐条检查，任何一条不通过就先改这一条，不要同时改多处。"}
+
+
+def style_detail(name: str) -> dict:
+    for s in load("styles").get("styles", []):
+        if name and (_match(name, s["name"]) or name == s["id"]):
+            return {"style": s}
+    return {"error": f"没有找到风格「{name}」", "available": [s["name"] for s in load("styles")["styles"]]}
+
+
+def effect_detail(name: str) -> dict:
+    for e in load("effects").get("effects", []):
+        if name and (_match(name, e["name"]) or name == e["id"]):
+            return {"effect": e}
+    return {"error": f"没有找到效果「{name}」", "available": [e["name"] for e in load("effects")["effects"]]}
+
+
+def recipe_for(scene: str) -> dict:
+    hits = [r for r in load("recipes")["recipes"] if _match(scene, " ".join([r["scene"], " ".join(r.get("keywords", []))]))]
+    return {"scene": scene, "count": len(hits), "recipes": hits}
+
+
+def emit(data: dict, pretty: bool = False) -> None:
+    print(json.dumps(data, ensure_ascii=False, indent=2 if pretty else None))
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="form-design", description="FORM 设计知识库 CLI")
+    ap.add_argument("--pretty", action="store_true", help="格式化输出")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_ask = sub.add_parser("ask", help="用大白话问设计问题")
+    p_ask.add_argument("question")
+    p_ask.add_argument("--limit", type=int, default=8)
+
+    sub.add_parser("list", help="列出可检索的主题").add_argument("what",
+                    choices=["styles", "effects", "recipes", "audit", "topics"])
+
+    p_style = sub.add_parser("style", help="查看某一种视觉风格")
+    p_style.add_argument("name")
+
+    p_effect = sub.add_parser("effect", help="查看某一种视觉效果")
+    p_effect.add_argument("name")
+
+    p_recipe = sub.add_parser("recipe", help="按场景取配方")
+    p_recipe.add_argument("--scene", required=True)
+
+    sub.add_parser("audit", help="输出交付前检查清单")
+    sub.add_parser("mcp", help="启动 MCP stdio 服务")
+    sub.add_parser("handbook", help="输出 Agent 接入手册（Markdown）")
+
+    args = ap.parse_args(argv)
+    pretty = args.pretty
+
+    if args.cmd == "ask":
+        emit(search(args.question, args.limit), pretty)
+    elif args.cmd == "list":
+        if args.what == "styles":
+            emit({"styles": [{"id": s["id"], "name": s["name"], "use": s.get("use")} for s in load("styles")["styles"]]}, pretty)
+        elif args.what == "effects":
+            emit({"effects": [{"id": e["id"], "name": e["name"], "when": e.get("when")} for e in load("effects")["effects"]]}, pretty)
+        elif args.what == "recipes":
+            emit({"recipes": [{"id": r["id"], "scene": r["scene"], "style": r.get("style")} for r in load("recipes")["recipes"]]}, pretty)
+        elif args.what == "audit":
+            emit(audit(), pretty)
+        else:
+            topics = []
+            for name in ("typography", "color", "layout"):
+                topics += [{"id": t["id"], "title": t["title"]} for t in load(name)["topics"]]
+            emit({"topics": topics}, pretty)
+    elif args.cmd == "style":
+        emit(style_detail(args.name), pretty)
+    elif args.cmd == "effect":
+        emit(effect_detail(args.name), pretty)
+    elif args.cmd == "recipe":
+        emit(recipe_for(args.scene), pretty)
+    elif args.cmd == "audit":
+        emit(audit(), pretty)
+    elif args.cmd == "handbook":
+        path = ROOT / "AGENT-HANDBOOK.md"
+        sys.stdout.write(path.read_text(encoding="utf-8") if path.exists() else "缺少 AGENT-HANDBOOK.md")
+    elif args.cmd == "mcp":
+        os.execv(sys.executable, [sys.executable, str(ROOT / "mcp_server.py")])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

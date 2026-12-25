@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "updated": "2026-12-25",
+  "effects": [
+    {"id":"scroll-reveal","name":"滚动揭示","what":"元素进入视口时淡入并上移","how":"IntersectionObserver + transform/opacity，位移 16–24px，时长 500–700ms","when":"内容型长页、作品集","avoid":"首屏关键信息（会延迟出现）","cost":"低","keywords":["滚动","渐入","淡入","reveal","scroll"]},
+    {"id":"parallax","name":"视差","what":"背景与前景以不同速度移动","how":"背景 translateY 为滚动的 0.2–0.4 倍，用 will-change 提升到合成层","when":"品牌首页、大图叙事","avoid":"文字密集页面（会晕）","cost":"中","keywords":["视差","parallax","背景"]},
+    {"id":"sticky-stack","name":"粘性堆叠","what":"卡片滚动时依次吸附并覆盖前一张","how":"position: sticky + 依次递减的 top 值 + 轻微缩放","when":"分步骤说明、功能对比","avoid":"超过 6 张卡片","cost":"低","keywords":["吸附","堆叠","sticky","stack"]},
+    {"id":"horizontal-pan","name":"横向平移","what":"滚动转为横向移动的内容带","how":"sticky 容器 + 根据滚动进度计算 translateX","when":"作品集、时间线","avoid":"手机端（手势冲突）","cost":"中","keywords":["横向","平移","横向滚动","horizontal"]},
+    {"id":"marquee","name":"跑马灯","what":"文字或图标无限横向循环","how":"两份内容拼接 + translateX 50% 循环，速度 20–40px/s","when":"合作伙伴、标语、氛围装饰","avoid":"正文与可点击内容","cost":"低","keywords":["跑马灯","marquee","滚动字幕"]},
+    {"id":"scrub","name":"滚动驱动动画（scrub）","what":"进度条、图片序列随滚动逐帧变化","how":"滚动进度映射到帧索引或 clip-path","when":"产品演示、数据故事","avoid":"低性能设备无降级","cost":"高","keywords":["scrub","序列帧","滚动驱动"]},
+    {"id":"spotlight","name":"聚光揭示","what":"鼠标位置形成光圈，露出底层内容","how":"radial-gradient 跟随指针 + mask","when":"AI 产品、技术品牌","avoid":"触屏设备（无 hover）","cost":"低","keywords":["聚光","spotlight","遮罩","mask"]},
+    {"id":"text-particles","name":"文字粒子","what":"文字被打散成点阵并重新聚合","how":"canvas 采样像素 + 缓动回归","when":"品牌开场、活动页","avoid":"需要立即可读的标题","cost":"高","keywords":["粒子","particles","文字动画"]},
+    {"id":"wipe-reveal","name":"擦除揭示","what":"内容像被擦出来一样出现","how":"clip-path inset 从 100% 到 0，配合 transform","when":"标题、图片切换","avoid":"同一屏用超过两次","cost":"低","keywords":["擦除","wipe","clip-path"]},
+    {"id":"scroll-float","name":"悬浮漂移","what":"装饰元素缓慢上下漂浮","how":"transform translateY 正弦运动，周期 6–10s","when":"背景装饰、插画元素","avoid":"文字区域","cost":"低","keywords":["漂浮","float","漂浮动画"]},
+    {"id":"page-scrub","name":"整页滚动驱动","what":"整页按滚动进度切换场景","how":"scroll-snap 或进度映射，配合淡入淡出","when":"产品故事、品牌片","avoid":"内容超过 6 屏","cost":"高","keywords":["整页","scroll-snap","场景切换"]},
+    {"id":"fan-carousel","name":"扇形轮播","what":"卡片呈扇形展开并旋转切换","how":"rotate + translate 计算扇形坐标","when":"精选案例、人物介绍","avoid":"移动端（空间不足）","cost":"中","keywords":["扇形","轮播","carousel","fan"]},
+    {"id":"hero-scrub","name":"首屏滚动变形","what":"首屏大标题随滚动放大、模糊或换色","how":"scroll 进度映射到 scale/blur/color","when":"品牌首页","avoid":"首屏有表单或按钮","cost":"中","keywords":["首屏","放大","模糊","hero"]},
+    {"id":"stagger","name":"逐项错落","what":"列表项依次延迟出现","how":"animation-delay 递增 60–90ms","when":"功能列表、卡片组","avoid":"超过 12 项（等太久）","cost":"低","keywords":["错落","依次","stagger","延迟"]},
+    {"id":"count-up","name":"数字滚动","what":"数字从 0 增长到目标值","how":"requestAnimationFrame + 缓动，时长 800–1200ms","when":"数据展示、成果页","avoid":"精确金额（会误导）","cost":"低","keywords":["数字","增长","count-up","统计"]},
+    {"id":"magnetic","name":"磁吸按钮","what":"按钮朝鼠标方向轻微偏移","how":"监听 pointermove，位移不超过 6px，回弹用弹性缓动","when":"转化按钮、创意站","avoid":"触屏与表单控件","cost":"低","keywords":["磁吸","magnetic","按钮"]},
+    {"id":"tilt","name":"3D 倾斜","what":"卡片随鼠标位置做轻微透视倾斜","how":"perspective + rotateX/Y，角度 ≤ 8deg","when":"作品卡片、产品卡","avoid":"文字密集卡片（会读不清）","cost":"中","keywords":["倾斜","tilt","3D 卡片"]},
+    {"id":"blur-in","name":"背景模糊转场","what":"切换内容时先模糊再清晰","how":"filter: blur 8px → 0，配合 opacity","when":"相册、作品集切换","avoid":"低端设备（模糊很贵）","cost":"高","keywords":["模糊","blur","转场"]},
+    {"id":"underline-draw","name":"下划线生长","what":"链接下划线从左向右画出","how":"背景渐变尺寸 0 → 100%，或 SVG path 长度动画","when":"文字链接、导航","avoid":"大面积使用","cost":"低","keywords":["下划线","underline","hover"]},
+    {"id":"cursor-follow","name":"跟随光标","what":"自定义光标或光标拖尾","how":"pointermove + 惯性插值","when":"创意站、作品集","avoid":"需要精确点击的界面","cost":"中","keywords":["光标","cursor","跟随"]},
+    {"id":"split-text","name":"文字逐字","what":"标题按字符依次出现","when":"品牌标题、开场","avoid":"长段落","cost":"低","keywords":["逐字","split text","打字"]},
+    {"id":"grain","name":"颗粒噪点","what":"全屏覆盖细微噪点纹理","how":"SVG feTurbulence 或半透明 PNG，透明度 4–8%","when":"复古、胶片、高级感","avoid":"文字密集区（会显脏）","cost":"低","keywords":["噪点","颗粒","grain","胶片"]},
+    {"id":"gradient-mesh","name":"渐变网格","what":"多色柔和渐变作为背景","how":"多层 radial-gradient 或 CSS mesh 渐变","when":"AI 产品、氛围页","avoid":"文字直接压在上面","cost":"低","keywords":["渐变","网格","mesh","背景"]}]
+}

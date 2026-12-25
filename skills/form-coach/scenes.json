@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "id": "zhaosheng",
+      "name": "招生海报",
+      "ask": "这张图是要发朋友圈、贴墙上，还是放公众号？",
+      "fields": [
+        {"key": "title", "label": "课程名", "required": true, "example": "寒假素描基础班"},
+        {"key": "time", "label": "开课时间", "required": true, "example": "2月3日开课，共12天"},
+        {"key": "phone", "label": "咨询电话", "required": true, "example": "138-0000-0000"},
+        {"key": "selling", "label": "一句话卖点", "required": false, "example": "12天从零基础到能画静物", "agent_can_write": true}
+      ],
+      "size": {"w": 1080, "h": 1440, "ratio": "3:4", "use": "朋友圈、打印张贴"},
+      "recipes": ["ink-paper", "night-gold"],
+      "hero": "大标题",
+      "min_font_px": 40,
+      "note": "家长第一眼要看到课程名，其次时间，最后电话。电话字号不能小于 40px。"
+    },
+    {
+      "id": "huodong",
+      "name": "活动物料",
+      "ask": "这场活动是在室内还是室外？大概来多少人？",
+      "fields": [
+        {"key": "title", "label": "活动名", "required": true, "example": "期末家长开放日"},
+        {"key": "time", "label": "时间地点", "required": true, "example": "1月18日 14:00 · 三楼报告厅"},
+        {"key": "join", "label": "报名方式", "required": true, "example": "扫码或电话报名"},
+        {"key": "selling", "label": "一句话亮点", "required": false, "example": "孩子现场展示本学期作品", "agent_can_write": true}
+      ],
+      "size": {"w": 1080, "h": 1440, "ratio": "3:4", "use": "群发、易拉宝"},
+      "recipes": ["warm-sun", "clay"],
+      "hero": "大色块",
+      "min_font_px": 36,
+      "note": "活动要热闹，但只能热闹一处：用一个大色块装活动名，其余信息退到下方。"
+    },
+    {
+      "id": "kecheng",
+      "name": "课程介绍",
+      "ask": "这个课程主要招几岁的孩子？",
+      "fields": [
+        {"key": "title", "label": "课程名", "required": true, "example": "少儿编程启蒙"},
+        {"key": "points", "label": "三个亮点", "required": true, "example": "小班制 / 项目式 / 可参加考级"},
+        {"key": "price", "label": "价格", "required": false, "example": "2980元 / 16课时"},
+        {"key": "phone", "label": "咨询电话", "required": true, "example": "138-0000-0000"}
+      ],
+      "size": {"w": 1080, "h": 1080, "ratio": "1:1", "use": "朋友圈九宫格、详情页配图"},
+      "recipes": ["mint-calm", "sky-blue"],
+      "hero": "三个亮点",
+      "min_font_px": 34,
+      "note": "三个亮点必须字号一致、间距一致，不能一大两小。价格可以不做主角。"
+    },
+    {
+      "id": "jieri",
+      "name": "节日祝福",
+      "ask": "是哪个节日？要署机构名还是老师个人名？",
+      "fields": [
+        {"key": "title", "label": "节日名", "required": true, "example": "元旦"},
+        {"key": "org", "label": "机构名", "required": false, "example": "XX艺术中心"},
+        {"key": "wish", "label": "一句话祝福", "required": false, "example": "新的一年，愿孩子每次落笔都更笃定", "agent_can_write": true}
+      ],
+      "size": {"w": 1080, "h": 1080, "ratio": "1:1", "use": "朋友圈、群发"},
+      "recipes": ["berry", "dawn"],
+      "hero": "节日名",
+      "min_font_px": 40,
+      "note": "节日祝福不要堆元素，一句话祝福 + 节日名就够。禁止生肖、灯笼、福字等春节符号，除非用户明确要求。"
+    },
+    {
+      "id": "gongzhonghao",
+      "name": "公众号头图",
+      "ask": "这篇推文讲什么？标题是什么？",
+      "fields": [
+        {"key": "title", "label": "主标题", "required": true, "example": "为什么孩子学画要先学看"},
+        {"key": "subtitle", "label": "副标题", "required": false, "example": "从临摹到观察的三步", "agent_can_write": true}
+      ],
+      "size": {"w": 1080, "h": 460, "ratio": "2.35:1", "use": "公众号首图、知乎封面"},
+      "recipes": ["black-white", "stone"],
+      "hero": "主标题",
+      "min_font_px": 44,
+      "note": "横图上下空间少，主标题最多两行，字号要顶到画面高度的三分之一。"
+    }
+  ]
+}
