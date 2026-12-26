@@ -36,10 +36,6 @@ function rect(el) {
     menu.click(); await new Promise(r => setTimeout(r, 600));
     L('restored body', document.body.className);
     L('restored sidebar', rect(sb));
-    // 折叠后用「全部筛选」也能展开
-    menu.click(); await new Promise(r => setTimeout(r, 500));
-    document.querySelector('.fc-filter-button').click(); await new Promise(r => setTimeout(r, 600));
-    L('filter expands sidebar', rect(document.querySelector('.sidebar')));
   } else {
     menu.click(); await new Promise(r => setTimeout(r, 900));
     L('drawer open body', document.body.className);
@@ -60,6 +56,26 @@ function rect(el) {
     await new Promise(r => setTimeout(r, 1500));
     L('search results', document.querySelectorAll('#results .canvas-card,#results .material-card').length);
   }
+
+  // 单一分类目录：直达筛选、可搜索弹窗、选择后关闭
+  document.querySelector('[data-reset]').click(); await new Promise(r => setTimeout(r, 900));
+  var pricing = document.querySelector('.browse-item[data-browse="pricing"]');
+  L('browse pricing exists', !!pricing);
+  if (pricing) { pricing.click(); await new Promise(r => setTimeout(r, 1000)); }
+  L('browse pricing state', { browse: state.browse, count: currentEntries.length, active: !!document.querySelector('.browse-item.is-active[data-browse="pricing"]') });
+  var browseOpen = document.querySelector('[data-browse-open]');
+  if (browseOpen) browseOpen.click(); await new Promise(r => setTimeout(r, 300));
+  var catInput = document.querySelector('#form-category-modal .fcm-search input');
+  L('browse modal options', document.querySelectorAll('#form-category-modal .fcm-option').length);
+  if (catInput) {
+    catInput.value = '深色'; catInput.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 200));
+  }
+  L('browse search dark', document.querySelectorAll('#form-category-modal .fcm-option[data-browse="dark"]').length);
+  var dark = document.querySelector('#form-category-modal .fcm-option[data-browse="dark"]');
+  if (dark) dark.click(); await new Promise(r => setTimeout(r, 900));
+  L('browse dark state', { browse: state.browse, count: currentEntries.length, closed: !document.querySelector('#form-category-modal.is-open') });
+  document.querySelector('[data-reset]').click(); await new Promise(r => setTimeout(r, 900));
 
   // 横向溢出（library + detail）
   L('library overflowX', document.documentElement.scrollWidth - innerWidth);
@@ -91,7 +107,7 @@ foreach ($case in @(@{ name = 'desktop'; size = '1440,900' }, @{ name = 'mobile'
   foreach ($line in $arr) {
     $ok = $true
     if ($line -match 'js errors => \[".+') { $ok = $false }
-    elseif ($line -match 'probe exception|=> null') { $ok = $false }
+    elseif ($line -match 'probe exception|=> null|"exists":false|"count":0|"closed":false') { $ok = $false }
     elseif ($line -match '^sidebar initial' -and $line -match '"x":-' -and $arr[0] -match 'desktop') { $ok = $false }
     elseif ($line -match '^drawer open body' -and $line -notmatch 'sidebar-open') { $ok = $false }  # 抽屉位移动画在 headless 虚拟时间下不稳定，以 body 类判定
     elseif ($line -match 'overflowX => (?!0$)-?\d+') { $ok = $false }

@@ -820,7 +820,7 @@ const DESIGN_GROUPS=DESIGN_TAXONOMY?.groups||[];
 const DESIGN_KIND={pages:'完整页面',sections:'页面区块',animations:'交互动效',systems:'设计系统',components:'组件',partial:'局部'};
 const SOURCES=['FORM 精选','Kombai Gallery','Land-book','Httpster','One Page Love','Web Design Inspiration'];
 const SOURCE_INFO={'FORM 精选':{short:'FORM 精选'},'Kombai Gallery':{short:'Kombai'},'Land-book':{short:'Land-book'},'Httpster':{short:'Httpster'},'One Page Love':{short:'One Page Love'},'Web Design Inspiration':{short:'WDI'}};
-const state={query:'',task:'all',source:'all',category:'all',sort:'mix',visible:36,view:'canvas',index:0,guide:null};
+const state={query:'',task:'all',source:'all',category:'all',browse:'all',sort:'mix',visible:36,view:'canvas',index:0,guide:null};
 let currentEntries=[];
 const canvasCamera={x:134,y:110,zoom:.84};
 const CANVAS={cellW:310,cellH:272,cardW:276,cardH:184,stride:11};
@@ -1021,7 +1021,117 @@ function guideHTML(section,view){
   return `<main class="hub-shell guide-shell">${sidebarHTML()}<section class="gallery-area guide-area"><header class="gallery-topbar guide-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开导航">${icon('list')}</button><div class="topbar-title"><strong class="is-form-wordmark">Form</strong><span>${esc(section.title)} · ${esc(section.english)}</span></div></div><div class="guide-topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><a class="guide-back" href="#library">返回案例画布 ${icon('right')}</a></div></header>${guideSubnavHTML(section,view)}${cases?`<div class="playbook-canvas" id="guide-canvas" tabindex="0" aria-label="${esc(section.title)}真实案例无极画布：拖拽平移，滚轮移动，Ctrl 或 Command 加滚轮缩放，方向键平移"><div class="playbook-world" id="guide-world"><div class="playbook-document" id="guide-document">${guideCasesBodyHTML(section)}</div></div></div><div class="guide-canvas-hint" aria-hidden="true"><span>拖动探索 · DRAG TO EXPLORE</span><span>拖拽平移 · 滚轮移动 · Ctrl / ⌘ + 滚轮缩放</span></div>${guideCanvasToolsHTML()}`:`<div class="guide-scroll" id="guide-scroll" tabindex="0" aria-label="${esc(section.title)}介绍与自定义内容，上下滚动阅读"><div class="guide-document-flow">${guideBodyHTML(section)}</div></div>`}</section></main>`;
 }
 function renderGuide(id,view='workspace'){const section=DESIGN_PLAYBOOK.sections[id];if(!section){showLibrary();return}stopGuideCanvas();state.guide=id;if(view==='cases')state.guideView='cases';else state.guideView='workspace';document.title=`${section.title}${state.guideView==='cases'?' · 真实案例':''} · FORM`;app.innerHTML=guideHTML(section,state.guideView);if(state.guideView==='cases')bindGuideCanvas()}
-function sidebarHTML(){return `<aside class="sidebar" id="sidebar"><a class="brand" href="#welcome" aria-label="FORM 杂志封面">${logoHTML()}<span class="brand-copy"><span class="brand-lay">Form</span><span class="brand-hub">Design, decoded</span></span></a><button class="sidebar-close" data-close-menu aria-label="关闭筛选">${icon('close')}</button><div class="sidebar-search">${icon('search')}<label class="sr-only" for="q">搜索设计素材</label><input class="search-input" id="q" type="search" value="${esc(state.query)}" placeholder="搜索设计、场景或来源" autocomplete="off"><span class="search-key">/</span></div>${guideNavHTML()}<section class="filter-block task-filter"><h2 class="filter-heading mono"><span>① 我要做什么 · GOAL</span><span>${DESIGN_GROUPS.length}</span></h2><div class="nav-list"><button class="nav-item" data-task="all" aria-pressed="${state.task==='all'}"><span>全部设计</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${DESIGN_GROUPS.map(g=>`<button class="nav-item" data-task="${g.id}" aria-pressed="${state.task===g.id}"><span>${esc(g.title)}</span><span>${TASK_COUNTS[g.id].toLocaleString()}</span></button>`).join('')}</div></section><section class="filter-block format-filter"><h2 class="filter-heading mono"><span>② 我想看什么 · FORMAT</span><span>多维</span></h2><div class="nav-list"><button class="nav-item" data-open-facet="kind"><span>素材形态</span><span>页面 / 区块 ⌄</span></button><button class="nav-item" data-open-facet="scene"><span>页面与场景</span><span>定价 / 登录 / 作品集 ⌄</span></button><button class="nav-item" data-open-facet="style"><span>视觉风格</span><span>极简 / 深色 / 3D ⌄</span></button></div></section><section class="filter-block source-filter"><h2 class="filter-heading mono"><span>③ 限定来源 · SOURCE</span><span>${SOURCES.length}</span></h2><div class="nav-list"><button class="nav-item" data-source="all" aria-pressed="${state.source==='all'}"><span>全部来源</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${SOURCES.map(source=>`<button class="nav-item" data-source="${esc(source)}" aria-pressed="${state.source===source}"><span>${esc(shortSource(source))}</span><span>${SOURCE_COUNTS[source].toLocaleString()}</span></button>`).join('')}</div></section><div class="legacy-category-wrap" hidden><label class="select-label mono" for="category">细分分类</label><div class="select-wrap"><select id="category">${categoryOptionsHTML()}</select></div></div><button class="reset-button" data-reset><span>重置全部筛选</span><span>Reset</span></button><footer class="sidebar-foot"><strong>${total().toLocaleString()} 个真实设计参考</strong><span>持续追踪更新 · 保留出处与原始链接</span><a class="sidebar-owner" href="#about"><strong>Designed & curated by Lay</strong><span>© 2026 Lay · 关于 FORM 与版权</span></a><div class="source-links"><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank" rel="noopener noreferrer">Kombai ↗</a><a href="https://land-book.com/" target="_blank" rel="noopener noreferrer">Land-book ↗</a><a href="https://httpster.net/" target="_blank" rel="noopener noreferrer">Httpster ↗</a><a href="https://onepagelove.com/gallery" target="_blank" rel="noopener noreferrer">One Page Love ↗</a><a href="https://www.webdesign-inspiration.com/" target="_blank" rel="noopener noreferrer">WDI ↗</a><a href="https://fontsource.org/" target="_blank" rel="noopener noreferrer">Fontsource ↗</a></div></footer></aside><button class="sidebar-scrim" data-close-menu aria-label="关闭筛选"></button>`}
+
+const BROWSE_EN={
+  'task-website':'Websites & Landing','task-dashboard':'Dashboards & B2B','task-commerce':'Commerce & Conversion',
+  'task-content':'Portfolio & Content','task-tool':'AI & Creation Tools','task-onboarding':'Sign in & Onboarding','task-system':'Systems & Motion'
+};
+const BROWSE_ICONS={
+  all:'grid',website:'globe',dashboard:'dashboard',commerce:'cart',content:'book',tool:'spark',onboarding:'user',system:'layers',
+  pricing:'tag',landing:'layout',portfolio:'image',blog:'book',signin:'user',about:'info',contact:'mail',cases:'briefcase',
+  careers:'users',events:'calendar',help:'help',notfound:'alert',ai:'spark',dark:'moon',minimal:'minus',editorial:'type',
+  threed:'cube',gradient:'gradient',experimental:'flask',typography:'type',illustration:'pen',photography:'image',colorful:'palette',
+  monochrome:'contrast',pastel:'cloud',playful:'smile',bold:'bold',product:'window',pages:'layout',sections:'components',
+  motion:'play',systems:'layers',more:'grid'
+};
+const BROWSE_PATHS={
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
+  dashboard:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12M12 13h5M12 17h3"/>',
+  cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 0 4 23.5ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5a2.5 2.5 0 0 1 2.5 2.5Z"/>',
+  spark:'<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.5-6.5 8-6.5s7.3 2.3 8 6.5"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  tag:'<path d="M20 13 13 20a2 2 0 0 1-2.8 0L3 12.8V4h8.8L20 12.2a2 2 0 0 1 0 .8Z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+  layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 2-2 5 4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v2h4v-2"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 2.8-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.7a3.5 3.5 0 0 1 0 6.6M17 14.8c2.7.5 4.2 2.2 4.5 5.2"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8v.5M12 17h.01"/>',
+  alert:'<path d="M10.3 4.1 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+  moon:'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>',
+  minus:'<path d="M5 12h14M5 6h14M5 18h9"/>',
+  type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+  cube:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9ZM4 7.5 12 12l8-4.5M12 12v9"/>',
+  gradient:'<circle cx="8" cy="8" r="5"/><circle cx="16" cy="16" r="5"/><path d="M11 4.5a5 5 0 0 1 8.5 3.5c0 2.8-2.2 5-5 5h-1"/>',
+  flask:'<path d="M9 3h6M10 3v6l-5.5 9.5A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',
+  pen:'<path d="m14 5 5 5M4 20l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11ZM4 20l1-3.5"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.4-3.4 2 2 0 0 1 1.4-3.4H18a3 3 0 0 0 3-3c0-4.5-4-8.2-9-8.2Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="14" cy="6.8" r="1"/>',
+  contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z"/>',
+  cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/>',
+  smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.3 3 4 3s3-1 4-3M8.5 9h.01M15.5 9h.01"/>',
+  bold:'<path d="M7 4h6a4 4 0 0 1 0 8H7ZM7 12h7a4 4 0 0 1 0 8H7Z"/>',
+  window:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  components:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/>'
+};
+function browseIcon(name,size=18){
+  const path=BROWSE_PATHS[name]||BROWSE_PATHS.grid;
+  return `<svg class="browse-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+}
+const BROWSE_TOPICS=[
+  {id:'pricing',group:'page',zh:'定价与订阅',en:'Pricing & Plans',icon:'tag',cats:['pricing','subscription-and-paywall','billing'],tags:['定价页','Pricing']},
+  {id:'landing',group:'page',zh:'首页与落地页',en:'Landing Pages',icon:'layout',cats:['landing-pages','home','feature-info','how-it-works'],tags:['落地页','Landing Page']},
+  {id:'portfolio',group:'page',zh:'作品集与个人站',en:'Portfolio & Personal',icon:'image',cats:['portfolio-website','personal-website'],tags:['作品集','Personal','Portfolio']},
+  {id:'blog',group:'page',zh:'博客与杂志',en:'Blog & Editorial',icon:'book',cats:['blog-index','blog-post','magazine-pages','news-feed'],tags:['博客','Blog']},
+  {id:'signin',group:'page',zh:'登录与注册',en:'Sign in & Sign up',icon:'user',cats:['sign-in','sign-up','verification','reset-password'],tags:['注册页','登录页','Sign in']},
+  {id:'about',group:'page',zh:'关于与团队',en:'About & Team',icon:'users',cats:['about','team','careers'],tags:['关于我们','招聘页']},
+  {id:'contact',group:'page',zh:'联系与预约演示',en:'Contact & Demo',icon:'mail',cats:['contact','book-a-demo'],tags:['联系我们']},
+  {id:'cases',group:'page',zh:'案例研究',en:'Case Studies',icon:'briefcase',cats:['case-studies'],tags:['案例研究','Case Study']},
+  {id:'events',group:'page',zh:'活动与日程',en:'Events',icon:'calendar',cats:['event-detail','calendar'],tags:['Event']},
+  {id:'help',group:'page',zh:'帮助与空状态',en:'Help & Empty States',icon:'help',cats:['help-and-support','empty-state','404','error'],tags:['帮助']},
+  {id:'minimal',group:'style',zh:'极简留白',en:'Minimal',icon:'minus',tags:['Minimal']},
+  {id:'dark',group:'style',zh:'深色模式',en:'Dark',icon:'moon',cats:['dark-mode'],tags:['Dark','深色高级']},
+  {id:'editorial',group:'style',zh:'编辑排版',en:'Editorial',icon:'type',tags:['Editorial','Typographic','Typography']},
+  {id:'3d',group:'style',zh:'3D 与空间',en:'3D & Spatial',icon:'cube',cats:['spline'],tags:['3D']},
+  {id:'gradients',group:'style',zh:'渐变与柔光',en:'Gradients',icon:'gradient',tags:['Gradients','Gradient']},
+  {id:'experimental',group:'style',zh:'实验与动效',en:'Experimental',icon:'flask',cats:['parallax-effect','text-particles','scroll-deck','scroll-float','spotlight-reveal','wipe-reveal','hero-scrub','page-scrub','marquee','fan-carousel'],tags:['Experimental','Scroll Effects']},
+  {id:'illustration',group:'style',zh:'插画与手绘',en:'Illustration',icon:'pen',tags:['Illustrative','Hand-drawn']},
+  {id:'photography',group:'style',zh:'摄影主导',en:'Photography',icon:'image',tags:['Photography']},
+  {id:'colorful',group:'style',zh:'鲜明色彩',en:'Colorful',icon:'palette',tags:['Colorful','Pastel']},
+  {id:'monochrome',group:'style',zh:'黑白单色',en:'Monochrome',icon:'contrast',tags:['Monochrome']},
+  {id:'playful',group:'style',zh:'趣味与个性',en:'Playful & Bold',icon:'smile',tags:['Playful','Bold','Retro & Vintage']},
+  {id:'kind-websites',group:'kind',zh:'真实网站',en:'Websites',icon:'globe',kind:['website']},
+  {id:'kind-pages',group:'kind',zh:'完整页面',en:'Full Pages',icon:'window',kind:['pages']},
+  {id:'kind-sections',group:'kind',zh:'页面区块',en:'Sections',icon:'components',kind:['sections','partial','components']},
+  {id:'kind-motion',group:'kind',zh:'交互动效',en:'Motion',icon:'play',kind:['animations']},
+  {id:'kind-systems',group:'kind',zh:'设计系统',en:'Design Systems',icon:'layers',kind:['systems']}
+];
+const BROWSE_GROUP_NAMES={
+  goal:['按目标浏览','Goals'],page:['页面与场景','Pages & Scenes'],style:['视觉风格','Visual Styles'],
+  kind:['素材形态','Format'],more:['更多页面与组件','More UI Patterns']
+};
+const BROWSE_QUICK=['goal:task-website','goal:task-tool','goal:task-content','goal:task-dashboard','goal:task-commerce','pricing','dark'];
+function currentBrowseId(){return state.browse&&state.browse!=='all'?state.browse:(state.task!=='all'?'goal:'+state.task:'all')}
+function browseTopic(id){
+  if(id.startsWith('goal:')){const g=DESIGN_GROUPS.find(x=>'goal:'+x.id===id);return g?{id,group:'goal',zh:g.title,en:BROWSE_EN[g.id]||g.short,icon:({ 'task-website':'globe','task-dashboard':'dashboard','task-commerce':'cart','task-content':'book','task-tool':'spark','task-onboarding':'user','task-system':'layers'})[g.id]||'grid',groups:[g.id]}:null}
+  if(id.startsWith('cat:')){const slug=id.slice(4);return {id,group:'more',zh:sceneName(slug),en:slug.replace(/-/g,' '),icon:'components',cats:[slug]}}
+  return BROWSE_TOPICS.find(x=>x.id===id)||null;
+}
+function matchBrowse(entry,topic){
+  if(!topic)return true;
+  if(topic.groups)return topic.groups.some(g=>entry.groups.includes(g));
+  if(topic.kind)return topic.kind.includes(entry.kind);
+  if(topic.cats&&topic.cats.includes(entry.cat))return true;
+  if(topic.tags&&topic.tags.some(t=>entry.tags.includes(t)))return true;
+  return false;
+}
+function browseCount(id){if(id==='all')return ALL_ENTRIES.length;const topic=browseTopic(id);return topic?ALL_ENTRIES.filter(e=>matchBrowse(e,topic)).length:0}
+function browseItemHTML(topic,{quick=false,modal=false}={}){
+  const id=topic.id||('goal:'+topic.id),active=currentBrowseId()===id,count=browseCount(id);
+  return `<button type="button" class="browse-item${quick?' is-quick':''}${modal?' fcm-option':''}${active?' is-active':''}" data-browse="${esc(id)}" aria-pressed="${active}" title="${esc(topic.zh)} · ${esc(topic.en)}">${browseIcon(topic.icon||'grid',18)}<span class="browse-copy"><span class="browse-zh">${esc(topic.zh)}</span><span class="browse-en">${esc(topic.en)}</span></span><span class="browse-count">${count.toLocaleString()}</span></button>`;
+}
+function browseNavHTML(){
+  const all={id:'all',zh:'全部设计',en:'Explore All',icon:'grid'};
+  const quick=BROWSE_QUICK.map(id=>browseItemHTML(browseTopic(id),{quick:true})).join('');
+  return `<section class="filter-block browse-filter"><h2 class="filter-heading mono"><span>分类 · CATEGORIES</span><span>ONE INDEX</span></h2><div class="nav-list browse-list">${browseItemHTML(all)}${quick}</div><button type="button" class="browse-all-button" data-browse-open>${browseIcon('more',17)}<span>全部分类 <em>All categories</em></span><span class="browse-chevron">⌄</span></button></section>`;
+}
+
+function sidebarHTML(){return `<aside class="sidebar" id="sidebar"><a class="brand" href="#welcome" aria-label="FORM 杂志封面">${logoHTML()}<span class="brand-copy"><span class="brand-lay">Form</span><span class="brand-hub">Design, decoded</span></span></a><button class="sidebar-close" data-close-menu aria-label="关闭筛选">${icon('close')}</button><div class="sidebar-search">${icon('search')}<label class="sr-only" for="q">搜索设计素材</label><input class="search-input" id="q" type="search" value="${esc(state.query)}" placeholder="搜索设计、场景或来源" autocomplete="off"><span class="search-key">/</span></div>${guideNavHTML()}${browseNavHTML()}<section class="filter-block source-filter"><h2 class="filter-heading mono"><span>来源 · SOURCE</span><span>${SOURCES.length}</span></h2><div class="nav-list"><button class="nav-item" data-source="all" aria-pressed="${state.source==='all'}"><span>全部来源</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${SOURCES.map(source=>`<button class="nav-item" data-source="${esc(source)}" aria-pressed="${state.source===source}"><span>${esc(shortSource(source))}</span><span>${SOURCE_COUNTS[source].toLocaleString()}</span></button>`).join('')}</div></section><div class="legacy-category-wrap" hidden><label class="select-label mono" for="category">细分分类</label><div class="select-wrap"><select id="category">${categoryOptionsHTML()}</select></div></div><button class="reset-button" data-reset><span>重置全部筛选</span><span>Reset</span></button><footer class="sidebar-foot"><strong>${total().toLocaleString()} 个真实设计参考</strong><span>持续追踪更新 · 保留出处与原始链接</span><a class="sidebar-owner" href="#about"><strong>Designed & curated by Lay</strong><span>© 2026 Lay · 关于 FORM 与版权</span></a><div class="source-links"><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank" rel="noopener noreferrer">Kombai ↗</a><a href="https://land-book.com/" target="_blank" rel="noopener noreferrer">Land-book ↗</a><a href="https://httpster.net/" target="_blank" rel="noopener noreferrer">Httpster ↗</a><a href="https://onepagelove.com/gallery" target="_blank" rel="noopener noreferrer">One Page Love ↗</a><a href="https://www.webdesign-inspiration.com/" target="_blank" rel="noopener noreferrer">WDI ↗</a><a href="https://fontsource.org/" target="_blank" rel="noopener noreferrer">Fontsource ↗</a></div></footer></aside><button class="sidebar-scrim" data-close-menu aria-label="关闭筛选"></button>`}
 function topbarHTML(){return `<header class="gallery-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><div class="topbar-title"><strong class="is-form-wordmark">Form</strong><span id="result-count"></span></div></div><div class="topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><label class="sr-only" for="sort">排序方式</label><select class="sort-select" id="sort"><option value="mix" ${state.sort==='mix'?'selected':''}>混合来源</option><option value="latest" ${state.sort==='latest'?'selected':''}>最新收录</option><option value="title" ${state.sort==='title'?'selected':''}>按名称</option></select><div class="view-switch" aria-label="浏览模式"><button class="view-button" data-view="canvas" aria-pressed="${state.view==='canvas'}" aria-label="无极画布">${icon('stack')}</button><button class="view-button" data-view="grid" aria-pressed="${state.view==='grid'}" aria-label="网格浏览">${icon('grid')}</button></div></div></header>`}
 function libraryHTML(){return `<main class="hub-shell">${sidebarHTML()}<section class="gallery-area">${topbarHTML()}<div id="results"></div></section></main>`}
 function favoritesHTML(){return `<main class="hub-shell favorites-page">${sidebarHTML()}<section class="gallery-area favorites-area"><header class="gallery-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><h1 class="favorites-topbar-title" id="favorites-title" tabindex="-1">我的收藏</h1></div><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div></header><div class="favorites-scroll grid-scroll"><section class="favorites-hero"><div><p>把值得回看的设计留下来。收藏只保存在当前浏览器，不强制登录，也不会上传到服务器。</p></div><button class="favorites-export" data-export-favorites>${icon('download')}<span>导出收藏 JSON</span></button></section><div id="favorite-results"></div></div></section></main>`}
@@ -1207,7 +1317,7 @@ function route(){
   if(!hash.startsWith('guide/'))stopGuideCanvas();
   if(hash.startsWith('guide/')){let id='',view='workspace';try{const parts=decodeURIComponent(hash.slice(6)).split('/');id=parts[0];view=parts[1]==='cases'?'cases':'workspace'}catch{}if(DESIGN_PLAYBOOK.sections[id]){renderGuide(id,view);return}}
   if(hash.startsWith('item/')){let id='';try{id=decodeURIComponent(hash.slice(5))}catch{}const entry=getEntryById(id);document.title=entry?`${entry.title} · FORM`:'素材未找到 · FORM';app.innerHTML=entry?detailHTML(entry):notFoundHTML();return}
-  if(hash.startsWith('designs/')||hash.startsWith('library/')){const task=hash.split('/')[1];state.task=DESIGN_GROUPS.some(g=>g.id===task)?task:'all';state.category='all';state.visible=36;state.index=0}
+  if(hash.startsWith('designs/')||hash.startsWith('library/')){const task=hash.split('/')[1];state.task=DESIGN_GROUPS.some(g=>g.id===task)?task:'all';state.browse=state.task==='all'?'all':'goal:'+state.task;state.category='all';state.visible=36;state.index=0}
   renderLibrary();
 }
 app.addEventListener('click',event=>{
@@ -1725,7 +1835,7 @@ route();
   function buildQuickbar(header){
     var area=header.parentElement;
     if(!area||!document.getElementById('results')||area.querySelector('.fc-quickbar'))return;
-    var source=document.querySelector('.task-filter .nav-list');
+    var source=document.querySelector('.browse-filter .browse-list');
     if(!source)return;
     var bar=document.createElement('div');bar.className='fc-quickbar';
     var filter=document.createElement('button');filter.className='fc-filter-button';filter.type='button';
@@ -1734,8 +1844,10 @@ route();
     bar.appendChild(filter);
     var div=document.createElement('span');div.className='fc-quick-divider';bar.appendChild(div);
     var scroll=document.createElement('div');scroll.className='fc-quick-scroll';
-    [...source.querySelectorAll('[data-task]')].forEach(function(btn){
-      var b=btn.cloneNode(true);b.classList.add('fc-quick-item');b.type='button';scroll.appendChild(b);
+    [...source.querySelectorAll('[data-browse]')].forEach(function(btn){
+      var b=btn.cloneNode(true);b.classList.add('fc-quick-item');b.type='button';
+      b.querySelector('.browse-en')?.remove();b.querySelector('.browse-count')?.remove();
+      scroll.appendChild(b);
     });
     bar.appendChild(scroll);
     var rel=document.createElement('span');rel.className='fc-relevance';rel.id='fc-relevance';bar.appendChild(rel);
@@ -4475,5 +4587,153 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
 }
 @media(prefers-reduced-motion:reduce){.detail-topbar .back-link{transition:none}}
 </style>
+
+<style id="form-ui-v11-browse">
+/* 单一分类目录：中英双语、图标和计数；不再并排放三套筛选维度 */
+.browse-filter{padding-bottom:14px}
+.browse-list{gap:3px}
+.browse-item{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--f-ink-2);text-align:left;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.browse-item:hover{background:var(--f-accent-soft);border-color:var(--f-line)}
+.browse-item.is-active{background:var(--f-accent-soft);border-color:var(--f-accent-border);color:var(--f-ink)}
+.browse-icon{flex:0 0 18px;display:block;color:var(--f-ink-3)}
+.browse-item.is-active .browse-icon{color:var(--f-accent)}
+.browse-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.browse-zh{font-size:12.5px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browse-en{font-size:9.5px;letter-spacing:.025em;color:var(--f-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browse-count{flex:0 0 auto;font:10px/1.2 "Space Grotesk",monospace;color:var(--f-ink-3);font-variant-numeric:tabular-nums}
+.browse-all-button{width:100%;min-height:42px;margin-top:7px;padding:0 11px;display:flex;align-items:center;gap:9px;border:1px solid var(--f-line-strong);border-radius:11px;background:var(--f-surface);color:var(--f-ink-2);font-size:12px;cursor:pointer}
+.browse-all-button>span:nth-child(2){flex:1;text-align:left;white-space:nowrap}
+.browse-all-button em{font-style:normal;font-size:10px;color:var(--f-ink-3);margin-left:4px}
+.browse-chevron{font-size:15px;color:var(--f-ink-3)}
+.browse-item:focus-visible,.browse-all-button:focus-visible{outline:2px solid var(--f-accent);outline-offset:2px}
+.fc-facet-trigger{display:none!important}
+.fc-quickbar .fc-filter-button span{display:inline!important}
+.fc-quickbar .fc-quick-item{display:inline-flex!important;width:auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important}
+.fc-quickbar .fc-quick-item .browse-icon{width:14px!important;height:14px!important;flex:0 0 14px}
+.fc-quickbar .fc-quick-item .browse-copy{display:block!important;flex:0 0 auto}
+.fc-quickbar .fc-quick-item .browse-zh{display:inline!important;font-size:10.5px!important;white-space:nowrap}
+.fc-quickbar .fc-quick-item .browse-en,.fc-quickbar .fc-quick-item .browse-count{display:none!important}
+#form-category-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:24px}
+#form-category-modal.is-open{display:flex}
+.fcm-mask{position:absolute;inset:0;background:rgba(8,10,8,.58);backdrop-filter:blur(8px)}
+.fcm-dialog{position:relative;width:min(860px,100%);max-height:min(780px,88vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--f-line-strong);border-radius:22px;background:var(--f-bg);color:var(--f-ink);box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.fcm-head{display:flex;align-items:flex-start;gap:16px;padding:24px 26px 16px;border-bottom:1px solid var(--f-line)}
+.fcm-heading{flex:1;min-width:0}
+.fcm-kicker{font:10px/1.4 "Space Grotesk",monospace;letter-spacing:.14em;color:var(--f-ink-3)}
+.fcm-head h2{margin:5px 0 0;font-size:24px;line-height:1.2;font-weight:600}
+.fcm-head h2 span{font-size:14px;font-weight:400;color:var(--f-ink-3);margin-left:8px}
+.fcm-close{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--f-line);border-radius:50%;background:transparent;color:var(--f-ink);font-size:22px;cursor:pointer}
+.fcm-search{padding:16px 26px 10px}
+.fcm-search input{width:100%;height:46px;padding:0 15px;border:1px solid var(--f-line-strong);border-radius:12px;background:var(--f-surface);color:var(--f-ink);font-size:14px;outline:none}
+.fcm-search input:focus{border-color:var(--f-accent)}
+.fcm-body{overflow:auto;overscroll-behavior:contain;padding:8px 26px 26px}
+.fcm-group{padding-top:18px}
+.fcm-group-title{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600}
+.fcm-group-title span{font-size:10px;font-weight:400;color:var(--f-ink-3);letter-spacing:.04em}
+.fcm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fcm-option{min-width:0;min-height:60px;display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--f-line);border-radius:12px;background:var(--f-surface);color:var(--f-ink-2);text-align:left;cursor:pointer}
+.fcm-option:hover,.fcm-option.is-active{border-color:var(--f-accent-border);background:var(--f-accent-soft);color:var(--f-ink)}
+.fcm-option .browse-copy{gap:3px}
+.fcm-option .browse-zh{font-size:12px}
+.fcm-option .browse-en{font-size:9.5px}
+.fcm-option .browse-count{font-size:9.5px}
+.fcm-empty{padding:42px 0;text-align:center;color:var(--f-ink-3);font-size:14px}
+@media(max-width:760px){
+ #form-category-modal{padding:0;align-items:flex-end}
+ .fcm-dialog{max-height:92vh;border-radius:22px 22px 0 0}
+ .fcm-head{padding:20px 18px 13px}
+ .fcm-head h2{font-size:21px}
+ .fcm-search{padding:12px 18px 8px}
+ .fcm-search input{font-size:16px}
+ .fcm-body{padding:6px 18px 24px}
+ .fcm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .fcm-option{min-height:62px;padding:9px}
+ .fcm-option .browse-count{display:none}
+ .browse-item{min-height:48px}
+}
+@media(max-width:360px){.fcm-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.browse-item,.fcm-option{transition:none}}
+</style>
+
+<script id="form-ui-v11-browse-js">
+(function(){
+  'use strict';
+  if(typeof ALL_ENTRIES==='undefined')return;
+  // 在原有筛选链上只增加一个 browse 条件，不重写搜索、来源和画布。
+  const previousFilter=filterEntries;
+  filterEntries=function(ignoreCategory){
+    const list=previousFilter(ignoreCategory);
+    const id=state.browse||'all';
+    if(id==='all'||id.startsWith('goal:'))return list;
+    const topic=browseTopic(id);
+    return topic?list.filter(e=>matchBrowse(e,topic)):list;
+  };
+  // 让旧的顶栏任务按钮、首页任务入口与新的单一目录保持同一状态。
+  document.addEventListener('click',function(event){
+    const task=event.target.closest&&event.target.closest('[data-task]');
+    if(task){state.browse=task.dataset.task==='all'?'all':'goal:'+task.dataset.task;return}
+    const reset=event.target.closest&&event.target.closest('[data-reset]');
+    if(reset){state.browse='all';return}
+  },true);
+
+  let modal=null,lastFocus=null,query='';
+  const moreCats=[...new Set(DESIGN_GROUPS.flatMap(g=>g.cats||[]))]
+    .filter(slug=>!BROWSE_TOPICS.some(t=>(t.cats||[]).includes(slug)))
+    .map(slug=>({id:'cat:'+slug,group:'more',zh:sceneName(slug),en:slug.replace(/-/g,' '),icon:'components',cats:[slug]}));
+
+  function allTopics(){
+    const goals=DESIGN_GROUPS.map(g=>browseTopic('goal:'+g.id));
+    return [...goals,...BROWSE_TOPICS,...moreCats];
+  }
+  function buildModal(){
+    modal=document.createElement('div');modal.id='form-category-modal';
+    modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','fcm-title');
+    modal.innerHTML='<div class="fcm-mask" data-fcm-close></div><section class="fcm-dialog"><header class="fcm-head"><div class="fcm-heading"><div class="fcm-kicker">FORM / DESIGN INDEX</div><h2 id="fcm-title">全部分类 <span>All categories</span></h2></div><button class="fcm-close" type="button" data-fcm-close aria-label="关闭分类目录">×</button></header><div class="fcm-search"><input type="search" placeholder="搜索分类：定价、作品集、深色、pricing…" aria-label="搜索全部分类" autocomplete="off"></div><div class="fcm-body"></div></section>';
+    document.body.appendChild(modal);
+    modal.querySelector('input').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderOptions()});
+    modal.addEventListener('click',e=>{
+      if(e.target.closest('[data-fcm-close]')){closeModal();return}
+      const b=e.target.closest('[data-browse]');if(b)choose(b.dataset.browse);
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))closeModal()});
+  }
+  function renderOptions(){
+    const body=modal.querySelector('.fcm-body'),q=query;
+    const topics=allTopics().filter(t=>!q||(t.zh+' '+t.en+' '+t.id).toLowerCase().includes(q));
+    const order=['goal','page','style','kind','more'];
+    body.innerHTML=order.map(group=>{
+      const rows=topics.filter(t=>t.group===group);
+      if(!rows.length)return '';
+      const names=BROWSE_GROUP_NAMES[group];
+      return `<section class="fcm-group"><h3 class="fcm-group-title">${names[0]}<span>${names[1]}</span></h3><div class="fcm-grid">${rows.map(t=>browseItemHTML(t,{modal:true})).join('')}</div></section>`;
+    }).join('')||'<div class="fcm-empty">没有匹配的分类，试试直接搜索案例标题或场景。</div>';
+  }
+  function openModal(){
+    if(!modal)buildModal();
+    lastFocus=document.activeElement;query='';modal.querySelector('input').value='';renderOptions();
+    modal.classList.add('is-open');document.body.style.overflow='hidden';
+    setTimeout(()=>modal.querySelector('input').focus(),60);
+  }
+  function closeModal(){if(!modal)return;modal.classList.remove('is-open');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+  function choose(id){
+    state.browse=id;state.category='all';state.query='';
+    if(id.startsWith('goal:'))state.task=id.slice(5);else state.task='all';
+    // 旧的多选分面若存在，必须清空，否则会与新的单选目录形成隐式 AND。
+    const clear=document.querySelector('.fc-clear-all');if(clear)clear.click();
+    closeModal();document.body.classList.remove('sidebar-open');
+    if(location.hash==='#library')renderLibrary();else location.hash='#library';
+  }
+  document.addEventListener('click',function(e){
+    const quickFilter=e.target.closest&&e.target.closest('.fc-filter-button');
+    if(quickFilter){e.preventDefault();e.stopImmediatePropagation();openModal();return}
+    const open=e.target.closest&&e.target.closest('[data-browse-open]');
+    if(open){e.preventDefault();e.stopImmediatePropagation();openModal();return}
+    const item=e.target.closest&&e.target.closest('.browse-item[data-browse]');
+    if(item){e.preventDefault();e.stopImmediatePropagation();choose(item.dataset.browse)}
+  },true);
+  // 首屏由旧脚本渲染，补丁接入后同步一次，确保高亮和数量一致。
+  if(document.getElementById('sidebar'))renderLibrary();
+})();
+</script>
 </body>
 </html>

@@ -10,7 +10,7 @@ FORM（`form.lay28.top`）是一个**单文件 HTML** 的设计案例库站点�
 site/index.html          ← 整个站点（约 6 MB，2,057 行）。线上就是这一个文件。
 knowledge/design-kb/     ← 设计知识库：7 份 JSON + CLI + MCP 服务 + Skill + 接入手册
 skills/form-coach/       ← 出图教练 Skill（给不懂设计的人用）
-tests/regression.ps1     ← 部署前回归门禁（桌面 + 移动 25 项断言）
+tests/regression.ps1     ← 部署前回归门禁（桌面 + 移动 34 项断言，含分类搜索与筛选）
 scripts/deploy.sh        ← 一键部署（需 SSH 密钥）
 ```
 
@@ -35,7 +35,8 @@ FORM 精选不要直接手改 HTML：编辑 `data/curated-sites.json`，把 1440
 ## 两条硬规则（踩过的坑）
 
 1. **侧栏状态机**：桌面端用 `body.nav-collapsed`（常驻 + 折叠），移动端用 `body.sidebar-open`（抽屉）。`[data-menu]` 按钮在桌面端切换的是 `nav-collapsed`。不要再给桌面端加“默认隐藏的抽屉”，v3 这么做过，结果是桌面侧栏永远打不开。
-2. **`<head>` 里追加的样式会被 body 内联样式压掉**。新增覆盖规则放在 `<style id="form-ui-v6">`（body 末尾）里，或者直接就地改原规则。
+2. **`<head>` 里追加的样式会被 body 内联样式压掉**。新增覆盖规则放在 body 末尾的 `<style>` 块里，或者直接就地改原规则。
+3. **分类只有一个入口**：侧栏 `browse-filter` + `data-browse-open` 全分类弹窗。不要再恢复“素材形态 / 页面与场景 / 视觉风格”三个并列入口，也不要把普通分类提升成独立页面。`state.browse` 是单选语义；`BROWSE_TOPICS` 维护中英标签、图标和匹配规则，`matchBrowse` 同时兼容 Kombai `cat` 与外部案例 `tags`。旧多选 facet 仅作隐藏兼容层，选择新分类时应清空旧 facet，避免隐式 AND。
 
 ## 改完必须做的验证
 
@@ -49,7 +50,7 @@ node <anye-design>/scripts/anye-audit.mjs site\index.html --viewports desktop,mo
 
 回归脚本用 headless Chrome 的虚拟时间跑，**CSS transition 在虚拟时间下可能不推进**，所以抽屉断言看 `body` 类名而不是位移。要验证真实动画，用 `anye-design` 的 CDP 库在真实时钟下跑（仓库历史里有 `drawer-realtime.mjs` 的写法：`launchBrowser()` → `openPage({mobile:true})` → `navigate` → `evalJS`）。
 
-当前基线（2026-12-26，线上）：回归 25/25；Gate 1 四条路由 P0 = 0，P1 = 0（案例库页剩 2 项悬停浮层按钮的尺寸警告）。
+当前基线（2026-12-26，线上）：回归 34/34 通过；Gate 1 历史审计中路由 P0 = 0、P1 = 0（后续 UI 改动需重新审计，不沿用旧截图结论）。
 
 ## 部署
 
