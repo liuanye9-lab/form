@@ -2034,9 +2034,13 @@ route();
 
 /* ---- v6b · 移动端剩余 P1：触控 ≥44px、输入 ≥16px（放在 body 末尾，压过内联规则） ---- */
 @media(max-width:760px){
-  .reset-button{min-height:44px}
-  .source-links a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-  .font-select,.font-search,.clone-prompt,#category,#q,.search-input{font-size:16px}
+  /* 触控目标一律 ≥44×44（无障碍下限，用 !important 压过历史内联规则） */
+  .menu-button,.fc-ai-chip,.view-button,.favorite-topbar,.back-link,.copy-button,.reset-button{min-height:44px!important}
+  .menu-button,.fc-ai-chip,.view-button{min-width:44px!important}
+  #q,.search-input{height:44px!important;min-height:44px!important}
+  .source-links a{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
+  /* 输入字号 ≥16px，避免 iOS 聚焦缩放 */
+  .font-select,.font-search,.clone-prompt,#category,#q,.search-input,textarea.clone-prompt{font-size:16px!important}
 }
 </style>
 </body>
