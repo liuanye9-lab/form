@@ -2039,6 +2039,10 @@ route();
   .menu-button,.fc-ai-chip,.view-button{min-width:44px!important}
   #q,.search-input{height:44px!important;min-height:44px!important}
   .source-links a{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
+  /* 兜底：所有可交互元素 ≥44×44（正文行内链接除外） */
+  button,a[href],input,select,textarea,[role="button"]{min-height:44px!important}
+  button,a[href],[role="button"]{min-width:44px!important}
+  .canvas-card .fc-quick a,.prose a,.guide-copy a,.detail-copy a,p a{min-width:0!important;min-height:0!important}
   /* 输入字号 ≥16px，避免 iOS 聚焦缩放 */
   .font-select,.font-search,.clone-prompt,#category,#q,.search-input,textarea.clone-prompt{font-size:16px!important}
 }
