@@ -796,7 +796,7 @@ body .canvas-tools .canvas-tool:hover{background:rgba(255,255,255,.09);border-co
 </style>
 
 
-        <!-- anye-scheme2-fonts -->
+            <!-- anye-scheme2-fonts -->
   <link rel="preconnect" href="https://fonts.loli.net">
   <link rel="preconnect" href="https://fastly.jsdelivr.net">
   <link rel="preconnect" href="https://fontsapi.zeoseven.com">
@@ -2517,6 +2517,8 @@ route();
 })();
 </script>
 
+
+
 <style id="form-anye-brand-v7">
 /* ==========================================================================
    Form × 安野 Anye Space · Unified Brand & Dual-Theme Visual System (V4.4)
@@ -3591,6 +3593,363 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
   color: var(--f-ink-2) !important;
 }
 
+/* 6. Upgraded Agent Integration Hub (.fc-ai-panel) — MCP / CLI / Skill */
+.fc-ai-mask {
+  background: rgba(10, 12, 10, 0.58) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+.fc-ai-panel {
+  width: min(560px, 95vw) !important;
+  background: var(--f-surface) !important;
+  color: var(--f-ink) !important;
+  border-left: 1px solid var(--f-line-strong) !important;
+  box-shadow: -24px 0 64px -20px rgba(0, 0, 0, 0.55) !important;
+}
+.fc-ai-panel-head {
+  padding: 24px 24px 16px !important;
+  border-bottom: 1px solid var(--f-line) !important;
+  background: var(--f-surface) !important;
+}
+.fc-ai-panel-head .kicker {
+  color: var(--f-accent) !important;
+  font-family: var(--anye-font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+  margin-bottom: 8px !important;
+}
+.fc-ai-panel-head h2 {
+  font-family: var(--anye-font-display) !important;
+  font-size: 24px !important;
+  font-weight: 500 !important;
+  color: var(--f-ink) !important;
+  margin: 0 0 6px !important;
+  padding-right: 36px !important;
+}
+.fc-ai-panel-head p {
+  color: var(--f-ink-2) !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+  margin: 0 0 14px !important;
+}
+.fc-ai-panel-close {
+  position: absolute !important;
+  z-index: 6 !important;
+  top: 20px !important;
+  right: 20px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  background: var(--f-elevated) !important;
+  color: var(--f-ink-2) !important;
+  border: 1px solid var(--f-line-strong) !important;
+  display: grid !important;
+  place-items: center !important;
+  transition: border-color 160ms var(--anye-ease), color 160ms var(--anye-ease) !important;
+}
+.fc-ai-panel-close:hover {
+  color: var(--f-ink) !important;
+  border-color: var(--f-accent-border) !important;
+}
+.fc-ai-panel-body {
+  padding: 20px 24px 28px !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.fc-ai-panel-body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+.ai-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--f-seg-track);
+  border: 1px solid var(--f-line);
+}
+.ai-seg-btn {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent !important;
+  color: var(--f-ink-3) !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms var(--anye-ease), color 180ms var(--anye-ease);
+}
+.ai-seg-btn:hover {
+  color: var(--f-ink) !important;
+}
+.ai-seg-btn[aria-selected="true"] {
+  background: var(--f-seg-thumb) !important;
+  color: var(--f-ink) !important;
+  box-shadow: var(--f-rim), 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.ai-pane {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+.ai-pane.is-active {
+  display: flex;
+}
+.ai-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ai-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ai-pill {
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--f-line-strong) !important;
+  background: var(--f-sidebar) !important;
+  color: var(--f-ink-2) !important;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--anye-ease), color 150ms var(--anye-ease), border-color 150ms var(--anye-ease);
+}
+.ai-pill:hover {
+  border-color: var(--f-accent-border) !important;
+  color: var(--f-ink) !important;
+}
+.ai-pill[aria-pressed="true"] {
+  background: var(--f-accent) !important;
+  border-color: var(--f-accent) !important;
+  color: var(--f-accent-text) !important;
+}
+.ai-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ai-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ai-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--f-ink);
+  margin: 0;
+}
+.ai-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--f-accent-soft);
+  color: var(--f-accent);
+  font-family: var(--anye-font-mono);
+  font-size: 11px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.ai-hint {
+  font-size: 12px;
+  color: var(--f-ink-3);
+  margin: 0;
+  line-height: 1.6;
+}
+.ai-code-card {
+  border-radius: 12px;
+  border: 1px solid var(--f-line-strong);
+  background: var(--f-sidebar);
+  overflow: hidden;
+}
+.ai-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--f-line);
+  background: var(--f-elevated);
+}
+.ai-code-lang {
+  font-family: var(--anye-font-mono);
+  font-size: 11px;
+  color: var(--f-ink-3);
+  letter-spacing: 0.04em;
+}
+.ai-copy-btn {
+  min-height: 26px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--f-accent-border) !important;
+  background: var(--f-accent-soft) !important;
+  color: var(--f-accent) !important;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--anye-ease), color 150ms var(--anye-ease);
+}
+.ai-copy-btn:hover {
+  background: var(--f-accent) !important;
+  color: var(--f-accent-text) !important;
+}
+.ai-code-card pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--anye-font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--f-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: none;
+}
+.ai-code-card pre::-webkit-scrollbar {
+  display: none;
+}
+.ai-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .ai-tools-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ai-tool-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--f-sidebar);
+  border: 1px solid var(--f-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ai-tool-item code {
+  font-family: var(--anye-font-mono);
+  font-size: 11.5px;
+  color: var(--f-accent);
+  font-weight: 500;
+}
+.ai-tool-item span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--f-ink-2);
+}
+.ai-pack-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--f-sidebar);
+  border: 1px solid var(--f-line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ai-pack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ai-pack-head strong {
+  font-size: 14px;
+  color: var(--f-ink);
+}
+.ai-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--f-accent-soft);
+  color: var(--f-accent);
+  font-family: var(--anye-font-mono);
+  font-size: 10.5px;
+}
+.ai-memory-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--f-accent-soft);
+  border: 1px solid var(--f-accent-border);
+  color: var(--f-ink);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.ai-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ai-meta-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--f-sidebar);
+  border: 1px solid var(--f-line);
+  font-size: 11.5px;
+  color: var(--f-ink-2);
+}
+.fc-ai-panel-foot {
+  padding: 14px 24px !important;
+  border-top: 1px solid var(--f-line) !important;
+  background: var(--f-sidebar) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+.ai-foot-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ai-dl-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: var(--f-accent) !important;
+  color: var(--f-accent-text) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+.ai-dl-secondary {
+  font-size: 12px !important;
+  color: var(--f-ink-2) !important;
+  border-bottom: 1px solid var(--f-line-strong) !important;
+  text-decoration: none !important;
+  padding-bottom: 1px;
+}
+.ai-dl-secondary:hover {
+  color: var(--f-accent) !important;
+  border-bottom-color: var(--f-accent) !important;
+}
+.fc-ai-panel-foot .ai-ver {
+  font-family: var(--anye-font-mono);
+  font-size: 11px;
+  color: var(--f-ink-3);
+}
+@media (max-width: 760px) {
+  .ai-seg-btn, .ai-pill, .ai-copy-btn {
+    min-height: 44px !important;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .gallery-topbar,
   .fc-quickbar,
@@ -3752,6 +4111,220 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
     }
   }
 
+  /* ---------- Upgraded Agent Integration Hub (MCP / CLI / Skill) ---------- */
+  function upgradeAgentPanel(){
+    const panel=document.querySelector('.fc-ai-panel');
+    if(!panel||panel.dataset.anyeHub==='1')return;
+    panel.dataset.anyeHub='1';
+
+    const stateHub={tab:'mcp',client:'claude-code',os:(/Win/i.test(navigator.platform||'')?'win':'unix')};
+
+    const INSTALL_CMD={
+      unix:'curl -fsSL https://form.lay28.top/form-design-kb.zip -o form-design-kb.zip \\\n  && unzip -oq form-design-kb.zip -d ~/.form-design-kb \\\n  && bash ~/.form-design-kb/install.sh',
+      win:'irm https://form.lay28.top/form-design-kb.zip -OutFile form-design-kb.zip\nExpand-Archive -Force form-design-kb.zip "$HOME\\.form-design-kb"\n& "$HOME\\.form-design-kb\\install.ps1"'
+    };
+
+    function mcpSnippet(client,os){
+      const py=os==='win'?'python':'python3';
+      const srv=os==='win'?'%USERPROFILE%\\\\.form-design-kb\\\\mcp_server.py':'/Users/你的用户名/.form-design-kb/mcp_server.py';
+      const srvCli=os==='win'?'$HOME\\.form-design-kb\\mcp_server.py':'$HOME/.form-design-kb/mcp_server.py';
+      if(client==='claude-code'){
+        return {
+          lang:'Terminal · Claude Code',
+          hint:'安装后直接执行这一行；或运行 form-design mcp-config --client claude-code 输出精确路径。',
+          code:'claude mcp add --transport stdio form-design -- '+py+' "'+srvCli+'"'
+        };
+      }
+      if(client==='codex'){
+        return {
+          lang:'Terminal · Codex',
+          hint:'添加到 Codex MCP 服务器列表，重启会话后自动发现 7 个设计工具。',
+          code:'codex mcp add form-design -- '+py+' "'+srvCli+'"'
+        };
+      }
+      const target=client==='cursor'?'.cursor/mcp.json':client==='antigravity'?'~/.gemini/antigravity/mcp_config.json':'mcp.json（通用）';
+      return {
+        lang:target,
+        hint:'粘贴到 '+target+'；运行 form-design mcp-config --client '+client+' 可直接复制含本机真实路径的 JSON。',
+        code:JSON.stringify({mcpServers:{'form-design':{command:py,args:[srv.replace(/\\\\/g,'\\')]}}},null,2)
+      };
+    }
+
+    const CLI_SNIPPET={
+      unix:'# 1) 检查知识库与环境\nform-design doctor --pretty\n\n# 2) 中英文大白话检索（原则 + 风格 + 效果 + 配方）\nform-design ask "Three.js 同心圆 深色海拔" --limit 4 --pretty\n\n# 3) 查第一性原理小技巧 / 场景配方 / 交付自检\nform-design principle 同心圆 --pretty\nform-design recipe --scene 落地页 --pretty\nform-design audit --pretty\n\n# 4) 生成带本机绝对路径的 MCP 配置\nform-design mcp-config --client cursor',
+      win:'# 1) 检查知识库与环境\nform-design doctor --pretty\n\n# 2) 中英文大白话检索（原则 + 风格 + 效果 + 配方）\nform-design ask "Three.js 同心圆 深色海拔" --limit 4 --pretty\n\n# 3) 查第一性原理小技巧 / 场景配方 / 交付自检\nform-design principle 同心圆 --pretty\nform-design recipe --scene 落地页 --pretty\nform-design audit --pretty\n\n# 4) 生成带本机绝对路径的 MCP 配置\nform-design mcp-config --client antigravity'
+    };
+
+    const COACH_SNIPPET={
+      unix:'curl -fsSL https://form.lay28.top/form-coach.zip -o form-coach.zip \\\n  && unzip -oq form-coach.zip -d ~/.agents/skills/',
+      win:'irm https://form.lay28.top/form-coach.zip -OutFile form-coach.zip\nExpand-Archive -Force form-coach.zip "$HOME\\.agents\\skills"'
+    };
+
+    const TOOLS_LIST=[
+      ['form_kb_search','双语加权检索原则、规则、风格、效果与配方'],
+      ['form_kb_principle','查 11 条第一性原理小技巧与失效边界'],
+      ['form_kb_style','29 种视觉风格的字体、配色、布局与避坑'],
+      ['form_kb_effect','23 种视觉/动效做法、成本与禁用条件'],
+      ['form_kb_recipe','6 大交付场景尺寸、硬性规则与字数上限'],
+      ['form_kb_audit','交付前 7 组 28 条自检清单，逐条排雷'],
+      ['form_kb_catalog','列出全部风格、效果、原则与配方目录']
+    ];
+
+    panel.innerHTML=
+      '<button class="fc-ai-panel-close" type="button" aria-label="关闭">×</button>'
+      +'<div class="fc-ai-panel-head">'
+      +'<div class="kicker">FORM / FOR AGENTS · V1.1</div>'
+      +'<h2>把 Form 设计判断接入你的 Agent</h2>'
+      +'<p>零外部依赖、纯本地离线运行。让 AI 在动手写 UI 或出图前，先检索第一性原理、取配方、跑自检。</p>'
+      +'<div class="ai-seg" role="tablist" aria-label="接入方式">'
+      +'<button class="ai-seg-btn" type="button" role="tab" data-ai-tab="mcp" aria-selected="true">MCP 服务</button>'
+      +'<button class="ai-seg-btn" type="button" role="tab" data-ai-tab="cli" aria-selected="false">CLI 命令行</button>'
+      +'<button class="ai-seg-btn" type="button" role="tab" data-ai-tab="skill" aria-selected="false">Skill 技能包</button>'
+      +'</div>'
+      +'</div>'
+      +'<div class="fc-ai-panel-body">'
+      +'<div class="ai-pane is-active" data-ai-pane="mcp">'
+      +'<div class="ai-controls">'
+      +'<div class="ai-pills" aria-label="选择客户端">'
+      +'<button class="ai-pill" type="button" data-ai-client="claude-code" aria-pressed="true">Claude Code</button>'
+      +'<button class="ai-pill" type="button" data-ai-client="cursor" aria-pressed="false">Cursor</button>'
+      +'<button class="ai-pill" type="button" data-ai-client="codex" aria-pressed="false">Codex</button>'
+      +'<button class="ai-pill" type="button" data-ai-client="antigravity" aria-pressed="false">Antigravity</button>'
+      +'<button class="ai-pill" type="button" data-ai-client="generic" aria-pressed="false">通用 JSON</button>'
+      +'</div>'
+      +'<div class="ai-pills" aria-label="操作系统">'
+      +'<button class="ai-pill" type="button" data-ai-os="unix" aria-pressed="'+(stateHub.os==='unix')+'">macOS / Linux</button>'
+      +'<button class="ai-pill" type="button" data-ai-os="win" aria-pressed="'+(stateHub.os==='win')+'">Windows</button>'
+      +'</div>'
+      +'</div>'
+      +'<section class="ai-section">'
+      +'<div class="ai-section-head"><h3 class="ai-section-title"><span class="ai-step-num">1</span>一键下载并安装本地知识库</h3></div>'
+      +'<p class="ai-hint">同时装好 CLI、Agent Skill 与 8 份 JSON 知识库（含 07 设计小技巧），并自动运行 doctor 自检。</p>'
+      +'<div class="ai-code-card"><div class="ai-code-bar"><span class="ai-code-lang" data-ai-install-lang></span><button class="ai-copy-btn" type="button" data-ai-copy="ai-mcp-install">复制</button></div><pre id="ai-mcp-install"></pre></div>'
+      +'</section>'
+      +'<section class="ai-section">'
+      +'<div class="ai-section-head"><h3 class="ai-section-title"><span class="ai-step-num">2</span>把 MCP 服务接入客户端</h3></div>'
+      +'<p class="ai-hint" data-ai-mcp-hint></p>'
+      +'<div class="ai-code-card"><div class="ai-code-bar"><span class="ai-code-lang" data-ai-mcp-lang></span><button class="ai-copy-btn" type="button" data-ai-copy="ai-mcp-cfg">复制</button></div><pre id="ai-mcp-cfg"></pre></div>'
+      +'</section>'
+      +'<section class="ai-section">'
+      +'<div class="ai-section-head"><h3 class="ai-section-title"><span class="ai-step-num">3</span>接入后立即可用的 7 个 MCP 工具</h3></div>'
+      +'<div class="ai-tools-grid">'+TOOLS_LIST.map((t)=>'<div class="ai-tool-item"><code>'+t[0]+'</code><span>'+t[1]+'</span></div>').join('')+'</div>'
+      +'</section>'
+      +'</div>'
+      +'<div class="ai-pane" data-ai-pane="cli">'
+      +'<div class="ai-controls">'
+      +'<div class="ai-meta-strip"><span class="ai-meta-chip">纯 UTF-8 JSON</span><span class="ai-meta-chip">中英双语加权</span><span class="ai-meta-chip">零依赖 · Python 3</span></div>'
+      +'<div class="ai-pills" aria-label="操作系统">'
+      +'<button class="ai-pill" type="button" data-ai-os="unix" aria-pressed="'+(stateHub.os==='unix')+'">macOS / Linux</button>'
+      +'<button class="ai-pill" type="button" data-ai-os="win" aria-pressed="'+(stateHub.os==='win')+'">Windows</button>'
+      +'</div>'
+      +'</div>'
+      +'<section class="ai-section">'
+      +'<div class="ai-section-head"><h3 class="ai-section-title"><span class="ai-step-num">1</span>安装命令（自动注册 PATH）</h3></div>'
+      +'<div class="ai-code-card"><div class="ai-code-bar"><span class="ai-code-lang" data-ai-cli-install-lang></span><button class="ai-copy-btn" type="button" data-ai-copy="ai-cli-install">复制</button></div><pre id="ai-cli-install"></pre></div>'
+      +'</section>'
+      +'<section class="ai-section">'
+      +'<div class="ai-section-head"><h3 class="ai-section-title"><span class="ai-step-num">2</span>常用命令速查（全部支持 --pretty）</h3></div>'
+      +'<p class="ai-hint">适合一次性终端脚本、CI 质量门禁或让任意能跑 Shell 的 Agent 直接查询。</p>'
+      +'<div class="ai-code-card"><div class="ai-code-bar"><span class="ai-code-lang">CLI · form-design v1.1</span><button class="ai-copy-btn" type="button" data-ai-copy="ai-cli-cmds">复制</button></div><pre id="ai-cli-cmds"></pre></div>'
+      +'</section>'
+      +'</div>'
+      +'<div class="ai-pane" data-ai-pane="skill">'
+      +'<div class="ai-pack-card">'
+      +'<div class="ai-pack-head"><strong>form-design-kb · 设计判断知识库</strong><span class="ai-badge">推荐 · v1.1</span></div>'
+      +'<p class="ai-hint">打包了 8 份 JSON 知识文件（含 11 条第一性原理设计技巧）、CLI 与 7 个 MCP 工具。装入 ~/.agents/skills/form-design 后 Agent 会先查规则再动手。</p>'
+      +'<div class="ai-code-card"><div class="ai-code-bar"><span class="ai-code-lang" data-ai-skill-lang></span><button class="ai-copy-btn" type="button" data-ai-copy="ai-skill-kb">复制</button></div><pre id="ai-skill-kb"></pre></div>'
+      +'</div>'
+      +'<div class="ai-pack-card">'
+      +'<div class="ai-pack-head"><strong>form-coach · 小白出图教练</strong><span class="ai-badge">5 场景 · 12 配方</span></div>'
+      +'<p class="ai-hint">面向不懂设计的用户：说一句大白话（标题、时间、卖点），Agent 自动出两版可直接使用的图并完成对比度/字数自检。</p>'
+      +'<div class="ai-code-card"><div class="ai-code-bar"><span class="ai-code-lang" data-ai-coach-lang></span><button class="ai-copy-btn" type="button" data-ai-copy="ai-skill-coach">复制</button></div><pre id="ai-skill-coach"></pre></div>'
+      +'</div>'
+      +'<div class="ai-memory-box" id="fc-memory"></div>'
+      +'</div>'
+      +'</div>'
+      +'<div class="fc-ai-panel-foot">'
+      +'<div class="ai-foot-links">'
+      +'<a class="ai-dl-primary" href="https://form.lay28.top/form-design-kb.zip" download>下载 form-design-kb.zip</a>'
+      +'<a class="ai-dl-secondary" href="https://form.lay28.top/form-coach.zip" download>form-coach.zip</a>'
+      +'</div>'
+      +'<span class="ai-ver">v1.1 · 7 MCP Tools · 8 JSON KB</span>'
+      +'</div>';
+
+    function renderHub(){
+      panel.querySelectorAll('[data-ai-tab]').forEach((b)=>b.setAttribute('aria-selected',String(b.dataset.aiTab===stateHub.tab)));
+      panel.querySelectorAll('[data-ai-pane]').forEach((p)=>p.classList.toggle('is-active',p.dataset.aiPane===stateHub.tab));
+      panel.querySelectorAll('[data-ai-client]').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.aiClient===stateHub.client)));
+      panel.querySelectorAll('[data-ai-os]').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.aiOs===stateHub.os)));
+
+      const osLabel=stateHub.os==='win'?'PowerShell · Windows':'Terminal · macOS / Linux';
+      const inst=INSTALL_CMD[stateHub.os];
+      const mcp=mcpSnippet(stateHub.client,stateHub.os);
+
+      panel.querySelector('[data-ai-install-lang]').textContent=osLabel;
+      panel.querySelector('#ai-mcp-install').textContent=inst;
+      panel.querySelector('[data-ai-mcp-hint]').textContent=mcp.hint;
+      panel.querySelector('[data-ai-mcp-lang]').textContent=mcp.lang;
+      panel.querySelector('#ai-mcp-cfg').textContent=mcp.code;
+
+      panel.querySelector('[data-ai-cli-install-lang]').textContent=osLabel;
+      panel.querySelector('#ai-cli-install').textContent=inst;
+      panel.querySelector('#ai-cli-cmds').textContent=CLI_SNIPPET[stateHub.os];
+
+      panel.querySelector('[data-ai-skill-lang]').textContent=osLabel;
+      panel.querySelector('#ai-skill-kb').textContent=inst;
+      panel.querySelector('[data-ai-coach-lang]').textContent=osLabel;
+      panel.querySelector('#ai-skill-coach').textContent=COACH_SNIPPET[stateHub.os];
+
+      const mem=panel.querySelector('#fc-memory');
+      if(mem){
+        let list=[];
+        try{list=JSON.parse(localStorage.getItem('form-coach-reasons-v1')||'[]')}catch(e){}
+        if(!list.length){
+          mem.textContent='教练偏好记忆：还没有记录。你在画布收藏案例时回答一句「你借的是哪一个」，后续出图会优先朝你的审美偏好收敛。';
+        }else{
+          const tally={};
+          list.forEach((r)=>{tally[r.reason]=(tally[r.reason]||0)+1});
+          const top=Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0];
+          mem.textContent='教练偏好记忆：你已在 '+list.length+' 次收藏中做过审美标记，最常借鉴的是「'+top+'」。';
+        }
+      }
+    }
+
+    panel.addEventListener('click',function(e){
+      const closeBtn=e.target.closest('.fc-ai-panel-close');
+      if(closeBtn){
+        panel.classList.remove('is-open');
+        const m=document.querySelector('.fc-ai-mask');
+        if(m)m.classList.remove('is-open');
+        return;
+      }
+      const tab=e.target.closest('[data-ai-tab]');
+      if(tab){stateHub.tab=tab.dataset.aiTab;renderHub();return;}
+      const cli=e.target.closest('[data-ai-client]');
+      if(cli){stateHub.client=cli.dataset.aiClient;renderHub();return;}
+      const osb=e.target.closest('[data-ai-os]');
+      if(osb){stateHub.os=osb.dataset.aiOs;renderHub();return;}
+      const cp=e.target.closest('[data-ai-copy]');
+      if(cp){
+        const pre=panel.querySelector('#'+cp.dataset.aiCopy);
+        if(!pre)return;
+        const txt=pre.textContent;
+        const done=()=>{cp.textContent='已复制 ✓';setTimeout(()=>{cp.textContent='复制'},1500);};
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(done).catch(()=>{});
+        }else{
+          const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+          try{document.execCommand('copy');done();}catch(err){}
+          document.body.removeChild(ta);
+        }
+      }
+    });
+
+    renderHub();
+  }
+
   // Capture-phase click handler for sidebar Category buttons ([data-open-facet])
   // Fixes form-ui-v7-js bug where hidden .fc-group-btn in closed dialog blocked reopening,
   // and works reliably on every route & after 30s timeout.
@@ -3787,12 +4360,14 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
 
   function runAll(){
     enhanceBrandSeal();
+    upgradeAgentPanel();
     if(typeof window.__formTickFacets==='function')window.__formTickFacets();
     requestAnimationFrame(function(){
       enhanceBrandSeal();
+      upgradeAgentPanel();
       if(typeof window.__formTickFacets==='function')window.__formTickFacets();
     });
-    setTimeout(enhanceBrandSeal,120);
+    setTimeout(function(){enhanceBrandSeal();upgradeAgentPanel();},120);
   }
 
   // Observe #app mutations so EVERY route/view transition (hashchange, back button, reset, filter) stays 100% synced!

@@ -1,119 +1,384 @@
 #!/usr/bin/env python3
-"""form-design CLI：把设计知识库变成 Agent 可以直接调用的命令。
+"""form-design CLI：把 FORM 设计知识库变成 Agent 与人类都能直接调用的命令。
 
 用法:
-  form-design ask "海报字体怎么选"
-  form-design list styles|effects|recipes|audit|topics
-  form-design style editorial
-  form-design effect parallax
-  form-design recipe --scene 招生海报
-  form-design audit --json
+  form-design ask "海报字体怎么选" [--limit 8] [--pretty]
+  form-design principle [id|关键词] [--pretty]
+  form-design list styles|effects|recipes|audit|topics|principles [--pretty]
+  form-design style editorial [--pretty]
+  form-design effect parallax [--pretty]
+  form-design recipe --scene 招生海报 [--pretty]
+  form-design audit [--pretty]
+  form-design doctor [--pretty]
+  form-design mcp-config [--client claude-code|cursor|codex|antigravity|generic]
   form-design mcp            # 启动 MCP stdio 服务
+  form-design handbook       # 输出 Agent 接入手册
 
-所有输出都是 JSON（--pretty 可读性更好），方便 Agent 直接解析。
+所有检索与检查输出都是干净的 UTF-8 JSON，方便 Agent 直接解析。
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
+VERSION = "1.1.0"
 ROOT = Path(__file__).resolve().parent
 if ROOT.name == "bin":
     ROOT = ROOT.parent
 KB = ROOT / "knowledge"
+CORE_FILES = ("typography", "color", "layout", "styles", "effects", "recipes", "audit", "minimal-knowledge")
 
 
-def load(name: str):
+def load(name: str, optional: bool = False):
     path = KB / f"{name}.json"
     if not path.exists():
+        if optional:
+            return {}
         raise SystemExit(f"缺少知识文件：{path}")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _norm(text: str) -> str:
-    return "".join(str(text).lower().split())
+def _tokenize(text: str) -> list[str]:
+    """双语分词：保留 >=2 字符的英文/数字词 + 中文 2 字滑窗，避免英文误匹配碎片。"""
+    s = str(text or "").lower().strip()
+    if not s:
+        return []
+    tokens: list[str] = []
+    # English / numeric words (e.g., "three.js", "dark-tech", "apca", "3d")
+    for w in re.findall(r"[a-z0-9][a-z0-9._-]{1,}", s):
+        tokens.append(w)
+    # Chinese contiguous runs -> 2-char bigrams (plus full run if len == 2..4)
+    for run in re.findall(r"[\u4e00-\u9fff]+", s):
+        if len(run) == 1:
+            tokens.append(run)
+        else:
+            if 2 <= len(run) <= 4:
+                tokens.append(run)
+            for i in range(len(run) - 1):
+                tokens.append(run[i:i + 2])
+    # Preserve order, deduplicate
+    seen = set()
+    out = []
+    for t in tokens:
+        if t not in seen:
+            seen.add(t)
+            out.append(t)
+    return out
+
+
+def _score(query: str, title: str, keywords: list[str] | None, body: str, item_id: str = "") -> int:
+    q = str(query or "").lower().strip()
+    if not q:
+        return 1
+    title_l = str(title or "").lower()
+    id_l = str(item_id or "").lower()
+    kw_l = " ".join(str(k).lower() for k in (keywords or []))
+    body_l = str(body or "").lower()
+
+    pts = 0
+    if q == id_l or q == title_l:
+        pts += 20
+    elif q in title_l or (id_l and q in id_l):
+        pts += 12
+    elif q in kw_l:
+        pts += 9
+    elif q in body_l:
+        pts += 5
+
+    tokens = _tokenize(q)
+    if not tokens:
+        return pts
+
+    matched = 0
+    for tok in tokens:
+        hit = False
+        if tok in title_l or (id_l and tok in id_l):
+            pts += 4
+            hit = True
+        if tok in kw_l:
+            pts += 3
+            hit = True
+        if tok in body_l:
+            pts += 1
+            hit = True
+        if hit:
+            matched += 1
+
+    # Require meaningful coverage for multi-token queries
+    if pts == 0 or (len(tokens) >= 3 and matched == 1 and pts < 4):
+        return 0
+    if matched == len(tokens) and len(tokens) > 1:
+        pts += 4
+    return pts
 
 
 def _match(query: str, haystack: str) -> bool:
-    q, h = _norm(query), _norm(haystack)
-    if not q:
-        return True
-    if q in h:
-        return True
-    # 中文按 2 字滑窗，英文按整词
-    tokens = [q[i:i + 2] for i in range(len(q) - 1)] if len(q) > 1 else [q]
-    return any(t in h for t in tokens if len(t) > 1)
+    return _score(query, haystack, [], haystack) > 0
 
 
 def search(query: str, limit: int = 8) -> dict:
-    """跨知识库检索：规则、风格、效果、配方都会被检索。"""
+    """跨 8 份知识库加权检索：核心原则、规则、视觉风格、视觉效果与场景配方。"""
     results: list[dict] = []
-    topics = []
+
+    # 1. Minimal knowledge / first-principles design tips
+    mk = load("minimal-knowledge", optional=True)
+    for t in mk.get("topics", []):
+        body = " ".join([t.get("summary", ""), " ".join(t.get("rules", [])), " ".join(t.get("anti_patterns", []))])
+        sc = _score(query, t.get("title", ""), t.get("keywords", []), body, t.get("id", ""))
+        if sc > 0:
+            results.append({
+                "type": "principle",
+                "score": sc + 2,
+                "id": t["id"],
+                "title": t["title"],
+                "summary": t.get("summary", ""),
+                "rules": t.get("rules", []),
+                "checks": t.get("checks", []),
+                "anti_patterns": t.get("anti_patterns", []),
+            })
+
+    # 2. Core domain rules (typography / color / layout)
     for name in ("typography", "color", "layout"):
         for t in load(name).get("topics", []):
-            topics.append(t)
-    for t in topics:
-        blob = " ".join([t.get("title", ""), t.get("summary", ""), " ".join(t.get("rules", [])),
-                         " ".join(t.get("keywords", []))])
-        if _match(query, blob):
-            results.append({"type": "rule", "score": 3, "id": t["id"], "title": t["title"],
-                            "summary": t.get("summary", ""), "rules": t.get("rules", []),
-                            "checks": t.get("checks", [])})
+            body = " ".join([t.get("summary", ""), " ".join(t.get("rules", [])), " ".join(t.get("checks", []))])
+            sc = _score(query, t.get("title", ""), t.get("keywords", []), body, t.get("id", ""))
+            if sc > 0:
+                results.append({
+                    "type": "rule",
+                    "domain": name,
+                    "score": sc + 1,
+                    "id": t["id"],
+                    "title": t["title"],
+                    "summary": t.get("summary", ""),
+                    "rules": t.get("rules", []),
+                    "checks": t.get("checks", []),
+                })
 
+    # 3. Visual styles
     for s in load("styles").get("styles", []):
-        blob = " ".join([s["name"], s.get("look", ""), s.get("feel", ""), s.get("use", ""),
-                         " ".join(s.get("keywords", []))])
-        if _match(query, blob):
-            results.append({"type": "style", "score": 3, "id": s["id"], "title": s["name"],
-                            "look": s.get("look"), "feel": s.get("feel"), "use": s.get("use"),
-                            "avoid": s.get("avoid"), "color": s.get("color"),
-                            "typography": s.get("typography"), "pitfalls": s.get("pitfalls")})
+        body = " ".join([s.get("look", ""), s.get("feel", ""), s.get("use", ""), s.get("avoid", "")])
+        sc = _score(query, s["name"], s.get("keywords", []), body, s.get("id", ""))
+        if sc > 0:
+            results.append({
+                "type": "style",
+                "score": sc + 1,
+                "id": s["id"],
+                "title": s["name"],
+                "look": s.get("look"),
+                "feel": s.get("feel"),
+                "use": s.get("use"),
+                "avoid": s.get("avoid"),
+                "color": s.get("color"),
+                "typography": s.get("typography"),
+                "pitfalls": s.get("pitfalls"),
+            })
 
+    # 4. Visual effects
     for e in load("effects").get("effects", []):
-        blob = " ".join([e["name"], e.get("what", ""), " ".join(e.get("keywords", []))])
-        if _match(query, blob):
-            results.append({"type": "effect", "score": 2, "id": e["id"], "title": e["name"],
-                            "what": e.get("what"), "how": e.get("how"), "when": e.get("when"),
-                            "avoid": e.get("avoid"), "cost": e.get("cost")})
+        body = " ".join([e.get("what", ""), e.get("how", ""), e.get("when", "")])
+        sc = _score(query, e["name"], e.get("keywords", []), body, e.get("id", ""))
+        if sc > 0:
+            results.append({
+                "type": "effect",
+                "score": sc,
+                "id": e["id"],
+                "title": e["name"],
+                "what": e.get("what"),
+                "how": e.get("how"),
+                "when": e.get("when"),
+                "avoid": e.get("avoid"),
+                "cost": e.get("cost"),
+            })
 
+    # 5. Delivery recipes
     for r in load("recipes").get("recipes", []):
-        blob = " ".join([r["scene"], r.get("style", ""), " ".join(r.get("keywords", []))])
-        if _match(query, blob):
-            results.append({"type": "recipe", "score": 4, "id": r["id"], "title": r["scene"],
-                            "style": r.get("style"), "output": r.get("output"),
-                            "rules": r.get("rules"), "copy_limit": r.get("copy_limit")})
+        body = " ".join([r.get("style", ""), " ".join(r.get("rules", []))])
+        sc = _score(query, r["scene"], r.get("keywords", []), body, r.get("id", ""))
+        if sc > 0:
+            results.append({
+                "type": "recipe",
+                "score": sc + 2,
+                "id": r["id"],
+                "title": r["scene"],
+                "style": r.get("style"),
+                "output": r.get("output"),
+                "rules": r.get("rules"),
+                "copy_limit": r.get("copy_limit"),
+            })
 
     results.sort(key=lambda x: (-x["score"], x["title"]))
     return {"query": query, "count": len(results), "results": results[:limit]}
 
 
+def principle_detail(name: str = "") -> dict:
+    mk = load("minimal-knowledge", optional=True)
+    topics = mk.get("topics", [])
+    if not name:
+        return {
+            "method": mk.get("method", {}),
+            "count": len(topics),
+            "principles": [{"id": t["id"], "title": t["title"], "summary": t.get("summary", "")} for t in topics],
+        }
+    best = None
+    best_sc = 0
+    for t in topics:
+        body = " ".join([t.get("summary", ""), " ".join(t.get("rules", []))])
+        sc = _score(name, t.get("title", ""), t.get("keywords", []), body, t.get("id", ""))
+        if sc > best_sc:
+            best_sc = sc
+            best = t
+    if best:
+        return {"principle": best, "method": mk.get("method", {})}
+    return {"error": f"没有找到设计原则「{name}」", "available": [{"id": t["id"], "title": t["title"]} for t in topics]}
+
+
 def audit() -> dict:
     groups = load("audit").get("groups", [])
     items = [i for g in groups for i in g.get("items", [])]
-    return {"total": len(items), "groups": groups,
-            "tip": "逐条检查，任何一条不通过就先改这一条，不要同时改多处。"}
+    return {
+        "total": len(items),
+        "groups": groups,
+        "tip": "逐条检查，任何一条不通过就先改这一条，不要同时改多处。",
+    }
 
 
 def style_detail(name: str) -> dict:
+    best = None
+    best_sc = 0
     for s in load("styles").get("styles", []):
-        if name and (_match(name, s["name"]) or name == s["id"]):
-            return {"style": s}
+        sc = _score(name, s["name"], s.get("keywords", []), s.get("look", ""), s.get("id", ""))
+        if sc > best_sc:
+            best_sc = sc
+            best = s
+    if best:
+        return {"style": best}
     return {"error": f"没有找到风格「{name}」", "available": [s["name"] for s in load("styles")["styles"]]}
 
 
 def effect_detail(name: str) -> dict:
+    best = None
+    best_sc = 0
     for e in load("effects").get("effects", []):
-        if name and (_match(name, e["name"]) or name == e["id"]):
-            return {"effect": e}
+        sc = _score(name, e["name"], e.get("keywords", []), e.get("what", ""), e.get("id", ""))
+        if sc > best_sc:
+            best_sc = sc
+            best = e
+    if best:
+        return {"effect": best}
     return {"error": f"没有找到效果「{name}」", "available": [e["name"] for e in load("effects")["effects"]]}
 
 
 def recipe_for(scene: str) -> dict:
-    hits = [r for r in load("recipes")["recipes"] if _match(scene, " ".join([r["scene"], " ".join(r.get("keywords", []))]))]
-    return {"scene": scene, "count": len(hits), "recipes": hits}
+    hits = []
+    for r in load("recipes")["recipes"]:
+        sc = _score(scene, r["scene"], r.get("keywords", []), r.get("style", ""), r.get("id", ""))
+        if sc > 0:
+            hits.append((sc, r))
+    hits.sort(key=lambda pair: -pair[0])
+    return {"scene": scene, "count": len(hits), "recipes": [r for _, r in hits]}
+
+
+def catalog(what: str = "styles") -> dict:
+    if what == "styles":
+        return {"styles": [{"id": s["id"], "name": s["name"], "use": s.get("use")} for s in load("styles")["styles"]]}
+    if what == "effects":
+        return {"effects": [{"id": e["id"], "name": e["name"], "when": e.get("when")} for e in load("effects")["effects"]]}
+    if what == "recipes":
+        return {"recipes": [{"id": r["id"], "scene": r["scene"], "style": r.get("style")} for r in load("recipes")["recipes"]]}
+    if what == "principles":
+        mk = load("minimal-knowledge", optional=True)
+        return {"principles": [{"id": t["id"], "title": t["title"], "summary": t.get("summary", "")} for t in mk.get("topics", [])]}
+    if what == "audit":
+        return audit()
+    topics = []
+    for f in ("typography", "color", "layout"):
+        topics += [{"id": t["id"], "domain": f, "title": t["title"]} for t in load(f)["topics"]]
+    return {"topics": topics}
+
+
+def doctor() -> dict:
+    mcp_path = ROOT / "mcp_server.py"
+    files_status = {}
+    ok = True
+    for name in CORE_FILES:
+        p = KB / f"{name}.json"
+        if p.exists():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                count = sum(len(v) for v in data.values() if isinstance(v, list))
+                files_status[f"{name}.json"] = {"ok": True, "entries": count}
+            except Exception as exc:
+                files_status[f"{name}.json"] = {"ok": False, "error": str(exc)}
+                ok = False
+        else:
+            files_status[f"{name}.json"] = {"ok": False, "error": "missing"}
+            ok = False
+
+    sample = search("同心圆 对比度", limit=2)
+    search_ok = sample.get("count", 0) > 0
+    if not search_ok or not mcp_path.exists():
+        ok = False
+
+    return {
+        "ok": ok,
+        "version": VERSION,
+        "python": sys.version.split()[0],
+        "root": str(ROOT),
+        "mcp_server": str(mcp_path),
+        "mcp_server_exists": mcp_path.exists(),
+        "search_smoke_ok": search_ok,
+        "knowledge_files": files_status,
+    }
+
+
+def mcp_config(client: str = "generic") -> dict:
+    py = "python" if os.name == "nt" else "python3"
+    server = str((ROOT / "mcp_server.py").resolve())
+    json_cfg = {
+        "mcpServers": {
+            "form-design": {
+                "command": py,
+                "args": [server],
+            }
+        }
+    }
+    if client == "claude-code":
+        return {
+            "client": "claude-code",
+            "command": f'claude mcp add --transport stdio form-design -- {py} "{server}"',
+            "config_json": json_cfg,
+        }
+    if client == "codex":
+        return {
+            "client": "codex",
+            "command": f'codex mcp add form-design -- {py} "{server}"',
+            "config_json": json_cfg,
+        }
+    if client == "cursor":
+        return {
+            "client": "cursor",
+            "file": ".cursor/mcp.json",
+            "config_json": json_cfg,
+        }
+    if client == "antigravity":
+        return {
+            "client": "antigravity",
+            "file": "~/.gemini/antigravity/mcp_config.json",
+            "config_json": json_cfg,
+        }
+    return {"client": "generic", "config_json": json_cfg}
 
 
 def emit(data: dict, pretty: bool = False) -> None:
@@ -121,49 +386,56 @@ def emit(data: dict, pretty: bool = False) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="form-design", description="FORM 设计知识库 CLI")
-    ap.add_argument("--pretty", action="store_true", help="格式化输出")
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--pretty", action="store_true", default=argparse.SUPPRESS, help="格式化输出 JSON")
+
+    ap = argparse.ArgumentParser(prog="form-design", description="FORM 设计知识库 CLI（v1.1）")
+    ap.add_argument("--pretty", action="store_true", default=False, help="格式化输出 JSON")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_ask = sub.add_parser("ask", help="用大白话问设计问题")
+    p_ask = sub.add_parser("ask", parents=[common], help="用大白话或中英文关键词检索设计知识")
     p_ask.add_argument("question")
     p_ask.add_argument("--limit", type=int, default=8)
 
-    sub.add_parser("list", help="列出可检索的主题").add_argument("what",
-                    choices=["styles", "effects", "recipes", "audit", "topics"])
+    p_pr = sub.add_parser("principle", parents=[common], help="查看第一性原理与设计小技巧（含四问与边界）")
+    p_pr.add_argument("name", nargs="?", default="")
 
-    p_style = sub.add_parser("style", help="查看某一种视觉风格")
+    sub.add_parser("list", parents=[common], help="列出可检索目录").add_argument(
+        "what", choices=["styles", "effects", "recipes", "audit", "topics", "principles"]
+    )
+
+    p_style = sub.add_parser("style", parents=[common], help="查看某一种视觉风格")
     p_style.add_argument("name")
 
-    p_effect = sub.add_parser("effect", help="查看某一种视觉效果")
+    p_effect = sub.add_parser("effect", parents=[common], help="查看某一种视觉效果")
     p_effect.add_argument("name")
 
-    p_recipe = sub.add_parser("recipe", help="按场景取配方")
+    p_recipe = sub.add_parser("recipe", parents=[common], help="按场景取可执行配方")
     p_recipe.add_argument("--scene", required=True)
 
-    sub.add_parser("audit", help="输出交付前检查清单")
+    sub.add_parser("audit", parents=[common], help="输出交付前检查清单")
+    sub.add_parser("doctor", parents=[common], help="检查本地知识库、Python 环境与 MCP 状态")
+
+    p_cfg = sub.add_parser("mcp-config", parents=[common], help="打印带真实本机路径的 MCP 客户端配置")
+    p_cfg.add_argument(
+        "--client",
+        choices=["claude-code", "cursor", "codex", "antigravity", "generic"],
+        default="generic",
+    )
+
     sub.add_parser("mcp", help="启动 MCP stdio 服务")
     sub.add_parser("handbook", help="输出 Agent 接入手册（Markdown）")
 
     args = ap.parse_args(argv)
-    pretty = args.pretty
+    pretty = bool(getattr(args, "pretty", False))
 
     if args.cmd == "ask":
         emit(search(args.question, args.limit), pretty)
+    elif args.cmd == "principle":
+        emit(principle_detail(args.name), pretty)
     elif args.cmd == "list":
-        if args.what == "styles":
-            emit({"styles": [{"id": s["id"], "name": s["name"], "use": s.get("use")} for s in load("styles")["styles"]]}, pretty)
-        elif args.what == "effects":
-            emit({"effects": [{"id": e["id"], "name": e["name"], "when": e.get("when")} for e in load("effects")["effects"]]}, pretty)
-        elif args.what == "recipes":
-            emit({"recipes": [{"id": r["id"], "scene": r["scene"], "style": r.get("style")} for r in load("recipes")["recipes"]]}, pretty)
-        elif args.what == "audit":
-            emit(audit(), pretty)
-        else:
-            topics = []
-            for name in ("typography", "color", "layout"):
-                topics += [{"id": t["id"], "title": t["title"]} for t in load(name)["topics"]]
-            emit({"topics": topics}, pretty)
+        emit(catalog(args.what), pretty)
     elif args.cmd == "style":
         emit(style_detail(args.name), pretty)
     elif args.cmd == "effect":
@@ -172,11 +444,20 @@ def main(argv: list[str] | None = None) -> int:
         emit(recipe_for(args.scene), pretty)
     elif args.cmd == "audit":
         emit(audit(), pretty)
+    elif args.cmd == "doctor":
+        res = doctor()
+        emit(res, pretty)
+        return 0 if res["ok"] else 1
+    elif args.cmd == "mcp-config":
+        emit(mcp_config(args.client), True)
     elif args.cmd == "handbook":
         path = ROOT / "AGENT-HANDBOOK.md"
         sys.stdout.write(path.read_text(encoding="utf-8") if path.exists() else "缺少 AGENT-HANDBOOK.md")
     elif args.cmd == "mcp":
-        os.execv(sys.executable, [sys.executable, str(ROOT / "mcp_server.py")])
+        mcp_script = str(ROOT / "mcp_server.py")
+        if os.name == "nt":
+            return subprocess.call([sys.executable, mcp_script])
+        os.execv(sys.executable, [sys.executable, mcp_script])
     return 0
 
 
