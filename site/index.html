@@ -2013,7 +2013,410 @@ route();
   setTimeout(function(){clearInterval(timer)},30000);
   tick();
 })();
-</script><style id="form-ui-v6">
+</script><style id="form-minimal-kb-css">
+/* ============ FORM · 07 最小知识集（Visual-First 图解卡片） ============ */
+.mk-wrap{display:flex;flex-direction:column;gap:28px;padding-bottom:48px}
+.mk-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.mk-head-copy{display:flex;flex-direction:column;gap:8px;max-width:640px}
+.mk-kicker{font-size:12px;color:#526149;letter-spacing:.08em}
+.mk-head h1{margin:0;font-family:"Instrument Serif","Noto Serif SC",Georgia,serif;font-size:clamp(28px,3.6vw,40px);line-height:1.2;font-weight:500;color:#181a17}
+.mk-head p{margin:0;font-size:14px;line-height:1.75;color:#4c5249}
+.mk-method-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mk-pill-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#e8ebe4;color:#2c3428;font-size:12px;line-height:1.2}
+.mk-pill-tag b{color:#3c5234;font-weight:600}
+.mk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.mk-filters{display:flex;flex-wrap:wrap;gap:8px}
+.mk-filter-btn{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid rgba(24,26,23,.14)!important;background:#ffffff!important;color:#4c5249!important;font-size:12px;cursor:pointer;white-space:nowrap;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.mk-filter-btn:hover{border-color:#3c5234!important;color:#181a17!important}
+.mk-filter-btn[aria-pressed="true"]{background:#283124!important;border-color:#283124!important;color:#f5f4ef!important;font-weight:500}
+.mk-count{font-size:12px;color:#5c6358}
+.mk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.mk-grid{grid-template-columns:minmax(0,1fr)}}
+.mk-card{background:#ffffff;border:1px solid rgba(24,26,23,.11);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:0 1px 2px rgba(24,26,23,.04),0 10px 26px -16px rgba(24,26,23,.12);transition:border-color .18s ease}
+.mk-card:hover{border-color:rgba(60,82,52,.42)}
+.mk-stage{background:#f3f4ef;border:1px solid rgba(24,26,23,.08);border-radius:8px;min-height:184px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.mk-caption{display:flex;flex-direction:column;gap:8px;padding:2px 6px 4px;flex:1}
+.mk-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#5c6358}
+.mk-meta strong{color:#3c5234;font-weight:500}
+.mk-title{margin:0;font-size:18px;line-height:1.35;font-weight:600;color:#181a17}
+.mk-one{margin:0;font-size:13px;line-height:1.7;color:#454c42}
+.mk-tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
+.mk-tag{padding:3px 8px;border-radius:6px;background:#eef0ea;color:#444b41;font-size:12px}
+.mk-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(24,26,23,.08)}
+.mk-toggle-btn,.mk-copy-btn{min-height:36px;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap;border:1px solid rgba(24,26,23,.14)!important;background:#ffffff!important;color:#222620!important;transition:border-color .16s ease,background-color .16s ease}
+.mk-toggle-btn:hover,.mk-copy-btn:hover{border-color:#3c5234!important}
+.mk-copy-btn{background:#283124!important;border-color:#283124!important;color:#f5f4ef!important}
+.mk-four{display:none;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:#f5f6f2;border:1px solid rgba(24,26,23,.08)}
+.mk-card.is-open .mk-four{display:flex}
+.mk-q-row{display:grid;grid-template-columns:108px minmax(0,1fr);gap:8px;font-size:12px;line-height:1.65;padding-top:6px;border-top:1px solid rgba(24,26,23,.07)}
+.mk-q-row:first-child{border-top:0;padding-top:0}
+.mk-q-k{color:#3c5234;font-weight:600}
+.mk-q-v{color:#2c3229}
+@media(max-width:600px){.mk-q-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+.mk-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.mk-box{background:#ffffff;border:1px solid rgba(24,26,23,.12);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mk-box.is-good{border-color:#3c5234;background:#fbfcf9}
+.mk-lbl{font-size:12px;color:#5c6358}
+.mk-lbl.is-good{color:#3c5234;font-weight:500}
+.mk-meter{display:flex;align-items:center;gap:8px;font-size:12px;color:#454c42}
+.mk-meter-track{flex:1;height:6px;border-radius:999px;background:#e3e6de;overflow:hidden}
+.mk-meter-fill{height:100%;border-radius:999px;background:#3c5234}
+.mk-meter-fill.is-muted{background:#7d8578}
+.mk-race-track{height:28px;border-radius:999px;background:#ffffff;border:1px solid rgba(24,26,23,.14);padding:3px;position:relative;overflow:hidden}
+.mk-race-track.is-good{border-color:#3c5234}
+.mk-race-pill{height:20px;width:64px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:500}
+.mk-race-pill.is-good{background:#283124;color:#f5f4ef;transition:transform 260ms cubic-bezier(.16,1,.3,1)}
+.mk-race-pill.is-bad{background:#dfe2da;color:#454c42;transition:transform 560ms cubic-bezier(.7,0,.84,0)}
+.mk-race-on .mk-race-pill{transform:translateX(116px)}
+.mk-mini-btn{min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid #3c5234;background:#ffffff;color:#283124;font-size:12px;cursor:pointer;white-space:nowrap}
+.mk-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:12px;color:#454c42}
+.mk-sliders input[type="range"]{width:100%;accent-color:#3c5234;min-height:32px}
+.mk-elev{position:relative;height:112px;display:flex;align-items:flex-end;justify-content:center}
+.mk-elev-0{width:100%;height:112px;border-radius:8px;background:#121512;border:1px solid rgba(255,255,255,.1);padding:8px 10px;color:#b4bcb0;font-size:12px}
+.mk-elev-1{position:absolute;bottom:8px;width:84%;height:76px;border-radius:8px;background:#1c201c;border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);padding:8px 10px;color:#dce2d8;font-size:12px}
+.mk-elev-2{position:absolute;bottom:16px;width:66%;height:40px;border-radius:8px;background:#272d26;border:1px solid #9dc08b;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);padding:0 10px;display:flex;align-items:center;justify-content:space-between;color:#f5f4ef;font-size:12px}
+.mk-loop{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.mk-canon{padding:16px 18px;border-radius:16px;background:#f3f4ef;border:1px solid rgba(24,26,23,.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#3d443a}
+</style><script id="form-minimal-kb-js">
+(function(){
+  if(typeof DESIGN_PLAYBOOK==='undefined'||!DESIGN_PLAYBOOK.sections)return;
+
+  const MK_CATS=[
+    {id:'all',label:'全部图解'},
+    {id:'visual',label:'视觉与光学'},
+    {id:'interaction',label:'体验与动效'},
+    {id:'direction',label:'叙事与审美'},
+    {id:'ai',label:'AI 共创与选型'}
+  ];
+
+  const MK_CARDS=[
+    {
+      id:'coach-loop',index:'01',cat:'ai',catLabel:'AI 共创',en:'Minimal Knowledge × Coach',
+      title:'人机共创：最小知识集 × Coach 反哺',
+      one:'人学不过 Agent，但掌握最小知识集与四问标准就能指挥它，同时让 Agent 把更优技法反哺给人。',
+      tags:['最小知识集','四问真懂','Prompt 迭代'],
+      what:'最小知识集（核心 10% 概念词表与权衡）+ Agent Coach 双向反哺闭环。',
+      solves:'解决“觉得 AI 做得怪却叫不出名字、只能盲抽改稿”的失控感。',
+      why:'抓住最底层的核心概念与专业名词，就握住了撬动剩下 90% 执行细节的方向盘。',
+      boundary:'需求已极其明确（如改某行字号）时直接执行，无需过度展开教学。',
+      prompt:'先别直接写代码：帮我提炼当前场景的最小知识集（3–5 个核心专业词），按“是什么 / 解什么问题 / 为什么管用 / 换了条件还灵吗”说明，对比 2 种轻重路径，再给出一版精准 Prompt 让我确认。'
+    },
+    {
+      id:'3d-tradeoff',index:'02',cat:'ai',catLabel:'技术选型',en:'Three.js vs Blender',
+      title:'3D 场景选型：Three.js 轻量 vs Blender 重型',
+      one:'轻量化实时交互选 Three.js，影视级写实光影选 Blender 烘焙——先定权衡再写 Prompt。',
+      tags:['Three.js 轻量','Blender 烘焙','Zero-Idle'],
+      what:'网页 3D 的两条核心实现路径：WebGL 实时渲染（Three.js）vs 离线精模烘焙（Blender）。',
+      solves:'解决想做 3D 却不知道该用哪套技术、盲目加载高模导致页面卡死发烫的问题。',
+      why:'Three.js 靠 GPU 实时算轻量几何换取快加载与强交互；Blender 靠离线预计算换取极致工业材质。',
+      boundary:'移动端低端机慎用重型高模与实时光追；所有实时 3D 必须配离屏停帧（Zero-Idle）与静态降级。',
+      prompt:'采用 Three.js 轻量化程序化几何（非重型 Blender 高模），配柔和 HDRI 环境顶光与 Zero-Idle 离屏停帧，移动端自动降级为静态景深，确保首屏加载快且不遮挡文字对比度。'
+    },
+    {
+      id:'geometry',index:'03',cat:'visual',catLabel:'几何',en:'Geometry · Concentricity',
+      title:'Geometry · 同心圆决定工业精密感',
+      one:'嵌套圆角共享同一圆心（R 内 = R 外 − 边距），四周厚度处处相等才像整块金属铣出来的。',
+      tags:['同心圆公式','曲率连续','圆角 ≤ 4 档'],
+      what:'同心圆几何关系（Concentricity）：R_inner = max(0, R_outer - Padding)。',
+      solves:'解决卡片嵌套封面图、按钮或色块时，四角缝隙被挤扁的拼凑廉价感。',
+      why:'内外圆弧同心时边缘厚度恒定，符合苹果硬件倒角与人眼对连续曲率的精密直觉。',
+      boundary:'当内边距 >= 外圆角时内元素退化为极小圆角或直角；无边界纯留白元素无需强套公式。',
+      prompt:'所有带边界的嵌套圆角严格遵守同心圆公式 R_inner = max(0, R_outer - Padding)，全站非胶囊圆角收敛在 ≤ 4 档。'
+    },
+    {
+      id:'composition',index:'04',cat:'visual',catLabel:'构图',en:'Composition · Visual Focus',
+      title:'Composition · 7:5 打破等大三栏惯性',
+      one:'缩成 480px 眯眼 1 秒分清第 1 焦点——按信息权重分配比例，用留白面块代替层层边框。',
+      tags:['视觉重心','7:5 非对称','用面不用框'],
+      what:'视觉重心、非对称比例分配与“用面不用框”（Surfaces Over Borders）。',
+      solves:'解决满屏等大三栏带框图标卡、卡片套卡片、一眼抓不住主角的典型 AI 模板味。',
+      why:'人眼优先按面积对比与明度面块建立层级，多余边框只会增加视觉噪点。',
+      boundary:'高密度表格或专业数据工作台需优先保持稳定列对齐与扫视导轨，不强行做大留白非对称。',
+      prompt:'拒绝三栏等大带框图标卡；按内容权重采用 7:5 非对称构图突出第一视觉焦点，用留白与微弱明度面块替代嵌套边框，对齐纵轴收敛在 2–4 条。'
+    },
+    {
+      id:'spacing',index:'05',cat:'visual',catLabel:'间距',en:'Spacing · Gestalt 2:1',
+      title:'Spacing · 格式塔 2:1 与真实视觉净空',
+      one:'组间距离至少是组内 2 倍，由父容器 gap 单一控制，根治 AI 页面间距“虚胖散架”。',
+      tags:['格式塔 2:1','单一 gap 归属','外 ≥ 内'],
+      what:'格式塔亲密性原则、Base-4 模数与间距单一归属权（Parent Owns Gap）。',
+      solves:'解决卡片内部松散、卡片之间却黏连，以及父 gap 叠子 margin 造成的真实留白膨胀。',
+      why:'人眼靠空白的相对比例而非绝对像素判断信息归属；标题上方净空 > 下方净空才宣告归属下一段。',
+      boundary:'计算高精度边缘净空时需计入字体上下自带的隐形半行距，不能只看 CSS 盒模型数值。',
+      prompt:'全站间距仅取 Base-4 模数，严格由父容器 gap 单一管理兄弟间距（子项零同向 margin），满足外 >= 内、组间 >= 2x 组内、标题上 > 下。'
+    },
+    {
+      id:'color-elevation',index:'06',cat:'visual',catLabel:'色彩与材质',en:'Color & Material · Elevation',
+      title:'Color & Material · 深色海拔与顶光物理',
+      one:'深色模式绝非机械反色：海拔越高表面越亮 + 1px 顶部高光，主交互色严控在 8% 以内。',
+      tags:['海拔越高越亮','APCA 极性','主色 ≤ 8%'],
+      what:'顶光海拔分层、APCA 感知对比度与悬浮控制层毛玻璃边界（Liquid Glass）。',
+      solves:'解决深色死黑配刺眼纯白、有色底放纯灰字发脏，以及静态正文乱糊毛玻璃看不清的问题。',
+      why:'模拟微弱环境顶光，抬升层自然受光更亮；人眼对深底浅字和浅底深字的亮度感知是非对称的。',
+      boundary:'毛玻璃只给悬浮顶栏、浮岛与菜单，绝不糊静态正文卡，并须提供减透明回退。',
+      prompt:'深色模式按海拔逐级提亮（Canvas -> Surface -> Elevated）并配 1px 顶部微高光；正文过 APCA |Lc|>=60，有色底禁放纯灰字，主色面积 <=8%。'
+    },
+    {
+      id:'typography',index:'07',cat:'visual',catLabel:'排版',en:'Typography · CJK Optics',
+      title:'Typography · 中英气口与墨色退让',
+      one:'中文方块字禁照抄英文负字距；高级强调靠弱化次要信息，变化数字强制等宽不抖动。',
+      tags:['中文禁负字距','墨色退让','tabular-nums'],
+      what:'行高字号反比律、中文方块字气口保护、视觉重量退让与等宽数字。',
+      solves:'解决中文标题粘连发闷、长文横跨全屏串行、实时指标左右抽搐的问题。',
+      why:'汉字满格等宽需要自然气口；阅读是眼球按词块跳跃，每行超过 40 汉字回行极易迷路。',
+      boundary:'英文大展示标题可适度微收 -0.02em~-0.03em，但中文标题应保持 0 ~ -0.01em；深底浅字需微增行高防光晕。',
+      prompt:'中文标题禁用负字距，长正文控在 <=40 汉字/行并启用 text-wrap: pretty，强调靠墨色退让而非暴力放大，数字与编号一律开启 tabular-nums。'
+    },
+    {
+      id:'ux-flow',index:'08',cat:'interaction',catLabel:'体验',en:'UX · Cognition & States',
+      title:'UX · 终点倒推与不惩罚用户的状态机',
+      one:'先定“确信办成了”那一幕砍掉多余步骤；补齐加载、空态与报错绝不清空已填内容。',
+      tags:['终点倒推','4±1 组块','六态完备'],
+      what:'终点倒推路径减法、Cowan 4±1 组块与软件六态完整状态机。',
+      solves:'解决静态好看但一操作就卡顿、选项过多难决定、填错一次清空整张表单的挫败感。',
+      why:'工作记忆容量只有 4±1 组块；真正的产品信任来自容错安全感而非华丽默认态。',
+      boundary:'删除、扣费等不可逆高危操作必须保留明确影响范围确认或 Undo 撤回，不能盲目省步骤。',
+      prompt:'按终点倒推缩减流程，单决策点并列选项 <=4；补齐 Default/Hover/Active/Loading(>400ms骨架)/Empty/Error 六态，报错就地说明且永不清空合法输入，移动端热区 >=44px。'
+    },
+    {
+      id:'motion-curve',index:'09',cat:'interaction',catLabel:'动效',en:'Motion · Fluid Physics',
+      title:'Motion · 急出缓停、可打断与外静内浮',
+      one:'入场急出缓停且从 scale(0.95) 起步，60ms 连点平滑折返，悬停位移只动内部子层。',
+      tags:['ease-out 曲线','任意帧打断','外静内浮'],
+      what:'物理阻尼曲线、实时可打断性、静止外热区（Stationary Hit-Box）与 GPU 零空转。',
+      solves:'解决动画迟钝生硬、鼠标停在卡片边缘反复抽搐抖动、页面静置却空跑耗电的问题。',
+      why:'真实物体有质量与惯性，没有从体积 0 凭空炸开或突然刹停的运动；外热区静止才不会逃离指针。',
+      boundary:'每天执行 100 次的高频专家操作应 <=120ms 或去动画；响应 prefers-reduced-motion 降级为 150ms 淡入。',
+      prompt:'入场用急出缓停 cubic-bezier(0.16,1,0.3,1) 从 scale(0.95) 起步，退场快于入场；悬停微浮作用于内部子层保持外热区静止，仅动画 transform/opacity 且静置零空转。'
+    },
+    {
+      id:'narrative',index:'10',cat:'direction',catLabel:'叙事',en:'Narrative · Density Rhythm',
+      title:'Narrative · 内容优先级与疏密呼吸',
+      one:'先排信息顺序与疏密节奏（首屏疏 → 证据中 → 深读密），再用真实案例替代空话。',
+      tags:['内容优先级','疏密呼吸','真实材料'],
+      what:'页面叙事阶梯、信息密度波浪节奏与“真实内容即设计材料”。',
+      solves:'解决整页密不透风像说明书，或者堆满空洞口号却看不出产品真实价值的表达失焦。',
+      why:'读者注意力按“先懂定位 → 再看证据 → 最后深读细节”递进，节奏失衡会导致跳出。',
+      boundary:'工具工作台（Operate）与纯文档检索页不套营销叙事梯，应第一时间直达高频操作。',
+      prompt:'按“首屏低密度立锚点 -> 中段图解与真实案例 -> 尾段清晰行动”规划信息密度，淘汰 Lorem ipsum 与空泛营销口号。'
+    },
+    {
+      id:'art-direction',index:'11',cat:'direction',catLabel:'艺术指导',en:'Art Direction · Consistency',
+      title:'Art Direction · 原理与品味解耦',
+      one:'恒定公理保下限，一致的品牌精神与视觉语法立辨识度——告别“换名字谁都能用”的 AI 味。',
+      tags:['品牌内核','决策一致','原理 ≠ 品味'],
+      what:'品牌精神内核到视觉语法的推导链，以及“通用第一性原理”与“个人/品牌品味”的解耦。',
+      solves:'解决页面拼凑割裂、不同子页像不同团队做的，或者沦为千篇一律蓝紫渐变模板的问题。',
+      why:'跨触点高度一致的视觉与语气会在 50ms 内转化为用户的潜意识信赖与品牌记忆。',
+      boundary:'当承接有独立品牌规范的外部项目时，应保留底层光学/体验公理，替换表层品味档案。',
+      prompt:'保持光学、认知与物理第一性原理不变，将配色、字族、圆角、措辞与动效统一收束到同一品牌视觉语言下，确保跨页面决策 100% 一致。'
+    }
+  ];
+
+  function diagramHTML(id){
+    if(id==='coach-loop'){
+      return `<div class="mk-loop"><div class="mk-box"><span class="mk-lbl mono">人 · DIRECTOR</span><strong style="font-size:13px;color:#181a17">最小知识集</strong><span style="font-size:12px;color:#5c6358">Taste 与裁决</span></div><div style="font-size:12px;color:#3c5234;font-weight:500">权衡 ⇄<br>⇄ 反哺</div><div class="mk-box is-good"><span class="mk-lbl is-good mono">AGENT · COACH</span><strong style="font-size:13px;color:#181a17">升级 Prompt</strong><span style="font-size:12px;color:#3c5234">拓展认知上限</span></div></div><div style="text-align:center;font-size:12px;color:#454c42;background:#ffffff;border-radius:999px;padding:4px 10px;border:1px solid rgba(24,26,23,.08)">有效技法沉淀复用 → 人越会指挥，AI 越懂判断</div>`;
+    }
+    if(id==='3d-tradeoff'){
+      return `<div class="mk-split"><div class="mk-box is-good"><div style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:13px;color:#283124">Three.js 轻量</strong><svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><polygon points="14,3 24,8.5 24,19.5 14,25 4,19.5 4,8.5" fill="none" stroke="#3c5234" stroke-width="1.6"/><path d="M14,3 L14,14 M24,8.5 L14,14 M4,8.5 L14,14 M14,14 L14,25" stroke="#3c5234" stroke-width="1.2" opacity=".6"/></svg></div><div class="mk-meter"><span>轻量</span><div class="mk-meter-track"><div class="mk-meter-fill" style="width:92%"></div></div></div><div class="mk-meter"><span>交互</span><div class="mk-meter-track"><div class="mk-meter-fill" style="width:95%"></div></div></div><div class="mk-meter"><span>光追</span><div class="mk-meter-track"><div class="mk-meter-fill" style="width:45%"></div></div></div></div><div class="mk-box"><div style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:13px;color:#181a17">Blender 烘焙</strong><svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#d7dbd1" stroke="#454c42" stroke-width="1.3"/><circle cx="11" cy="11" r="3" fill="#ffffff" opacity=".8"/></svg></div><div class="mk-meter"><span>轻量</span><div class="mk-meter-track"><div class="mk-meter-fill is-muted" style="width:34%"></div></div></div><div class="mk-meter"><span>交互</span><div class="mk-meter-track"><div class="mk-meter-fill is-muted" style="width:38%"></div></div></div><div class="mk-meter"><span>光追</span><div class="mk-meter-track"><div class="mk-meter-fill is-muted" style="width:98%"></div></div></div></div></div>`;
+    }
+    if(id==='geometry'){
+      return `<div class="mk-split"><div><div class="mk-lbl mono" data-mk-geo-bad-lbl>✕ 等圆角 28px</div><svg viewBox="0 0 160 84" width="100%" height="84" aria-hidden="true"><rect data-mk-geo-outer x="2" y="2" width="156" height="80" rx="28" fill="#ffffff" stroke="#8a9185" stroke-width="1.5"/><rect data-mk-geo-bad x="12" y="12" width="136" height="60" rx="28" fill="#eceee8" stroke="#8a9185" stroke-width="1.2" stroke-dasharray="4 3"/><text x="80" y="46" text-anchor="middle" fill="#5c6358" font-size="12">拐角挤扁</text></svg></div><div><div class="mk-lbl is-good mono" data-mk-geo-good-lbl>✓ 同心圆 18px</div><svg viewBox="0 0 160 84" width="100%" height="84" aria-hidden="true"><rect data-mk-geo-outer2 x="2" y="2" width="156" height="80" rx="28" fill="#ffffff" stroke="#3c5234" stroke-width="1.5"/><rect data-mk-geo-good x="12" y="12" width="136" height="60" rx="18" fill="#dfe8d9"/><text x="80" y="46" text-anchor="middle" fill="#283124" font-size="12">四周等厚</text></svg></div></div><div class="mk-sliders"><label>外圆角 <b data-mk-r-val>28</b>px<input type="range" min="16" max="34" step="2" value="28" data-mk-geo-r></label><label>内边距 <b data-mk-p-val>10</b>px<input type="range" min="4" max="16" step="2" value="10" data-mk-geo-p></label></div>`;
+    }
+    if(id==='composition'){
+      return `<div class="mk-split"><div class="mk-box"><span class="mk-lbl mono">✕ 均等三栏 · 无焦点</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:76px"><div style="background:#eef0ea;border-radius:4px;border:1px solid #cfd4c9"></div><div style="background:#eef0ea;border-radius:4px;border:1px solid #cfd4c9"></div><div style="background:#eef0ea;border-radius:4px;border:1px solid #cfd4c9"></div></div></div><div class="mk-box is-good"><span class="mk-lbl is-good mono">✓ 7:5 主次 · 1秒定焦</span><div style="display:grid;grid-template-columns:7fr 5fr;gap:6px;height:76px"><div style="background:#d9e5d2;border-radius:4px;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><span style="height:6px;width:78%;border-radius:99px;background:#3c5234;display:block"></span><span style="height:4px;width:54%;border-radius:99px;background:#3c5234;opacity:.45;display:block"></span></div><div style="display:grid;gap:6px"><div style="background:#eef0ea;border-radius:4px"></div><div style="background:#eef0ea;border-radius:4px"></div></div></div></div></div>`;
+    }
+    if(id==='spacing'){
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="mk-lbl is-good mono" data-mk-sp-lbl>✓ 组内 4px · 组间 20px（清晰）</span><button type="button" class="mk-mini-btn" data-mk-sp-toggle>切换正反例</button></div><div class="mk-box is-good" data-mk-sp-box style="gap:20px;padding:12px"><div data-mk-sp-g style="display:flex;flex-direction:column;gap:4px"><span style="height:8px;width:46%;border-radius:99px;background:#283124;display:block"></span><span style="height:6px;width:76%;border-radius:99px;background:#aeb5a8;display:block"></span></div><div style="border-top:1px dashed #6b8060;opacity:.6"></div><div data-mk-sp-g style="display:flex;flex-direction:column;gap:4px"><span style="height:8px;width:38%;border-radius:99px;background:#283124;display:block"></span><span style="height:6px;width:64%;border-radius:99px;background:#aeb5a8;display:block"></span></div></div>`;
+    }
+    if(id==='color-elevation'){
+      return `<div style="display:flex;justify-content:space-between;font-size:12px"><span class="mk-lbl is-good mono">海拔越高越亮 + 1px 顶光</span><span class="mk-lbl mono">APCA ≥ 70</span></div><div class="mk-elev"><div class="mk-elev-0 mono">L0 Canvas #121512</div><div class="mk-elev-1 mono">L1 Surface #1C201C</div><div class="mk-elev-2 mono"><span>L2 Elevated #272D26</span><span style="width:10px;height:10px;border-radius:99px;background:#9dc08b;display:inline-block"></span></div></div>`;
+    }
+    if(id==='typography'){
+      return `<div class="mk-split"><div class="mk-box"><span class="mk-lbl mono">✕ 负字距发闷</span><div style="font-size:15px;font-weight:600;letter-spacing:-.07em;color:#4c5249;margin-top:8px">中文强收字距发闷</div><div style="font-size:12px;color:#6c7368">价格: 1,238 元</div></div><div class="mk-box is-good"><span class="mk-lbl is-good mono">✓ 气口 + 退让</span><div style="font-family:'Instrument Serif','Noto Serif SC',serif;font-size:18px;font-weight:600;color:#181a17;margin-top:6px">舒展气口</div><div class="mono" style="font-size:14px;color:#3c5234;font-variant-numeric:tabular-nums">1,238 <span style="font-size:12px;color:#5c6358">等宽</span></div></div></div>`;
+    }
+    if(id==='ux-flow'){
+      return `<div style="display:flex;flex-direction:column;gap:12px"><div><div class="mk-lbl mono" style="margin-bottom:6px">✕ 绕路弹窗 · 5 步高认知税</div><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:#5c6358"><span class="mk-tag">填表</span><span>→</span><span class="mk-tag">弹窗</span><span>→</span><span class="mk-tag">核对</span><span>→</span><span class="mk-tag">跳转</span><span>→</span><span class="mk-tag">完成</span></div></div><div><div class="mk-lbl is-good mono" style="margin-bottom:6px">✓ 终点倒推 · 2 步直达</div><div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="padding:5px 12px;border-radius:999px;background:#dfe8d9;color:#283124;font-weight:500">1. 直观选定</span><span style="color:#3c5234">→</span><span style="padding:5px 12px;border-radius:999px;background:#283124;color:#f5f4ef;font-weight:500">2. 即刻看到结果</span></div></div></div>`;
+    }
+    if(id==='motion-curve'){
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="mk-lbl is-good mono">急出缓停 vs 机械迟钝</span><button type="button" class="mk-mini-btn" data-mk-race-btn>点我动一下</button></div><div style="display:flex;flex-direction:column;gap:8px" data-mk-race-wrap><div class="mk-race-track is-good"><span class="mk-race-pill is-good mono">Fluid</span></div><div class="mk-race-track"><span class="mk-race-pill is-bad mono">Slow</span></div></div>`;
+    }
+    if(id==='narrative'){
+      return `<span class="mk-lbl is-good mono">信息密度呼吸：疏 → 中 → 密</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="mk-box is-good"><span class="mk-lbl is-good mono">01 疏</span><span style="height:6px;width:80%;border-radius:99px;background:#3c5234;display:block;margin:8px 0"></span><span style="font-size:12px;color:#3c5234">1 句锚点</span></div><div class="mk-box"><span class="mk-lbl mono">02 中</span><span style="height:5px;width:85%;border-radius:99px;background:#adb5a7;display:block;margin-top:4px"></span><span style="height:5px;width:65%;border-radius:99px;background:#adb5a7;display:block"></span><span style="font-size:12px;color:#5c6358">图解证据</span></div><div class="mk-box"><span class="mk-lbl mono">03 密</span><span style="height:4px;width:90%;border-radius:99px;background:#adb5a7;display:block"></span><span style="height:4px;width:82%;border-radius:99px;background:#adb5a7;display:block"></span><span style="height:4px;width:74%;border-radius:99px;background:#adb5a7;display:block"></span><span style="font-size:12px;color:#5c6358">深读干货</span></div></div>`;
+    }
+    return `<span class="mk-lbl is-good mono">1 个内核 → 全站一致的设计语法</span><div style="display:flex;align-items:center;gap:10px"><div style="width:58px;height:58px;border-radius:999px;background:#dfe8d9;border:1.5px solid #3c5234;display:grid;place-items:center;flex:0 0 auto;font-weight:600;color:#283124;font-size:13px">内核</div><div style="flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:12px"><span class="mk-tag" style="background:#ffffff;border:1px solid rgba(24,26,23,.1)">色板统一</span><span class="mk-tag" style="background:#ffffff;border:1px solid rgba(24,26,23,.1)">字形统一</span><span class="mk-tag" style="background:#ffffff;border:1px solid rgba(24,26,23,.1)">曲率等厚</span><span class="mk-tag" style="background:#ffffff;border:1px solid rgba(24,26,23,.1)">动效归静</span></div></div>`;
+  }
+
+  function renderMinimalCards(cat){
+    const list=cat==='all'?MK_CARDS:MK_CARDS.filter(c=>c.cat===cat);
+    return list.map(c=>`
+      <article class="mk-card" data-mk-card="${c.id}">
+        <div class="mk-stage">${diagramHTML(c.id)}</div>
+        <div class="mk-caption">
+          <div class="mk-meta mono"><strong>${c.index} · ${c.catLabel}</strong><span>${c.en}</span></div>
+          <h3 class="mk-title">${c.title}</h3>
+          <p class="mk-one">${c.one}</p>
+          <div class="mk-tags">${c.tags.map(t=>`<span class="mk-tag mono">${t}</span>`).join('')}</div>
+          <div class="mk-four">
+            <div class="mk-q-row"><span class="mk-q-k">01 是什么</span><span class="mk-q-v">${c.what}</span></div>
+            <div class="mk-q-row"><span class="mk-q-k">02 解什么问题</span><span class="mk-q-v">${c.solves}</span></div>
+            <div class="mk-q-row"><span class="mk-q-k">03 为什么管用</span><span class="mk-q-v">${c.why}</span></div>
+            <div class="mk-q-row"><span class="mk-q-k">04 换条件还灵吗</span><span class="mk-q-v">${c.boundary}</span></div>
+          </div>
+          <div class="mk-actions">
+            <button type="button" class="mk-toggle-btn" data-mk-toggle="${c.id}" aria-expanded="false">展开四问拆解</button>
+            <button type="button" class="mk-copy-btn" data-copy-value="${c.prompt.replace(/"/g,'&quot;')}">复制给 AI 提示词</button>
+          </div>
+        </div>
+      </article>`).join('');
+  }
+
+  function minimalWorkspaceHTML(){
+    return `
+      <div class="mk-wrap" data-mk-root>
+        <header class="mk-head">
+          <div class="mk-head-copy">
+            <span class="mk-kicker mono">07 / 07 · MINIMAL KNOWLEDGE SET</span>
+            <h1>最小知识集：看图比看字快。</h1>
+            <p>找经典入门书看清结构，抽出最核心的概念与权衡——其他设计知识都长在它们之上。点击卡片按「四问标准」拆透，或直接复制提示词指挥 Agent。</p>
+          </div>
+          <div class="mk-method-pills">
+            <span class="mk-pill-tag"><b>01</b> 是什么</span>
+            <span class="mk-pill-tag"><b>02</b> 解什么问题</span>
+            <span class="mk-pill-tag"><b>03</b> 为什么管用</span>
+            <span class="mk-pill-tag"><b>04</b> 换条件还灵吗</span>
+          </div>
+        </header>
+        <div class="mk-bar">
+          <div class="mk-filters" role="group" aria-label="最小知识集分类筛选">
+            ${MK_CATS.map((cat,i)=>`<button type="button" class="mk-filter-btn" data-mk-cat="${cat.id}" aria-pressed="${i===0?'true':'false'}">${cat.label}</button>`).join('')}
+          </div>
+          <span class="mk-count mono" data-mk-count>${MK_CARDS.length} 张图解</span>
+        </div>
+        <section class="mk-grid" data-mk-grid>${renderMinimalCards('all')}</section>
+        <div class="mk-canon">
+          <span><strong>怎么找最小知识集？</strong> 从公认经典入门书与规范（如 Apple HIG、网格系统、设计心理学、Refactoring UI）看清骨架，只留最常用来做判断的核心概念。</span>
+          <a class="guide-back" href="#guide/minimal/cases">看真实案例标本 →</a>
+        </div>
+      </div>`;
+  }
+
+  if(typeof COLLECTION_COPY!=='undefined'&&!COLLECTION_COPY.minimal){
+    COLLECTION_COPY.minimal=['真实标本案例库','结合 9 维最小知识集查看真实网页标本：按 Minimal、Editorial、3D、Grid Layout、Scroll Effects 等标签快速验证底层判断逻辑。'];
+  }
+  if(typeof COLLECTION_PREFERRED!=='undefined'&&!COLLECTION_PREFERRED.minimal){
+    COLLECTION_PREFERRED.minimal=['Minimal','Editorial','Grid Layout','3D','Scroll Effects','Typographic','Dark'];
+  }
+  if(typeof collectionEntries==='function'){
+    const origCollectionEntries=collectionEntries;
+    collectionEntries=function(id){
+      if(id==='minimal')return origCollectionEntries('styles');
+      return origCollectionEntries(id);
+    };
+  }
+  if(!DESIGN_PLAYBOOK.sections.minimal){
+    DESIGN_PLAYBOOK.order.push('minimal');
+    DESIGN_PLAYBOOK.sections.minimal={
+      id:'minimal',
+      index:'07',
+      title:'最小知识集',
+      english:'MINIMAL KNOWLEDGE',
+      lede:'一个领域里最核心、最常用、必须掌握的概念与底层判断逻辑——看图比看字快，看完就能指挥 Agent。',
+      principle:'先找经典入门书看清知识结构，再用“是什么、解决什么问题、为什么管用、换了条件还灵不灵”四问真正弄明白。',
+      prompt:'请不要死记参数，沿 9 大底层判断域（Composition / Spacing / Typography / Geometry / Color & Material / UX / Motion / Narrative / Art Direction）推演设计决策，并先给出轻/重技术选型权衡与升级版 Prompt。',
+      resources:[],
+      recipes:[]
+    };
+  }
+
+  if(typeof guideBodyHTML==='function'){
+    const origGuideBodyHTML=guideBodyHTML;
+    guideBodyHTML=function(section){
+      if(section&&section.id==='minimal')return minimalWorkspaceHTML();
+      return origGuideBodyHTML(section);
+    };
+  }
+
+  document.addEventListener('click',function(e){
+    const catBtn=e.target.closest('[data-mk-cat]');
+    if(catBtn){
+      const root=catBtn.closest('[data-mk-root]');if(!root)return;
+      const cat=catBtn.getAttribute('data-mk-cat');
+      root.querySelectorAll('[data-mk-cat]').forEach(b=>b.setAttribute('aria-pressed',b===catBtn?'true':'false'));
+      const grid=root.querySelector('[data-mk-grid]');
+      if(grid)grid.innerHTML=renderMinimalCards(cat);
+      const cnt=root.querySelector('[data-mk-count]');
+      const len=cat==='all'?MK_CARDS.length:MK_CARDS.filter(c=>c.cat===cat).length;
+      if(cnt)cnt.textContent=len+' 张图解';
+      return;
+    }
+    const togBtn=e.target.closest('[data-mk-toggle]');
+    if(togBtn){
+      const card=togBtn.closest('.mk-card');if(!card)return;
+      const open=card.classList.toggle('is-open');
+      togBtn.setAttribute('aria-expanded',open?'true':'false');
+      togBtn.textContent=open?'收起四问拆解':'展开四问拆解';
+      return;
+    }
+    const spBtn=e.target.closest('[data-mk-sp-toggle]');
+    if(spBtn){
+      const stage=spBtn.closest('.mk-stage');if(!stage)return;
+      const box=stage.querySelector('[data-mk-sp-box]');
+      const lbl=stage.querySelector('[data-mk-sp-lbl]');
+      const isBad=box.classList.toggle('is-bad-sp');
+      box.classList.toggle('is-good',!isBad);
+      box.style.gap=isBad?'8px':'20px';
+      box.querySelectorAll('[data-mk-sp-g]').forEach(g=>{g.style.gap=isBad?'12px':'4px';});
+      if(lbl){
+        lbl.textContent=isBad?'✕ 组内 12px · 组间 8px（归属倒挂）':'✓ 组内 4px · 组间 20px（清晰）';
+        lbl.classList.toggle('is-good',!isBad);
+      }
+      return;
+    }
+    const raceBtn=e.target.closest('[data-mk-race-btn]');
+    if(raceBtn){
+      const stage=raceBtn.closest('.mk-stage');if(!stage)return;
+      const wrap=stage.querySelector('[data-mk-race-wrap]');
+      if(wrap){
+        const on=wrap.classList.toggle('mk-race-on');
+        raceBtn.textContent=on?'折返复位':'点我动一下';
+      }
+    }
+  });
+
+  document.addEventListener('input',function(e){
+    const rInp=e.target.closest('[data-mk-geo-r],[data-mk-geo-p]');
+    if(!rInp)return;
+    const stage=rInp.closest('.mk-stage');if(!stage)return;
+    const r=Number(stage.querySelector('[data-mk-geo-r]').value);
+    const p=Number(stage.querySelector('[data-mk-geo-p]').value);
+    const inner=Math.max(0,r-p);
+    stage.querySelector('[data-mk-r-val]').textContent=r;
+    stage.querySelector('[data-mk-p-val]').textContent=p;
+    stage.querySelector('[data-mk-geo-bad-lbl]').textContent='✕ 等圆角 '+r+'px';
+    stage.querySelector('[data-mk-geo-good-lbl]').textContent='✓ 同心圆 '+inner+'px';
+    ['[data-mk-geo-outer]','[data-mk-geo-outer2]','[data-mk-geo-bad]'].forEach(sel=>{
+      const el=stage.querySelector(sel);if(el)el.setAttribute('rx',String(r));
+    });
+    const good=stage.querySelector('[data-mk-geo-good]');
+    if(good)good.setAttribute('rx',String(inner));
+    ['[data-mk-geo-bad]','[data-mk-geo-good]'].forEach(sel=>{
+      const el=stage.querySelector(sel);
+      if(el){
+        el.setAttribute('x',String(2+p));
+        el.setAttribute('y',String(2+p));
+        el.setAttribute('width',String(156-p*2));
+        el.setAttribute('height',String(80-p*2));
+      }
+    });
+  });
+
+  if(typeof route==='function'){
+    route();
+  }
+})();
+</script><!--/form-minimal-kb-->
+<style id="form-ui-v6">
 /* 图片加载失败兜底文案：对比度 ≥ Lc60（全端） */ .image-fallback,.image-fallback *{color:#3f4739!important;font-size:12px!important;line-height:1.6!important}
 /* ============ FORM v6 · 移动端收口 + anye-design Gate 1 清零 ============ */
 /* 动效：禁止 transition:all，只过渡合成层友好属性 */

@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "updated": "2026-12-26",
+  "method": {
+    "name": "最小知识集（Minimal Core Knowledge Set）",
+    "how_to_find": "找该领域经典的入门教科书或公认入门课程，先看清整体知识结构，再挑出最核心、最常用、其他知识都建立在它们之上的概念与方法。",
+    "mastery_four_questions": [
+      "它是什么（准确专业名词）",
+      "它用来解决什么问题",
+      "为什么管用（底层光学/认知/物理/工程原理）",
+      "换了条件还灵不灵（失效边界与权衡）"
+    ]
+  },
+  "topics": [
+    {
+      "id": "mk-coach-loop",
+      "title": "人机共创：最小知识集 × Agent Coach 反哺",
+      "summary": "人学不过 Agent，但人只要掌握最小知识集（专业名词 + 判断标尺 + Taste），就能掌控 Agent；Agent 则像 Coach 一样在人的认知之外拓展方案并反向优化 Prompt。",
+      "rules": [
+        "模糊需求先别直接写代码：先提炼当前场景的 3–5 个关键专业词（按四问标准讲清边界）。",
+        "对比 2–3 条轻/重技术路径的优劣与适用场景，把拍板权留给人。",
+        "将模糊意图反向迭代成精准可执行 Prompt，确认后再开工并沉淀有效技法。"
+      ],
+      "checks": [
+        "已补齐关键专业名词与权衡",
+        "已输出升级版 Prompt 并确认边界",
+        "有效新技法已沉淀供下次复用"
+      ],
+      "anti_patterns": [
+        "对着 AI 反复说“再高级一点”盲抽",
+        "不问清适用条件直接照抄某张参考图参数"
+      ],
+      "keywords": ["最小知识集", "Coach", "人机共创", "Prompt 迭代", "掌控力", "Taste"]
+    },
+    {
+      "id": "mk-3d-tradeoff",
+      "title": "3D 场景选型：Three.js 轻量实时 vs Blender 重型烘焙",
+      "summary": "网页 3D 先定轻重权衡：要轻量加载与实时交互选 Three.js / WebGL；要影视级曲面与光追材质选 Blender 离线建模配烘焙贴图或视频序列。",
+      "rules": [
+        "Three.js / WebGL：包体轻、加载快、可随光标和滚动实时联动，适合个人站主视觉、抽象场域与数据可视化。",
+        "Blender 精模 + GLTF/Draco 或预渲染序列：工业曲面与写实光影极细腻，适合旗舰产品展示，但移动端需注意体积与掉帧。",
+        "凡实时 3D 必守 Zero-Idle 纪律：离屏与鼠标静止时注销 rAF 停帧，移动端提供静态降级。"
+      ],
+      "checks": [
+        "明确选择轻量实时还是重型写实路径",
+        "实时 3D 具备离屏停帧与移动端降级",
+        "3D 场域不破坏主标题 APCA 对比度"
+      ],
+      "anti_patterns": [
+        "在首屏加载几十 MB 未压缩高模导致白屏卡顿",
+        "静止页面仍 60fps 空转烧烫用户电脑"
+      ],
+      "keywords": ["3D", "Three.js", "Blender", "WebGL", "HDRI", "PBR", "GLTF", "Zero-Idle", "选型"]
+    },
+    {
+      "id": "mk-geometry-concentric",
+      "title": "Geometry · 同心圆与曲率连续",
+      "summary": "嵌套圆角必须共享同一圆心：R_inner = max(0, R_outer - Padding)，边缘厚度处处相等才显工业级精密。",
+      "rules": [
+        "解决什么问题：消灭卡片嵌套图片或按钮时四角缝隙被挤扁的廉价拼凑感。",
+        "为什么管用：内外弧线同心时四周留白等厚，大脑直觉识别为一体成形的精密造物。",
+        "换了条件还灵不灵：当 Padding >= R_outer 时内元素退化为小圆角或直角；无边界纯留白元素不强套公式。"
+      ],
+      "checks": [
+        "嵌套圆角满足 R_in = max(0, R_out - Padding)",
+        "全站非胶囊圆角档位 <= 4"
+      ],
+      "anti_patterns": [
+        "外卡片 24px、内边距 12px，里面图片也写 24px",
+        "同页混用直角与超大泡泡圆角"
+      ],
+      "keywords": ["Geometry", "同心圆", "圆角", "曲率连续", "Concentricity", "形状语义"]
+    },
+    {
+      "id": "mk-composition-spacing",
+      "title": "Composition & Spacing · 视觉重心与格式塔 2:1",
+      "summary": "缩成 480px 眯眼 1 秒分清第 1 焦点；组间距离至少是组内 2 倍，且由父容器 gap 单一管理。",
+      "rules": [
+        "打破等大三栏卡片惯性，按信息权重采用 7:5 非对称构图或主次 Bento。",
+        "严守外 >= 内、组间 >= 2x 组内、标题上净空 > 下净空，父级用 gap 管兄弟且子项零同向 margin。",
+        "换了条件还灵不灵：高密度专业数据工作台需优先固定稳定列宽与扫描导轨，不强行做大留白非对称。"
+      ],
+      "checks": [
+        "480px 缩略图 1 秒分清主次焦点",
+        "无父 gap 叠子 margin 的双层虚胖",
+        "无卡片套卡片"
+      ],
+      "anti_patterns": [
+        "万事套三栏等大图标卡",
+        "卡片内距大于卡片间距导致归属倒挂"
+      ],
+      "keywords": ["Composition", "Spacing", "构图", "视觉重心", "格式塔", "gap", "留白", "净空"]
+    },
+    {
+      "id": "mk-color-type-ux-motion",
+      "title": "Color / Typography / UX / Motion / Narrative / Art Direction 最小底线",
+      "summary": "补齐 9 维底层判断逻辑：深色顶光海拔、中文禁负字距、终点倒推与不清空报错、急出缓停可打断、疏密叙事与品牌专属性。",
+      "rules": [
+        "Color & Material：深色海拔越高越亮 + 1px 顶部高光；正文 APCA |Lc| >= 60；主色 <= 8%；毛玻璃只给悬浮控制层。",
+        "Typography：中文大字禁负字距，长正文 <= 40 汉字/行，动态数字强制 tabular-nums。",
+        "UX：终点倒推、单点选项 <= 4、报错就地说明且永不清空合法输入、移动端热区 >= 44px 与输入 >= 16px。",
+        "Motion：入场急出缓停 ease-out 且从 scale(0.95) 起步，外静内浮热区，任意帧可打断，静置零空转。",
+        "Narrative & Art Direction：首屏疏 -> 证据中 -> 深读密；把名字换成别人若仍成立，说明品牌专属性不足。"
+      ],
+      "checks": [
+        "明暗双模 APCA 过线",
+        "六态完备且报错不清空表单",
+        "动效仅驱动 transform/opacity 且静止零空转"
+      ],
+      "anti_patterns": [
+        "有色底放纯中性灰文字发脏",
+        "静态正文卡糊满毛玻璃",
+        "入场用 ease-in 从 scale(0) 弹出"
+      ],
+      "keywords": ["Typography", "Color", "UX", "Motion", "Narrative", "Art Direction", "APCA", "状态机", "物理曲线"]
+    }
+  ]
+}
