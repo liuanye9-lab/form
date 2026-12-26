@@ -795,25 +795,7 @@ body .canvas-tools .canvas-tool:hover{background:rgba(255,255,255,.09);border-co
 }
 </style>
 
-<style id="form-ui-v6">
-/* ============ FORM v6 · 移动端收口 + anye-design Gate 1 清零 ============ */
-/* 动效：禁止 transition:all，只过渡合成层友好属性 */
-.card-open{transition:opacity .18s ease,transform .18s ease,color .18s ease,background-color .18s ease}
-.fc-suggest{transition:opacity .16s ease,transform .16s ease}
-@media(max-width:760px){
-  /* 输入字号 ≥16px，避免 iOS 聚焦自动放大 */
-  .gallery-topbar .sidebar-search input,.fc-search .search-input,#category{font-size:16px}
-  /* 触控目标 ≥44px */
-  .nav-item{min-height:44px}
-  button.sidebar-close{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-  .gallery-topbar .sidebar-search{min-width:0;flex:1 1 auto}
-  /* 详情页：grid 子项缺 min-width:0 导致图片与右侧表格撑破视口 */
-  .detail-layout,.detail-main,.detail-aside,.detail-scroll{min-width:0;max-width:100%}
-  .detail-main img,.detail-aside img{max-width:100%;height:auto}
-  .detail-aside table,.detail-aside pre{display:block;max-width:100%;overflow-x:auto}
-  .detail-scroll{overflow-x:hidden}
-}
-</style>
+
 </head>
 <body>
   <div id="app"></div>
@@ -2031,5 +2013,31 @@ route();
   setTimeout(function(){clearInterval(timer)},30000);
   tick();
 })();
-</script></body>
+</script><style id="form-ui-v6">
+/* ============ FORM v6 · 移动端收口 + anye-design Gate 1 清零 ============ */
+/* 动效：禁止 transition:all，只过渡合成层友好属性 */
+.card-open{transition:opacity .18s ease,transform .18s ease,color .18s ease,background-color .18s ease}
+.fc-suggest{transition:opacity .16s ease,transform .16s ease}
+@media(max-width:760px){
+  /* 输入字号 ≥16px，避免 iOS 聚焦自动放大 */
+  .gallery-topbar .sidebar-search input,.fc-search .search-input,#category{font-size:16px}
+  /* 触控目标 ≥44px */
+  .nav-item{min-height:44px}
+  button.sidebar-close{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .gallery-topbar .sidebar-search{min-width:0;flex:1 1 auto}
+  /* 详情页：grid 子项缺 min-width:0 导致图片与右侧表格撑破视口 */
+  .detail-layout,.detail-main,.detail-aside,.detail-scroll{min-width:0;max-width:100%}
+  .detail-main img,.detail-aside img{max-width:100%;height:auto}
+  .detail-aside table,.detail-aside pre{display:block;max-width:100%;overflow-x:auto}
+  .detail-scroll{overflow-x:hidden}
+}
+
+/* ---- v6b · 移动端剩余 P1：触控 ≥44px、输入 ≥16px（放在 body 末尾，压过内联规则） ---- */
+@media(max-width:760px){
+  .reset-button{min-height:44px}
+  .source-links a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .font-select,.font-search,.clone-prompt,#category,#q,.search-input{font-size:16px}
+}
+</style>
+</body>
 </html>
