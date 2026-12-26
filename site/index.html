@@ -968,7 +968,7 @@ function bindWelcome(){
 function renderWelcome(){stopGuideCanvas();state.guide=null;welcomeLeaving=false;welcomeTouchY=null;document.body.classList.remove('sidebar-open','nav-collapsed');document.title='FORM by Lay — 先看懂，再创造';app.innerHTML=welcomeHTML();bindWelcome()}
 function guideNavHTML(){
   const items=[{id:'library',index:'01',title:'设计案例',english:'CASES'},...DESIGN_PLAYBOOK.order.map(id=>{const section=DESIGN_PLAYBOOK.sections[id];return{id,index:section.index,title:section.title,english:section.english}})];
-  return `<section class="filter-block guide-block"><h2 class="filter-heading mono"><span>探索 FORM · EXPLORE</span><span>06</span></h2><div class="guide-nav">${items.map(item=>`<button class="guide-item" data-guide="${item.id}" aria-pressed="${(item.id==='library'?!state.guide:state.guide===item.id)?'true':'false'}"><span class="guide-item-index">${item.index}</span><span class="guide-item-copy"><strong>${item.title}</strong><small>${item.english}</small></span><span class="guide-arrow">↗</span></button>`).join('')}</div></section>`;
+  return `<details class="filter-block guide-disclosure" ${state.guide?'open':''}><summary class="filter-heading mono"><span>设计指南 · GUIDES</span><span>06 ⌄</span></summary><div class="guide-nav">${items.map(item=>`<button class="guide-item" data-guide="${item.id}" aria-pressed="${(item.id==='library'?!state.guide:state.guide===item.id)?'true':'false'}"><span class="guide-item-index">${item.index}</span><span class="guide-item-copy"><strong>${item.title}</strong><small>${item.english}</small></span><span class="guide-arrow">↗</span></button>`).join('')}</div></details>`;
 }
 function guideResourceHTML(resource){return `<a class="resource-card" href="${esc(resource.url)}" target="_blank" rel="noopener noreferrer"><span class="resource-type mono">${esc(resource.type)}</span><strong>${esc(resource.name)}</strong><p>${esc(resource.description)}</p><span class="resource-link">访问来源 ${icon('external')}</span></a>`}
 const GUIDE_PRIMARY_VIEW={
@@ -1001,7 +1001,7 @@ function guideHTML(section,view){
   return `<main class="hub-shell guide-shell">${sidebarHTML()}<section class="gallery-area guide-area"><header class="gallery-topbar guide-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开导航">${icon('list')}</button><div class="topbar-title"><strong>FORM</strong><span>${esc(section.title)} · ${esc(section.english)}</span></div></div><div class="guide-topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><a class="guide-back" href="#library">返回案例画布 ${icon('right')}</a></div></header>${guideSubnavHTML(section,view)}${cases?`<div class="playbook-canvas" id="guide-canvas" tabindex="0" aria-label="${esc(section.title)}真实案例无极画布：拖拽平移，滚轮移动，Ctrl 或 Command 加滚轮缩放，方向键平移"><div class="playbook-world" id="guide-world"><div class="playbook-document" id="guide-document">${guideCasesBodyHTML(section)}</div></div></div><div class="guide-canvas-hint" aria-hidden="true"><span>拖动探索 · DRAG TO EXPLORE</span><span>拖拽平移 · 滚轮移动 · Ctrl / ⌘ + 滚轮缩放</span></div>${guideCanvasToolsHTML()}`:`<div class="guide-scroll" id="guide-scroll" tabindex="0" aria-label="${esc(section.title)}介绍与自定义内容，上下滚动阅读"><div class="guide-document-flow">${guideBodyHTML(section)}</div></div>`}</section></main>`;
 }
 function renderGuide(id,view='workspace'){const section=DESIGN_PLAYBOOK.sections[id];if(!section){showLibrary();return}stopGuideCanvas();state.guide=id;if(view==='cases')state.guideView='cases';else state.guideView='workspace';document.title=`${section.title}${state.guideView==='cases'?' · 真实案例':''} · FORM`;app.innerHTML=guideHTML(section,state.guideView);if(state.guideView==='cases')bindGuideCanvas()}
-function sidebarHTML(){return `<aside class="sidebar" id="sidebar"><a class="brand" href="#welcome" aria-label="FORM 杂志封面">${logoHTML()}<span class="brand-copy"><span class="brand-lay">FORM</span><span class="brand-hub">Design, decoded</span></span></a><button class="sidebar-close" data-close-menu aria-label="关闭筛选">${icon('close')}</button><div class="sidebar-search">${icon('search')}<label class="sr-only" for="q">搜索设计素材</label><input class="search-input" id="q" type="search" value="${esc(state.query)}" placeholder="搜索设计、场景或来源" autocomplete="off"><span class="search-key">/</span></div>${guideNavHTML()}<section class="filter-block task-filter"><h2 class="filter-heading mono"><span>任务 · TASKS</span><span>${DESIGN_GROUPS.length}</span></h2><div class="nav-list"><button class="nav-item" data-task="all" aria-pressed="${state.task==='all'}"><span>全部设计</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${DESIGN_GROUPS.map(g=>`<button class="nav-item" data-task="${g.id}" aria-pressed="${state.task===g.id}"><span>${esc(g.title)}</span><span>${TASK_COUNTS[g.id].toLocaleString()}</span></button>`).join('')}</div></section><section class="filter-block"><h2 class="filter-heading mono"><span>来源 · SOURCES</span><span>${SOURCES.length}</span></h2><div class="nav-list"><button class="nav-item" data-source="all" aria-pressed="${state.source==='all'}"><span>全部来源</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${SOURCES.map(source=>`<button class="nav-item" data-source="${esc(source)}" aria-pressed="${state.source===source}"><span>${esc(shortSource(source))}</span><span>${SOURCE_COUNTS[source].toLocaleString()}</span></button>`).join('')}</div></section><label class="select-label mono" for="category">分类 · CATEGORY</label><div class="select-wrap"><select id="category">${categoryOptionsHTML()}</select></div><button class="reset-button" data-reset><span>重置全部筛选</span><span>Reset</span></button><footer class="sidebar-foot"><strong>${total().toLocaleString()} 个真实设计参考</strong><span>持续追踪更新 · 保留出处与原始链接</span><a class="sidebar-owner" href="#about"><strong>Designed & curated by Lay</strong><span>© 2026 Lay · 关于 FORM 与版权</span></a><div class="source-links"><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank" rel="noopener noreferrer">Kombai ↗</a><a href="https://land-book.com/" target="_blank" rel="noopener noreferrer">Land-book ↗</a><a href="https://httpster.net/" target="_blank" rel="noopener noreferrer">Httpster ↗</a><a href="https://onepagelove.com/gallery" target="_blank" rel="noopener noreferrer">One Page Love ↗</a><a href="https://www.webdesign-inspiration.com/" target="_blank" rel="noopener noreferrer">WDI ↗</a><a href="https://fontsource.org/" target="_blank" rel="noopener noreferrer">Fontsource ↗</a></div></footer></aside><button class="sidebar-scrim" data-close-menu aria-label="关闭筛选"></button>`}
+function sidebarHTML(){return `<aside class="sidebar" id="sidebar"><a class="brand" href="#welcome" aria-label="FORM 杂志封面">${logoHTML()}<span class="brand-copy"><span class="brand-lay">FORM</span><span class="brand-hub">Design, decoded</span></span></a><button class="sidebar-close" data-close-menu aria-label="关闭筛选">${icon('close')}</button><div class="sidebar-search">${icon('search')}<label class="sr-only" for="q">搜索设计素材</label><input class="search-input" id="q" type="search" value="${esc(state.query)}" placeholder="搜索设计、场景或来源" autocomplete="off"><span class="search-key">/</span></div>${guideNavHTML()}<section class="filter-block task-filter"><h2 class="filter-heading mono"><span>① 我要做什么 · GOAL</span><span>${DESIGN_GROUPS.length}</span></h2><div class="nav-list"><button class="nav-item" data-task="all" aria-pressed="${state.task==='all'}"><span>全部设计</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${DESIGN_GROUPS.map(g=>`<button class="nav-item" data-task="${g.id}" aria-pressed="${state.task===g.id}"><span>${esc(g.title)}</span><span>${TASK_COUNTS[g.id].toLocaleString()}</span></button>`).join('')}</div></section><section class="filter-block format-filter"><h2 class="filter-heading mono"><span>② 我想看什么 · FORMAT</span><span>多维</span></h2><div class="nav-list"><button class="nav-item" data-open-facet="kind"><span>素材形态</span><span>页面 / 区块 ⌄</span></button><button class="nav-item" data-open-facet="scene"><span>页面与场景</span><span>定价 / 登录 / 作品集 ⌄</span></button><button class="nav-item" data-open-facet="style"><span>视觉风格</span><span>极简 / 深色 / 3D ⌄</span></button></div></section><section class="filter-block source-filter"><h2 class="filter-heading mono"><span>③ 限定来源 · SOURCE</span><span>${SOURCES.length}</span></h2><div class="nav-list"><button class="nav-item" data-source="all" aria-pressed="${state.source==='all'}"><span>全部来源</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${SOURCES.map(source=>`<button class="nav-item" data-source="${esc(source)}" aria-pressed="${state.source===source}"><span>${esc(shortSource(source))}</span><span>${SOURCE_COUNTS[source].toLocaleString()}</span></button>`).join('')}</div></section><div class="legacy-category-wrap" hidden><label class="select-label mono" for="category">细分分类</label><div class="select-wrap"><select id="category">${categoryOptionsHTML()}</select></div></div><button class="reset-button" data-reset><span>重置全部筛选</span><span>Reset</span></button><footer class="sidebar-foot"><strong>${total().toLocaleString()} 个真实设计参考</strong><span>持续追踪更新 · 保留出处与原始链接</span><a class="sidebar-owner" href="#about"><strong>Designed & curated by Lay</strong><span>© 2026 Lay · 关于 FORM 与版权</span></a><div class="source-links"><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank" rel="noopener noreferrer">Kombai ↗</a><a href="https://land-book.com/" target="_blank" rel="noopener noreferrer">Land-book ↗</a><a href="https://httpster.net/" target="_blank" rel="noopener noreferrer">Httpster ↗</a><a href="https://onepagelove.com/gallery" target="_blank" rel="noopener noreferrer">One Page Love ↗</a><a href="https://www.webdesign-inspiration.com/" target="_blank" rel="noopener noreferrer">WDI ↗</a><a href="https://fontsource.org/" target="_blank" rel="noopener noreferrer">Fontsource ↗</a></div></footer></aside><button class="sidebar-scrim" data-close-menu aria-label="关闭筛选"></button>`}
 function topbarHTML(){return `<header class="gallery-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><div class="topbar-title"><strong>FORM</strong><span id="result-count"></span></div></div><div class="topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><label class="sr-only" for="sort">排序方式</label><select class="sort-select" id="sort"><option value="mix" ${state.sort==='mix'?'selected':''}>混合来源</option><option value="latest" ${state.sort==='latest'?'selected':''}>最新收录</option><option value="title" ${state.sort==='title'?'selected':''}>按名称</option></select><div class="view-switch" aria-label="浏览模式"><button class="view-button" data-view="canvas" aria-pressed="${state.view==='canvas'}" aria-label="无极画布">${icon('stack')}</button><button class="view-button" data-view="grid" aria-pressed="${state.view==='grid'}" aria-label="网格浏览">${icon('grid')}</button></div></div></header>`}
 function libraryHTML(){return `<main class="hub-shell">${sidebarHTML()}<section class="gallery-area">${topbarHTML()}<div id="results"></div></section></main>`}
 function favoritesHTML(){return `<main class="hub-shell favorites-page">${sidebarHTML()}<section class="gallery-area favorites-area"><header class="gallery-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><div class="topbar-title"><strong>好的案例</strong><span>Lay 的个人收藏</span></div></div><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div></header><div class="favorites-scroll grid-scroll"><section class="favorites-hero"><div><span class="favorites-kicker mono">LAY'S PERSONAL DESIGN LIBRARY</span><h1 id="favorites-title" tabindex="-1">好的案例。</h1><p>把真正值得回看的设计留下来。收藏只保存在当前浏览器，不强制登录，也不会上传到服务器。</p></div><button class="favorites-export" data-export-favorites>${icon('download')}<span>导出收藏 JSON</span></button></section><div id="favorite-results"></div></div></section></main>`}
@@ -1857,6 +1857,11 @@ route();
         if(['Minimal','Brutalism','3D','Dark','Colorful','Gradient','Glassmorphism','Retro & Vintage','Futuristic','Experimental','Typography','Illustrative','Photography','Pixel Art','Hand-drawn','Pastel','Monochrome','Green','Blue','Red','Purple'].includes(t)){
           counts.style[t]=(counts.style[t]||0)+1;labelMap['style:'+t]=t;
         }
+        if(['定价页','注册页','作品集','电商','博客','关于我们','产品详情','产品列表','招聘页','案例研究','落地页','个人网站','Landing Page','Portfolio','Pricing','Blog','E-commerce'].includes(t)){
+          if(!counts.scene)counts.scene={};
+          counts.scene[t]=(counts.scene[t]||0)+1;
+          labelMap['cat:'+t]=t;catGroup[t]='scene';
+        }
       });
     });
     labelMap.kind={pages:'完整页面 · Kombai',website:'真实网站',sections:'页面区块',animations:'动效实验',systems:'设计系统'};
@@ -1870,7 +1875,7 @@ route();
     var scenes=stateFacet.scene, comps=stateFacet.component;
     if(scenes.size||comps.size){
       var cat=e.cat||'',g=catGroup[cat];
-      if(scenes.size&&!(scenes.has(cat)||[...scenes].some(function(x){return x.startsWith('tag:')&&(e.tags||[]).includes(x.slice(4))})))return false;
+      if(scenes.size&&!(scenes.has(cat)||scenes.has.apply(scenes,e.tags||[])||[...scenes].some(function(x){return x.startsWith('tag:')&&(e.tags||[]).includes(x.slice(4))})))return false;
       if(comps.size&&!comps.has(cat))return false;
       if(scenes.size&&comps.size&&g!=='scene'&&!comps.has(cat)){/* 两个维度按 AND 处理 */}
     }
@@ -2950,5 +2955,42 @@ body {
   .font-select,.font-search,.clone-prompt,#category,#q,.search-input,textarea.clone-prompt{font-size:16px!important}
 }
 </style>
+
+<style id="form-ui-v7">
+/* ===== v7 分类 IA：折叠指南、三步筛选、清晰选中态 ===== */
+.guide-disclosure>summary{list-style:none;cursor:pointer;user-select:none}
+.guide-disclosure>summary::-webkit-details-marker{display:none}
+.guide-disclosure>summary span:last-child{transition:transform .2s ease}
+.guide-disclosure[open]>summary span:last-child{transform:rotate(180deg)}
+.guide-disclosure:not([open]){padding-bottom:4px}
+.format-filter .nav-item span:last-child{font-size:10px;color:#8b9385;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.source-filter{padding-top:14px;border-top:1px solid rgba(80,90,70,.10)}
+.fc-side-facet{display:none!important}
+.fc-quickbar .fc-facet-trigger{white-space:nowrap}
+.nav-item[data-open-facet]{cursor:pointer}
+@media(max-width:760px){
+  .guide-disclosure .guide-item{min-height:56px}
+  .format-filter .nav-item{min-height:48px}
+}
+</style>
+<script id="form-ui-v7-js">
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-open-facet]');
+    if(!b)return;
+    var group=b.dataset.openFacet;
+    // 复用 v4 已建好的弹窗与四组状态，不另造一套筛选
+    var btn=document.querySelector('.fc-group-btn[data-group="'+group+'"]');
+    if(btn){btn.click();}
+    else{
+      var trigger=document.querySelector('.fc-facet-trigger');
+      if(trigger)trigger.click();
+      setTimeout(function(){var late=document.querySelector('.fc-group-btn[data-group="'+group+'"]');if(late)late.click()},80);
+    }
+    document.body.classList.remove('sidebar-open');
+  });
+})();
+</script>
+
 </body>
 </html>
