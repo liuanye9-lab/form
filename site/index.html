@@ -796,7 +796,7 @@ body .canvas-tools .canvas-tool:hover{background:rgba(255,255,255,.09);border-co
 </style>
 
 
-      <!-- anye-scheme2-fonts -->
+        <!-- anye-scheme2-fonts -->
   <link rel="preconnect" href="https://fonts.loli.net">
   <link rel="preconnect" href="https://fastly.jsdelivr.net">
   <link rel="preconnect" href="https://fontsapi.zeoseven.com">
@@ -843,7 +843,7 @@ const iconPaths={
   download:'<path d="M128 32v128m-48-48 48 48 48-48M40 208h176" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const icon=(name)=>`<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">${iconPaths[name]||iconPaths.external}</svg>`;
-const logoHTML=()=>`<span class="logo-mark" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABy0lEQVR42u2YMaryQBSFz0zeMOgoFgH7ASvL9FlFYGLvImxfm0XYS8BVWGkhLiCQFQQR0SSE67ziR5G/ijw1Pshp03zce7hzcpi1FlcREbbbrY3jGKvVCmma4hXSWsP3fRhj4Hkecxzn9o1dgbIss1EUYblcoixLEBEul8tLgDjncBwHUkoEQYDZbAbXddkNKMsya4xBkiQoyxL3U3ulGGOQUmI0GiGOY7iuyzgRIYoiJEmCoijeBgMA1loURYEkSRBFEYgIbLPZ2MlkgtPp9FaY/yellMJisYAzGAy+d7sdiAhNylr7z1tE9L3f7xubzr0OhwPYcDhsnuROX4/s+bcreSpQr9eD1hr3R6yOiAhpmuJ4PD4XaDweYz6fo9vtPgR0Pp8xnU6xXq+fCySEQKfTgVLq4VUJIepfcXyYWqAWqAVqgVqgFuivA9V+7auqQp7nDwe1PM9RVVX9wF83wvb7/bcEtNpAHxdh3/VXwrXW4Lx5b3POobUG933/YV+8Qo7jwPd9cGMMpJS/9sgzSgdjDLjneSwIAkgpGwO61jKe57HPq2MAwHVdFscxwjCEUgpCiJcanXMOIQSUUgjD8AYD3DVo1yPWdKX3A0uG4y/l6ihGAAAAAElFTkSuQmCC" alt="" width="36" height="36"></span>`;
+const logoHTML=()=>`<span class="logo-mark" aria-hidden="true" data-anye-badge="1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40" fill="none" aria-hidden="true"> <rect width="512" height="512" rx="124" fill="#53664A"/> <g transform="translate(52, 52) scale(0.9336)"> <path d="M351,36c2.43,1.44,3.33,2.64,5,5c.33,.33,.66,.66,1,1c1.29,14.58-1.54,27.19-6,41c-.11,.36-.11,.36-.69,2.16c-1.01,3.08-2.04,6.14-3.1,9.2c-1.58,4.74-2.96,9.53-4.34,14.33c-1.3,4.46-2.72,8.85-4.24,13.25C331.67,142.47,326.77,163.87,322,185c.99-.33,1.98-.66,3-1c15.93-2.36,32.05-2.6,48.12-3.06c3.49-.11,6.99-.22,10.48-.33c6.8-.21,13.6-.41,20.4-.61c0,.33,0,.66,0,1c-51.44,10-51.44,10-69.5,13.13c-1.15,.19-2.29,.39-3.47,.6c-4.11,.69-7.85,1.27-12.03,1.27c-.05,.37-.05,.37-.33,2.25c-.85,5.63-1.75,11.23-2.78,16.83c-8.18,44.48-8.18,44.48-.5,59.66c3.02,4.24,6.77,4.98,11.61,6.26c-.56,2.31-.56,2.31-2,5c-4.92,2.85-9.35,3.84-15,3c-2.6-.77-4.59-1.7-7-3c0-.66,0-1.32,0-2c-.66,0-1.32,0-2,0c-11.26-14.05-9.16-36.6-7.38-53.3c2.4-21.32,2.4-21.32,4.38-30.7c-.84,.3-1.68,.6-2.54,.92c-3.58,1.12-7.06,1.8-10.75,2.44c-8.78,1.57-17.39,3.69-26.02,5.89c-1.58,.4-3.15,.8-4.73,1.2c-3.16,.8-6.32,1.6-9.47,2.41c-2.84,.72-5.69,1.44-8.53,2.16c-11.64,2.93-23.19,5.84-34.52,9.81c-3.84,1.31-7.72,2.43-11.63,3.55c-7.54,2.15-14.93,4.7-22.3,7.39c-.8,.29-1.61,.58-2.44,.87c-.36,.14-.36,.14-2.16,.8C161,238,161,238,158,238c-.92,1.61-.92,1.61-2,4c-1.39,2.08-2.81,4.14-4.25,6.19c-3.3,4.7-6.5,9.44-9.56,14.3c-.39,.5-.78,1-1.19,1.51c-.66,0-1.32,0-2,0c-.7,1.65-1.36,3.32-2,5c-.86,1.41-1.76,2.79-2.7,4.14c-.56,.81-1.12,1.62-1.69,2.45c-.31,.44-.31,.44-1.86,2.66c-1.35,1.96-2.7,3.92-4.04,5.88c-.75,1.08-1.49,2.16-2.25,3.28c-4.23,6.17-8.4,12.38-12.56,18.6c-.97,1.43-1.93,2.87-2.9,4.31c-4.9,7.28-9.63,14.52-13.72,22.3c-1.89,3.52-4.05,6.84-6.22,10.19c-3.91,6.14-7.25,12.35-10.42,18.9c-2.07,4.16-4.44,8.1-6.83,12.08c-1.73,3.08-3.24,6.19-4.74,9.39C63.84,390.01,60.89,396.19,54,400c-3.75,1.19-3.75,1.19-7,1c-2.5-1.44-2.5-1.44-4-4c-.26-14.21,8.97-27.92,15.76-39.81c1.5-2.64,2.93-5.32,4.37-8c3.38-6.21,7.04-12.24,10.71-18.28c1.16-1.91,2.3-3.83,3.45-5.76c.71-1.19,1.43-2.39,2.15-3.59c.64-1.07,1.27-2.14,1.93-3.24c.27-.39,.27-.39,1.63-2.32c.66,0,1.32,0,2,0c.09-.39,.09-.39,.56-2.37c1.67-4.22,3.97-7.43,6.63-11.08c2.1-2.96,3.95-6.02,5.77-9.15c.17-.23,.17-.23,1.04-1.4c.66,0,1.32,0,2,0c.7-1.65,1.36-3.32,2-5c2.19-3.7,4.61-7.24,7-10.81c.64-.98,1.28-1.96,1.95-2.97c.61-.92,1.23-1.85,1.86-2.8c.57-.85,1.13-1.7,1.71-2.57c.49-.61,.98-1.22,1.48-1.85c.66,0,1.32,0,2,0c.68-1.66,1.34-3.33,2-5c1.33-1.97,2.7-3.91,4.13-5.81c.72-.98,1.44-1.95,2.19-2.96c.55-.74,1.11-1.47,1.68-2.23c-16.72,6.11-33.28,12.63-49.34,20.31c-4.1,1.93-8.28,3.62-12.47,5.32c-6.23,2.51-12.22,5.3-18.19,8.37c-9.19,4.6-9.19,4.6-15,4c-.68-2.3-.68-2.3-1-5c7.85-12.01,28.47-19.37,40.95-25.06c2.61-1.2,5.18-2.46,7.74-3.75c.75-.38,1.5-.76,2.27-1.15c1.32-.67,2.64-1.36,3.95-2.05c5.12-2.67,10.41-4.68,15.8-6.71c2.95-1.15,5.8-2.39,8.67-3.72c4.28-1.98,8.61-3.81,13-5.56c.63-.26,1.27-.52,1.92-.79c3.04-1.22,6.01-2.3,9.16-3.21c10.34-3.14,14.69-9.44,20.54-18c1.51-2.13,3.04-4.25,4.56-6.37c.62-.9,1.24-1.79,1.88-2.72c.52-.63,1.03-1.26,1.56-1.91c.66,0,1.32,0,2,0c.27-.7,.53-1.39,.8-2.11c1.5-3.61,3.77-6.19,6.33-9.08c1-1.16,2-2.32,3-3.48c.49-.57,.99-1.13,1.49-1.72c1.85-2.16,3.62-4.38,5.38-6.61c3.67-4.63,7.47-9.14,11.32-13.62c2.05-2.4,3.93-4.75,5.68-7.38c.66,0,1.32,0,2,0c.67-1.33,1.34-2.66,2-4c1.35-1.62,2.75-3.2,4.19-4.75c.81-.88,1.61-1.76,2.45-2.67c.39-.43,.39-.43,2.36-2.58c1.17-1.33,2.34-2.66,3.5-4c3.44-3.95,6.96-7.83,10.48-11.7c2.02-2.3,2.02-2.3,3.66-4.6c.45-.56,.9-1.12,1.36-1.7c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c.33-.66,.66-1.32,1-2c.33-.66,.66-1.32,1-2c.66,0,1.32,0,2,0c.26-.54,.52-1.09,.79-1.65c1.65-3.2,4.06-5.48,6.59-7.99c.52-.53,1.05-1.05,1.59-1.6c1.1-1.11,2.21-2.21,3.32-3.32c1.71-1.69,3.41-3.4,5.1-5.1c1.08-1.08,2.16-2.16,3.24-3.23c.5-.51,1.01-1.03,1.54-1.55C268.77,86,268.77,86,271,86c0-.66,0-1.32,0-2c1.72-1.54,3.5-3.01,5.31-4.44c5.48-4.34,5.48-4.34,7.42-6.35C285,72,285,72,287,72c0-.66,0-1.32,0-2c2.21-1.89,4.44-3.68,6.75-5.44c.63-.49,1.27-.98,1.92-1.48c1.23-.95,2.46-1.89,3.7-2.83c1.33-1.02,2.65-2.06,3.96-3.1C305,56,305,56,307,56c0-.66,0-1.32,0-2c2.45-1.7,4.89-3.27,7.44-4.81c.73-.45,1.46-.9,2.22-1.37C321.7,44.75,326.75,41.71,332,39c1.09-.6,2.19-1.2,3.31-1.81C340.57,35.5,345.53,35.14,351,36ZM329.88,55.38c-.92,.44-1.83,.88-2.76,1.33c-.35,.21-.35,.21-2.12,1.29c0,.66,0,1.32,0,2c-1.66,.69-3.33,1.35-5,2c-8.99,5.74-17.13,12.9-25.35,19.67c-1.34,1.08-2.72,2.09-4.12,3.09c-.51,.41-1.01,.82-1.53,1.24c0,.66,0,1.32,0,2c-.66,0-1.32,0-2,0c0,.66,0,1.32,0,2c-.54,.25-1.08,.51-1.64,.77c-3.28,1.71-5.57,4.28-8.11,6.92c-3.31,3.39-6.6,6.71-10.25,9.75c-3.72,3.17-7.05,6.67-10.37,10.25c-.53,.56-1.05,1.12-1.59,1.69c-2.52,2.75-4.43,5.28-6.04,8.62c-.66,0-1.32,0-2,0c-1.41,1.4-1.41,1.4-3.06,3.38c-3.63,4.28-7.4,8.4-11.22,12.52C231,146,231,146,231,148c-.66,0-1.32,0-2,0c-1.37,1.51-2.67,3.09-3.94,4.69c-.4,.5-.4,.5-2.43,3.04c-.43,.54-.86,1.07-1.3,1.62c-2.23,2.76-4.53,5.45-6.83,8.15c-8,9.42-15.76,19-23.24,28.84c-1.29,1.7-2.59,3.39-3.89,5.08c-.83,1.09-1.66,2.18-2.49,3.27c-.75,.97-1.5,1.94-2.26,2.95C181,208,181,208,181,210c-.66,0-1.32,0-2,0c-3,4.38-3,4.38-3,7c7.61-1.4,15.04-3.27,22.5-5.31c.58-.16,.58-.16,3.5-.95c4.82-1.31,9.64-2.62,14.43-4.03c26.06-7.63,53.46-13.65,80.39-17.12c2.66-.72,3.46-1.46,5.18-3.59c.81-2.46,.81-2.46,1.43-5.38c.12-.54,.12-.54,.71-3.26c.24-1.15,.49-2.3,.74-3.48c1.84-8.38,3.79-16.64,6.3-24.84c1.5-4.9,2.81-9.83,4.07-14.79c2.8-10.91,6.23-21.62,9.6-32.37c1.95-6.2,3.8-12.42,5.61-18.66c1.01-3.45,2.07-6.88,3.23-10.28C336,66.11,337.26,60.25,337,53c-2.8,0-4.62,1.14-7.12,2.38Z" fill="#F5F3EF"/> </g> </svg></span>`;
 const categoryMeta=Object.fromEntries((KOMBAI_CATALOG?.cats||[]).map(c=>[c.s,c]));
 const categoryGroups={};
 DESIGN_GROUPS.forEach(g=>g.cats.forEach(c=>(categoryGroups[c]||(categoryGroups[c]=[])).push(g.id)));
@@ -999,14 +999,14 @@ function guideBodyHTML(section){
 }
 function guideHTML(section,view){
   const cases=view==='cases';
-  return `<main class="hub-shell guide-shell">${sidebarHTML()}<section class="gallery-area guide-area"><header class="gallery-topbar guide-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开导航">${icon('list')}</button><div class="topbar-title"><strong>FORM</strong><span>${esc(section.title)} · ${esc(section.english)}</span></div></div><div class="guide-topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><a class="guide-back" href="#library">返回案例画布 ${icon('right')}</a></div></header>${guideSubnavHTML(section,view)}${cases?`<div class="playbook-canvas" id="guide-canvas" tabindex="0" aria-label="${esc(section.title)}真实案例无极画布：拖拽平移，滚轮移动，Ctrl 或 Command 加滚轮缩放，方向键平移"><div class="playbook-world" id="guide-world"><div class="playbook-document" id="guide-document">${guideCasesBodyHTML(section)}</div></div></div><div class="guide-canvas-hint" aria-hidden="true"><span>拖动探索 · DRAG TO EXPLORE</span><span>拖拽平移 · 滚轮移动 · Ctrl / ⌘ + 滚轮缩放</span></div>${guideCanvasToolsHTML()}`:`<div class="guide-scroll" id="guide-scroll" tabindex="0" aria-label="${esc(section.title)}介绍与自定义内容，上下滚动阅读"><div class="guide-document-flow">${guideBodyHTML(section)}</div></div>`}</section></main>`;
+  return `<main class="hub-shell guide-shell">${sidebarHTML()}<section class="gallery-area guide-area"><header class="gallery-topbar guide-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开导航">${icon('list')}</button><div class="topbar-title"><strong class="is-form-wordmark">Form</strong><span>${esc(section.title)} · ${esc(section.english)}</span></div></div><div class="guide-topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><a class="guide-back" href="#library">返回案例画布 ${icon('right')}</a></div></header>${guideSubnavHTML(section,view)}${cases?`<div class="playbook-canvas" id="guide-canvas" tabindex="0" aria-label="${esc(section.title)}真实案例无极画布：拖拽平移，滚轮移动，Ctrl 或 Command 加滚轮缩放，方向键平移"><div class="playbook-world" id="guide-world"><div class="playbook-document" id="guide-document">${guideCasesBodyHTML(section)}</div></div></div><div class="guide-canvas-hint" aria-hidden="true"><span>拖动探索 · DRAG TO EXPLORE</span><span>拖拽平移 · 滚轮移动 · Ctrl / ⌘ + 滚轮缩放</span></div>${guideCanvasToolsHTML()}`:`<div class="guide-scroll" id="guide-scroll" tabindex="0" aria-label="${esc(section.title)}介绍与自定义内容，上下滚动阅读"><div class="guide-document-flow">${guideBodyHTML(section)}</div></div>`}</section></main>`;
 }
 function renderGuide(id,view='workspace'){const section=DESIGN_PLAYBOOK.sections[id];if(!section){showLibrary();return}stopGuideCanvas();state.guide=id;if(view==='cases')state.guideView='cases';else state.guideView='workspace';document.title=`${section.title}${state.guideView==='cases'?' · 真实案例':''} · FORM`;app.innerHTML=guideHTML(section,state.guideView);if(state.guideView==='cases')bindGuideCanvas()}
-function sidebarHTML(){return `<aside class="sidebar" id="sidebar"><a class="brand" href="#welcome" aria-label="FORM 杂志封面">${logoHTML()}<span class="brand-copy"><span class="brand-lay">FORM</span><span class="brand-hub">Design, decoded</span></span></a><button class="sidebar-close" data-close-menu aria-label="关闭筛选">${icon('close')}</button><div class="sidebar-search">${icon('search')}<label class="sr-only" for="q">搜索设计素材</label><input class="search-input" id="q" type="search" value="${esc(state.query)}" placeholder="搜索设计、场景或来源" autocomplete="off"><span class="search-key">/</span></div>${guideNavHTML()}<section class="filter-block task-filter"><h2 class="filter-heading mono"><span>① 我要做什么 · GOAL</span><span>${DESIGN_GROUPS.length}</span></h2><div class="nav-list"><button class="nav-item" data-task="all" aria-pressed="${state.task==='all'}"><span>全部设计</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${DESIGN_GROUPS.map(g=>`<button class="nav-item" data-task="${g.id}" aria-pressed="${state.task===g.id}"><span>${esc(g.title)}</span><span>${TASK_COUNTS[g.id].toLocaleString()}</span></button>`).join('')}</div></section><section class="filter-block format-filter"><h2 class="filter-heading mono"><span>② 我想看什么 · FORMAT</span><span>多维</span></h2><div class="nav-list"><button class="nav-item" data-open-facet="kind"><span>素材形态</span><span>页面 / 区块 ⌄</span></button><button class="nav-item" data-open-facet="scene"><span>页面与场景</span><span>定价 / 登录 / 作品集 ⌄</span></button><button class="nav-item" data-open-facet="style"><span>视觉风格</span><span>极简 / 深色 / 3D ⌄</span></button></div></section><section class="filter-block source-filter"><h2 class="filter-heading mono"><span>③ 限定来源 · SOURCE</span><span>${SOURCES.length}</span></h2><div class="nav-list"><button class="nav-item" data-source="all" aria-pressed="${state.source==='all'}"><span>全部来源</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${SOURCES.map(source=>`<button class="nav-item" data-source="${esc(source)}" aria-pressed="${state.source===source}"><span>${esc(shortSource(source))}</span><span>${SOURCE_COUNTS[source].toLocaleString()}</span></button>`).join('')}</div></section><div class="legacy-category-wrap" hidden><label class="select-label mono" for="category">细分分类</label><div class="select-wrap"><select id="category">${categoryOptionsHTML()}</select></div></div><button class="reset-button" data-reset><span>重置全部筛选</span><span>Reset</span></button><footer class="sidebar-foot"><strong>${total().toLocaleString()} 个真实设计参考</strong><span>持续追踪更新 · 保留出处与原始链接</span><a class="sidebar-owner" href="#about"><strong>Designed & curated by Lay</strong><span>© 2026 Lay · 关于 FORM 与版权</span></a><div class="source-links"><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank" rel="noopener noreferrer">Kombai ↗</a><a href="https://land-book.com/" target="_blank" rel="noopener noreferrer">Land-book ↗</a><a href="https://httpster.net/" target="_blank" rel="noopener noreferrer">Httpster ↗</a><a href="https://onepagelove.com/gallery" target="_blank" rel="noopener noreferrer">One Page Love ↗</a><a href="https://www.webdesign-inspiration.com/" target="_blank" rel="noopener noreferrer">WDI ↗</a><a href="https://fontsource.org/" target="_blank" rel="noopener noreferrer">Fontsource ↗</a></div></footer></aside><button class="sidebar-scrim" data-close-menu aria-label="关闭筛选"></button>`}
-function topbarHTML(){return `<header class="gallery-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><div class="topbar-title"><strong>FORM</strong><span id="result-count"></span></div></div><div class="topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><label class="sr-only" for="sort">排序方式</label><select class="sort-select" id="sort"><option value="mix" ${state.sort==='mix'?'selected':''}>混合来源</option><option value="latest" ${state.sort==='latest'?'selected':''}>最新收录</option><option value="title" ${state.sort==='title'?'selected':''}>按名称</option></select><div class="view-switch" aria-label="浏览模式"><button class="view-button" data-view="canvas" aria-pressed="${state.view==='canvas'}" aria-label="无极画布">${icon('stack')}</button><button class="view-button" data-view="grid" aria-pressed="${state.view==='grid'}" aria-label="网格浏览">${icon('grid')}</button></div></div></header>`}
+function sidebarHTML(){return `<aside class="sidebar" id="sidebar"><a class="brand" href="#welcome" aria-label="FORM 杂志封面">${logoHTML()}<span class="brand-copy"><span class="brand-lay">Form</span><span class="brand-hub">Design, decoded</span></span></a><button class="sidebar-close" data-close-menu aria-label="关闭筛选">${icon('close')}</button><div class="sidebar-search">${icon('search')}<label class="sr-only" for="q">搜索设计素材</label><input class="search-input" id="q" type="search" value="${esc(state.query)}" placeholder="搜索设计、场景或来源" autocomplete="off"><span class="search-key">/</span></div>${guideNavHTML()}<section class="filter-block task-filter"><h2 class="filter-heading mono"><span>① 我要做什么 · GOAL</span><span>${DESIGN_GROUPS.length}</span></h2><div class="nav-list"><button class="nav-item" data-task="all" aria-pressed="${state.task==='all'}"><span>全部设计</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${DESIGN_GROUPS.map(g=>`<button class="nav-item" data-task="${g.id}" aria-pressed="${state.task===g.id}"><span>${esc(g.title)}</span><span>${TASK_COUNTS[g.id].toLocaleString()}</span></button>`).join('')}</div></section><section class="filter-block format-filter"><h2 class="filter-heading mono"><span>② 我想看什么 · FORMAT</span><span>多维</span></h2><div class="nav-list"><button class="nav-item" data-open-facet="kind"><span>素材形态</span><span>页面 / 区块 ⌄</span></button><button class="nav-item" data-open-facet="scene"><span>页面与场景</span><span>定价 / 登录 / 作品集 ⌄</span></button><button class="nav-item" data-open-facet="style"><span>视觉风格</span><span>极简 / 深色 / 3D ⌄</span></button></div></section><section class="filter-block source-filter"><h2 class="filter-heading mono"><span>③ 限定来源 · SOURCE</span><span>${SOURCES.length}</span></h2><div class="nav-list"><button class="nav-item" data-source="all" aria-pressed="${state.source==='all'}"><span>全部来源</span><span>${ALL_ENTRIES.length.toLocaleString()}</span></button>${SOURCES.map(source=>`<button class="nav-item" data-source="${esc(source)}" aria-pressed="${state.source===source}"><span>${esc(shortSource(source))}</span><span>${SOURCE_COUNTS[source].toLocaleString()}</span></button>`).join('')}</div></section><div class="legacy-category-wrap" hidden><label class="select-label mono" for="category">细分分类</label><div class="select-wrap"><select id="category">${categoryOptionsHTML()}</select></div></div><button class="reset-button" data-reset><span>重置全部筛选</span><span>Reset</span></button><footer class="sidebar-foot"><strong>${total().toLocaleString()} 个真实设计参考</strong><span>持续追踪更新 · 保留出处与原始链接</span><a class="sidebar-owner" href="#about"><strong>Designed & curated by Lay</strong><span>© 2026 Lay · 关于 FORM 与版权</span></a><div class="source-links"><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy" target="_blank" rel="noopener noreferrer">Kombai ↗</a><a href="https://land-book.com/" target="_blank" rel="noopener noreferrer">Land-book ↗</a><a href="https://httpster.net/" target="_blank" rel="noopener noreferrer">Httpster ↗</a><a href="https://onepagelove.com/gallery" target="_blank" rel="noopener noreferrer">One Page Love ↗</a><a href="https://www.webdesign-inspiration.com/" target="_blank" rel="noopener noreferrer">WDI ↗</a><a href="https://fontsource.org/" target="_blank" rel="noopener noreferrer">Fontsource ↗</a></div></footer></aside><button class="sidebar-scrim" data-close-menu aria-label="关闭筛选"></button>`}
+function topbarHTML(){return `<header class="gallery-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><div class="topbar-title"><strong class="is-form-wordmark">Form</strong><span id="result-count"></span></div></div><div class="topbar-actions"><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div><label class="sr-only" for="sort">排序方式</label><select class="sort-select" id="sort"><option value="mix" ${state.sort==='mix'?'selected':''}>混合来源</option><option value="latest" ${state.sort==='latest'?'selected':''}>最新收录</option><option value="title" ${state.sort==='title'?'selected':''}>按名称</option></select><div class="view-switch" aria-label="浏览模式"><button class="view-button" data-view="canvas" aria-pressed="${state.view==='canvas'}" aria-label="无极画布">${icon('stack')}</button><button class="view-button" data-view="grid" aria-pressed="${state.view==='grid'}" aria-label="网格浏览">${icon('grid')}</button></div></div></header>`}
 function libraryHTML(){return `<main class="hub-shell">${sidebarHTML()}<section class="gallery-area">${topbarHTML()}<div id="results"></div></section></main>`}
 function favoritesHTML(){return `<main class="hub-shell favorites-page">${sidebarHTML()}<section class="gallery-area favorites-area"><header class="gallery-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><div class="topbar-title"><strong>好的案例</strong><span>Lay 的个人收藏</span></div></div><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div></header><div class="favorites-scroll grid-scroll"><section class="favorites-hero"><div><span class="favorites-kicker mono">LAY'S PERSONAL DESIGN LIBRARY</span><h1 id="favorites-title" tabindex="-1">好的案例。</h1><p>把真正值得回看的设计留下来。收藏只保存在当前浏览器，不强制登录，也不会上传到服务器。</p></div><button class="favorites-export" data-export-favorites>${icon('download')}<span>导出收藏 JSON</span></button></section><div id="favorite-results"></div></div></section></main>`}
-function aboutHTML(){return `<main class="hub-shell about-page"><section class="gallery-area about-area"><header class="gallery-topbar detail-topbar"><div class="topbar-left"><a class="back-link" href="#library">${icon('left')}<span>返回设计库</span></a></div><div class="personal-links">${favoriteTopbarHTML()}<span class="owner-chip">BY LAY</span></div></header><div class="detail-scroll about-scroll"><section class="about-hero"><div><span class="mono">INDEPENDENTLY DESIGNED & CURATED</span><h1>由 Lay，<br><em>持续策展。</em></h1></div><aside><strong>FORM</strong><p>一个由 Lay 策划、设计与开发的个人设计素材工作台。真实案例、设计方法与个人收藏，被放在同一个持续生长的系统里。</p></aside></section><section class="about-grid"><article class="about-card"><span class="mono">01 / AUTHOR</span><h2>个人制作，不是匿名合集。</h2><p>FORM 的产品结构、界面设计、原创文案、策展逻辑与代码由 Lay 独立制作并持续维护。这里的“好的案例”，也是一份属于 Lay 的个人设计判断。</p></article><article class="about-card"><span class="mono">02 / COPYRIGHT</span><h2>尊重原创，也尊重来源。</h2><p>第三方案例名称、截图、字体与原始网站内容的权利归各自作者或权利方。FORM 仅作设计研究、来源索引与学习参考，不声明拥有这些外部素材的版权。</p></article><article class="about-card"><span class="mono">03 / PRIVACY</span><h2>收藏先属于你。</h2><p>当前收藏使用浏览器本地存储，不需要账号，不会上传。你可以随时取消收藏，或主动导出 JSON 备份。未来若加入跨设备同步，会单独说明账号与数据边界。</p></article></section><footer class="about-copyright"><strong>© 2026 Lay. 保留 FORM 原创部分的相关权利。</strong><p>未经 Lay 许可，不得将 FORM 的原创界面、原创文案与策展结构整体复制后作为自有产品发布。外部素材请遵循其原站及权利方的使用条款；引用时请保留来源。页面中的“实时更新”指来源数据按计划同步，不等同于外部案例版权授权。</p></footer></div></section></main>`}
+function aboutHTML(){return `<main class="hub-shell about-page"><section class="gallery-area about-area"><header class="gallery-topbar detail-topbar"><div class="topbar-left"><a class="back-link" href="#library">${icon('left')}<span>返回设计库</span></a></div><div class="personal-links">${favoriteTopbarHTML()}<span class="owner-chip">BY LAY</span></div></header><div class="detail-scroll about-scroll"><section class="about-hero"><div><span class="mono">INDEPENDENTLY DESIGNED & CURATED</span><h1>由 Lay，<br><em>持续策展。</em></h1></div><aside><strong class="is-form-wordmark">Form</strong><p>一个由 Lay 策划、设计与开发的个人设计素材工作台。真实案例、设计方法与个人收藏，被放在同一个持续生长的系统里。</p></aside></section><section class="about-grid"><article class="about-card"><span class="mono">01 / AUTHOR</span><h2>个人制作，不是匿名合集。</h2><p>FORM 的产品结构、界面设计、原创文案、策展逻辑与代码由 Lay 独立制作并持续维护。这里的“好的案例”，也是一份属于 Lay 的个人设计判断。</p></article><article class="about-card"><span class="mono">02 / COPYRIGHT</span><h2>尊重原创，也尊重来源。</h2><p>第三方案例名称、截图、字体与原始网站内容的权利归各自作者或权利方。FORM 仅作设计研究、来源索引与学习参考，不声明拥有这些外部素材的版权。</p></article><article class="about-card"><span class="mono">03 / PRIVACY</span><h2>收藏先属于你。</h2><p>当前收藏使用浏览器本地存储，不需要账号，不会上传。你可以随时取消收藏，或主动导出 JSON 备份。未来若加入跨设备同步，会单独说明账号与数据边界。</p></article></section><footer class="about-copyright"><strong>© 2026 Lay. 保留 FORM 原创部分的相关权利。</strong><p>未经 Lay 许可，不得将 FORM 的原创界面、原创文案与策展结构整体复制后作为自有产品发布。外部素材请遵循其原站及权利方的使用条款；引用时请保留来源。页面中的“实时更新”指来源数据按计划同步，不等同于外部案例版权授权。</p></footer></div></section></main>`}
 function canvasCardHTML(entry,index,col,row){
   const offset=(col&1)?42:0,height=CANVAS.cardH+(index%4===0?46:index%4===1?18:0);
   return `<div class="canvas-card ${index===state.index?'is-focus':''}" data-canvas-index="${index}" style="left:${col*CANVAS.cellW}px;top:${row*CANVAS.cellH+offset}px;--h:${height}px"><a class="canvas-card-link" href="#item/${encodeURIComponent(entry.id)}" aria-label="查看 ${esc(entry.title)}"><div class="canvas-image"><img src="${esc(entry.thumb)}" alt="${esc(entry.title)} · ${esc(entry.category)}" loading="eager" decoding="async"></div><div class="canvas-card-copy"><span class="canvas-card-title">${esc(entry.title)}</span><span class="canvas-card-meta">${String(index+1).padStart(2,'0')}</span></div></a>${favoriteButtonHTML(entry,'canvas')}</div>`;
@@ -1957,7 +1957,7 @@ route();
     dialog.classList.add('is-open');document.querySelector('.fc-filter-mask').classList.add('is-open');
     setTimeout(function(){input&&input.focus()},120);
   }
-  function closeDialog(){dialog.classList.remove('is-open');document.querySelector('.fc-filter-mask').classList.remove('is-open')}
+  function closeDialog(){if(dialog)dialog.classList.remove('is-open');var m=document.querySelector('.fc-filter-mask');if(m)m.classList.remove('is-open')}window.__formOpenFacet=function(g){if(!Object.keys(labelMap).length&&ready())buildData();installFilter();openDialog(g||'scene')};window.__formTickFacets=function(){try{tick()}catch(e){}};
   function buildDialog(){
     var mask=document.createElement('div');mask.className='fc-filter-mask';document.body.appendChild(mask);
     dialog=document.createElement('section');dialog.className='fc-filter-dialog';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','分类筛选');
@@ -1968,7 +1968,7 @@ route();
     document.body.appendChild(dialog);
     mask.addEventListener('click',closeDialog);
     dialog.querySelector('.fc-filter-close').onclick=closeDialog;
-    dialog.querySelector('.fc-apply').onclick=function(){closeDialog();rerender()};
+    dialog.querySelector('.fc-apply').onclick=function(){/*anye-apply-nav*/closeDialog();if(!document.getElementById('results')&&typeof showLibrary==='function'){showLibrary();setTimeout(function(){rerender()},40)}else{rerender()}};
     dialog.querySelector('.fc-reset').onclick=function(){Object.keys(stateFacet).forEach(function(g){stateFacet[g].clear()});renderOptions();refreshChips()};
     dialog.querySelector('.fc-facet-search input').addEventListener('input',function(e){query=e.target.value;renderOptions()});
     dialog.querySelector('.fc-groups').addEventListener('click',function(e){var b=e.target.closest('[data-group]');if(!b)return;currentGroup=b.dataset.group;dialog.querySelectorAll('.fc-group-btn').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});query='';dialog.querySelector('.fc-facet-search input').value='';renderOptions()});
@@ -2441,6 +2441,82 @@ route();
   }
 })();
 </script><!--/form-minimal-kb-->
+<style id="form-ui-v6">
+/* 图片加载失败兜底文案：对比度 ≥ Lc60（全端） */ .image-fallback,.image-fallback *{color:#3f4739!important;font-size:12px!important;line-height:1.6!important}
+/* ============ FORM v6 · 移动端收口 + anye-design Gate 1 清零 ============ */
+/* 动效：禁止 transition:all，只过渡合成层友好属性 */
+.card-open{transition:opacity .18s ease,transform .18s ease,color .18s ease,background-color .18s ease}
+.fc-suggest{transition:opacity .16s ease,transform .16s ease}
+@media(max-width:760px){
+  /* 输入字号 ≥16px，避免 iOS 聚焦自动放大 */
+  .gallery-topbar .sidebar-search input,.fc-search .search-input,#category{font-size:16px}
+  /* 触控目标 ≥44px */
+  .nav-item{min-height:44px}
+  button.sidebar-close{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .gallery-topbar .sidebar-search{min-width:0;flex:1 1 auto}
+  /* 详情页：grid 子项缺 min-width:0 导致图片与右侧表格撑破视口 */
+  .detail-layout,.detail-main,.detail-aside,.detail-scroll{min-width:0;max-width:100%}
+  .detail-main img,.detail-aside img{max-width:100%;height:auto}
+  .detail-aside table,.detail-aside pre{display:block;max-width:100%;overflow-x:auto}
+  .detail-scroll{overflow-x:hidden}
+}
+
+/* ---- v6b · 移动端剩余 P1：触控 ≥44px、输入 ≥16px（放在 body 末尾，压过内联规则） ---- */
+@media(max-width:760px){
+  /* 触控目标一律 ≥44×44（无障碍下限，用 !important 压过历史内联规则） */
+  .menu-button,.fc-ai-chip,.view-button,.favorite-topbar,.back-link,.copy-button,.reset-button{min-height:44px!important}
+  .menu-button,.fc-ai-chip,.view-button{min-width:44px!important}
+  #q,.search-input{height:44px!important;min-height:44px!important}
+  .source-links a{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
+  /* 卡片收藏角标、悬浮双入口：显式宽高需一并覆盖 */
+  .favorite-button.favorite-canvas{width:44px!important;height:44px!important}
+  .fc-quick a.fc-quick-external{height:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center}
+  /* 兜底：所有可交互元素 ≥44×44（正文行内链接除外） */
+  button,a[href],input,select,textarea,[role="button"]{min-height:44px!important}
+  button,a[href],[role="button"]{min-width:44px!important}
+  .canvas-card .fc-quick a,.prose a,.guide-copy a,.detail-copy a,p a{min-width:0!important;min-height:0!important}
+  input[data-color-role]{min-width:44px!important}
+  /* 输入字号 ≥16px，避免 iOS 聚焦缩放 */
+  .font-select,.font-search,.clone-prompt,#category,#q,.search-input,textarea.clone-prompt{font-size:16px!important}
+}
+</style>
+
+<style id="form-ui-v7">
+/* ===== v7 分类 IA：折叠指南、三步筛选、清晰选中态 ===== */
+.guide-disclosure>summary{list-style:none;cursor:pointer;user-select:none}
+.guide-disclosure>summary::-webkit-details-marker{display:none}
+.guide-disclosure>summary span:last-child{transition:transform .2s ease}
+.guide-disclosure[open]>summary span:last-child{transform:rotate(180deg)}
+.guide-disclosure:not([open]){padding-bottom:4px}
+.format-filter .nav-item span:last-child{font-size:10px;color:#8b9385;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.source-filter{padding-top:14px;border-top:1px solid rgba(80,90,70,.10)}
+.fc-side-facet{display:none!important}
+.fc-quickbar .fc-facet-trigger{white-space:nowrap}
+.nav-item[data-open-facet]{cursor:pointer}
+@media(max-width:760px){
+  .guide-disclosure .guide-item{min-height:56px}
+  .format-filter .nav-item{min-height:48px}
+}
+</style>
+<script id="form-ui-v7-js">
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-open-facet]');
+    if(!b)return;
+    var group=b.dataset.openFacet;
+    // 复用 v4 已建好的弹窗与四组状态，不另造一套筛选
+    var btn=document.querySelector('.fc-group-btn[data-group="'+group+'"]');
+    if(btn){btn.click();}
+    else{
+      var trigger=document.querySelector('.fc-facet-trigger');
+      if(trigger)trigger.click();
+      setTimeout(function(){var late=document.querySelector('.fc-group-btn[data-group="'+group+'"]');if(late)late.click()},80);
+    }
+    document.body.classList.remove('sidebar-open');
+  });
+})();
+</script>
+
 <style id="form-anye-brand-v7">
 /* ==========================================================================
    Form × 安野 Anye Space · Unified Brand & Dual-Theme Visual System (V4.4)
@@ -2570,12 +2646,27 @@ body {
   outline-offset: 2px;
 }
 
-/* 2. Unified Sidebar — Always Synced with Main Theme (Dark <-> Light) */
+/* 2. Unified Sidebar — Always Synced with Main Theme (Dark <-> Light), Zero Visible Scrollbar */
 .sidebar {
   background: var(--f-sidebar) !important;
   color: var(--f-ink) !important;
   border-right: 1px solid var(--f-line) !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  overflow-x: hidden !important;
   transition: background-color 240ms var(--anye-ease), color 240ms var(--anye-ease), border-color 240ms var(--anye-ease);
+}
+.sidebar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Pure CSS hiding of Tasks & Sources in sidebar (preserved in DOM for Top Quickbar) */
+.sidebar .task-filter,
+.sidebar .source-filter,
+.sidebar .anye-hidden-filter {
+  display: none !important;
 }
 
 /* Brand Lockup: Anye Rounded Badge + Handwritten Form Wordmark */
@@ -2583,6 +2674,7 @@ body {
   align-items: center !important;
   gap: 12px !important;
   padding: 20px 20px 16px !important;
+  overflow: hidden !important;
 }
 .logo-mark {
   width: 40px !important;
@@ -2612,13 +2704,14 @@ body {
   font-family: var(--anye-font-script) !important;
   font-style: normal !important;
   font-weight: 500 !important;
-  font-size: 36px !important;
-  line-height: 1.02 !important;
+  font-size: 34px !important;
+  line-height: 1.04 !important;
   letter-spacing: 0.01em !important;
   color: var(--f-ink) !important;
   padding-right: 4px !important;
   display: inline-flex !important;
   align-items: baseline !important;
+  white-space: nowrap !important;
 }
 .brand-lay::after {
   content: "" !important;
@@ -3378,6 +3471,126 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
   color: #101310 !important;
 }
 
+/* Facet Filter Modal (.fc-filter-dialog) — Full Dark <-> Light Parity */
+.fc-filter-mask {
+  background: rgba(10, 12, 10, 0.56) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.fc-filter-dialog {
+  background: var(--f-surface) !important;
+  color: var(--f-ink) !important;
+  border: 1px solid var(--f-line-strong) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--f-rim), var(--f-shadow) !important;
+}
+.fc-filter-head {
+  border-bottom-color: var(--f-line) !important;
+  background: var(--f-surface) !important;
+}
+.fc-filter-head .kicker,
+.fc-filter-head p,
+.fc-filter-summary,
+.fc-option-empty {
+  color: var(--f-ink-3) !important;
+}
+.fc-filter-head h2 {
+  font-family: var(--anye-font-display) !important;
+  color: var(--f-ink) !important;
+  font-weight: 500 !important;
+}
+.fc-filter-close {
+  color: var(--f-ink-2) !important;
+  background: var(--f-elevated) !important;
+  border-color: var(--f-line-strong) !important;
+}
+.fc-filter-close:hover {
+  color: var(--f-ink) !important;
+  border-color: var(--f-accent-border) !important;
+}
+.fc-groups {
+  background: var(--f-sidebar) !important;
+  border-right-color: var(--f-line) !important;
+}
+.fc-group-btn {
+  color: var(--f-ink-2) !important;
+  border-radius: 10px !important;
+}
+.fc-group-btn span {
+  color: var(--f-ink-3) !important;
+}
+.fc-group-btn:hover {
+  background: var(--f-accent-soft) !important;
+  color: var(--f-ink) !important;
+}
+.fc-group-btn[aria-selected="true"] {
+  background: var(--f-accent) !important;
+  color: var(--f-accent-text) !important;
+}
+.fc-group-btn[aria-selected="true"] span {
+  color: var(--f-accent-text) !important;
+  opacity: 0.8;
+}
+.fc-facet-panel {
+  background: var(--f-surface) !important;
+}
+.fc-facet-search input {
+  background: var(--f-sidebar) !important;
+  border: 1px solid var(--f-line-strong) !important;
+  color: var(--f-ink) !important;
+  border-radius: 999px !important;
+}
+.fc-facet-search input::placeholder {
+  color: var(--f-ink-3) !important;
+}
+.fc-facet-search input:focus {
+  border-color: var(--f-accent) !important;
+}
+.fc-option {
+  background: var(--f-sidebar) !important;
+  border-color: var(--f-line-strong) !important;
+  color: var(--f-ink-2) !important;
+  border-radius: 10px !important;
+}
+.fc-option .n {
+  color: var(--f-ink-3) !important;
+}
+.fc-option:hover {
+  border-color: var(--f-accent-border) !important;
+  background: var(--f-accent-soft) !important;
+  color: var(--f-ink) !important;
+}
+.fc-option[aria-pressed="true"] {
+  border-color: var(--f-accent) !important;
+  background: var(--f-accent) !important;
+  color: var(--f-accent-text) !important;
+}
+.fc-option[aria-pressed="true"] .n {
+  color: var(--f-accent-text) !important;
+  opacity: 0.8;
+}
+.fc-filter-foot {
+  background: var(--f-sidebar) !important;
+  border-top-color: var(--f-line) !important;
+}
+.fc-reset {
+  border-color: var(--f-line-strong) !important;
+  color: var(--f-ink-2) !important;
+  background: transparent !important;
+  border-radius: 999px !important;
+}
+.fc-apply {
+  background: var(--f-accent) !important;
+  color: var(--f-accent-text) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+.fc-activebar {
+  background: var(--f-sidebar) !important;
+  border-bottom-color: var(--f-line) !important;
+  color: var(--f-ink-2) !important;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .gallery-topbar,
   .fc-quickbar,
@@ -3539,11 +3752,57 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
     }
   }
 
+  // Capture-phase click handler for sidebar Category buttons ([data-open-facet])
+  // Fixes form-ui-v7-js bug where hidden .fc-group-btn in closed dialog blocked reopening,
+  // and works reliably on every route & after 30s timeout.
+  document.addEventListener('click',function(e){
+    const btn=e.target&&e.target.closest&&e.target.closest('[data-open-facet]');
+    if(!btn)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const group=btn.dataset.openFacet||'scene';
+    document.body.classList.remove('sidebar-open');
+    if(typeof window.__formOpenFacet==='function'){
+      window.__formOpenFacet(group);
+      return;
+    }
+    const trigger=document.querySelector('.fc-facet-trigger');
+    if(trigger)trigger.click();
+    setTimeout(function(){
+      const gbtn=document.querySelector('.fc-group-btn[data-group="'+group+'"]');
+      if(gbtn)gbtn.click();
+    },60);
+  },true);
+
+  let rafPending=false;
+  function scheduleEnhance(){
+    if(rafPending)return;
+    rafPending=true;
+    requestAnimationFrame(function(){
+      rafPending=false;
+      enhanceBrandSeal();
+      if(typeof window.__formTickFacets==='function')window.__formTickFacets();
+    });
+  }
+
   function runAll(){
     enhanceBrandSeal();
-    requestAnimationFrame(enhanceBrandSeal);
+    if(typeof window.__formTickFacets==='function')window.__formTickFacets();
+    requestAnimationFrame(function(){
+      enhanceBrandSeal();
+      if(typeof window.__formTickFacets==='function')window.__formTickFacets();
+    });
     setTimeout(enhanceBrandSeal,120);
   }
+
+  // Observe #app mutations so EVERY route/view transition (hashchange, back button, reset, filter) stays 100% synced!
+  const appEl=document.getElementById('app');
+  if(appEl&&typeof MutationObserver!=='undefined'){
+    new MutationObserver(function(){
+      scheduleEnhance();
+    }).observe(appEl,{childList:true});
+  }
+  window.addEventListener('hashchange',runAll);
 
   if(typeof route==='function'){
     const prevRoute=route;
@@ -3552,81 +3811,6 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
   runAll();
 })();
 </script><!--/form-anye-brand-v7-->
-<style id="form-ui-v6">
-/* 图片加载失败兜底文案：对比度 ≥ Lc60（全端） */ .image-fallback,.image-fallback *{color:#3f4739!important;font-size:12px!important;line-height:1.6!important}
-/* ============ FORM v6 · 移动端收口 + anye-design Gate 1 清零 ============ */
-/* 动效：禁止 transition:all，只过渡合成层友好属性 */
-.card-open{transition:opacity .18s ease,transform .18s ease,color .18s ease,background-color .18s ease}
-.fc-suggest{transition:opacity .16s ease,transform .16s ease}
-@media(max-width:760px){
-  /* 输入字号 ≥16px，避免 iOS 聚焦自动放大 */
-  .gallery-topbar .sidebar-search input,.fc-search .search-input,#category{font-size:16px}
-  /* 触控目标 ≥44px */
-  .nav-item{min-height:44px}
-  button.sidebar-close{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-  .gallery-topbar .sidebar-search{min-width:0;flex:1 1 auto}
-  /* 详情页：grid 子项缺 min-width:0 导致图片与右侧表格撑破视口 */
-  .detail-layout,.detail-main,.detail-aside,.detail-scroll{min-width:0;max-width:100%}
-  .detail-main img,.detail-aside img{max-width:100%;height:auto}
-  .detail-aside table,.detail-aside pre{display:block;max-width:100%;overflow-x:auto}
-  .detail-scroll{overflow-x:hidden}
-}
-
-/* ---- v6b · 移动端剩余 P1：触控 ≥44px、输入 ≥16px（放在 body 末尾，压过内联规则） ---- */
-@media(max-width:760px){
-  /* 触控目标一律 ≥44×44（无障碍下限，用 !important 压过历史内联规则） */
-  .menu-button,.fc-ai-chip,.view-button,.favorite-topbar,.back-link,.copy-button,.reset-button{min-height:44px!important}
-  .menu-button,.fc-ai-chip,.view-button{min-width:44px!important}
-  #q,.search-input{height:44px!important;min-height:44px!important}
-  .source-links a{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
-  /* 卡片收藏角标、悬浮双入口：显式宽高需一并覆盖 */
-  .favorite-button.favorite-canvas{width:44px!important;height:44px!important}
-  .fc-quick a.fc-quick-external{height:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center}
-  /* 兜底：所有可交互元素 ≥44×44（正文行内链接除外） */
-  button,a[href],input,select,textarea,[role="button"]{min-height:44px!important}
-  button,a[href],[role="button"]{min-width:44px!important}
-  .canvas-card .fc-quick a,.prose a,.guide-copy a,.detail-copy a,p a{min-width:0!important;min-height:0!important}
-  input[data-color-role]{min-width:44px!important}
-  /* 输入字号 ≥16px，避免 iOS 聚焦缩放 */
-  .font-select,.font-search,.clone-prompt,#category,#q,.search-input,textarea.clone-prompt{font-size:16px!important}
-}
-</style>
-
-<style id="form-ui-v7">
-/* ===== v7 分类 IA：折叠指南、三步筛选、清晰选中态 ===== */
-.guide-disclosure>summary{list-style:none;cursor:pointer;user-select:none}
-.guide-disclosure>summary::-webkit-details-marker{display:none}
-.guide-disclosure>summary span:last-child{transition:transform .2s ease}
-.guide-disclosure[open]>summary span:last-child{transform:rotate(180deg)}
-.guide-disclosure:not([open]){padding-bottom:4px}
-.format-filter .nav-item span:last-child{font-size:10px;color:#8b9385;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.source-filter{padding-top:14px;border-top:1px solid rgba(80,90,70,.10)}
-.fc-side-facet{display:none!important}
-.fc-quickbar .fc-facet-trigger{white-space:nowrap}
-.nav-item[data-open-facet]{cursor:pointer}
-@media(max-width:760px){
-  .guide-disclosure .guide-item{min-height:56px}
-  .format-filter .nav-item{min-height:48px}
-}
-</style>
-<script id="form-ui-v7-js">
-(function(){
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('[data-open-facet]');
-    if(!b)return;
-    var group=b.dataset.openFacet;
-    // 复用 v4 已建好的弹窗与四组状态，不另造一套筛选
-    var btn=document.querySelector('.fc-group-btn[data-group="'+group+'"]');
-    if(btn){btn.click();}
-    else{
-      var trigger=document.querySelector('.fc-facet-trigger');
-      if(trigger)trigger.click();
-      setTimeout(function(){var late=document.querySelector('.fc-group-btn[data-group="'+group+'"]');if(late)late.click()},80);
-    }
-    document.body.classList.remove('sidebar-open');
-  });
-})();
-</script>
 
 </body>
 </html>
