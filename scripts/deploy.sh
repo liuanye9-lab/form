@@ -15,5 +15,8 @@ if command -v pwsh >/dev/null 2>&1; then pwsh -NoProfile -File tests/regression.
 TS=$(date -u +%Y%m%dT%H%M%SZ)
 ssh "$HOST" "mkdir -p $ROOT/releases/$TS"
 scp site/index.html "$HOST:$ROOT/releases/$TS/index.html"
+if [[ -d site/assets ]]; then
+  scp -r site/assets "$HOST:$ROOT/releases/$TS/assets"
+fi
 ssh "$HOST" "ln -sfn releases/$TS $ROOT/current.next && mv -Tf $ROOT/current.next $ROOT/current && cd $ROOT/releases && ls -1 | sort | head -n -5 | xargs -r -I{} rm -rf {} && readlink $ROOT/current"
 echo "live: https://form.lay28.top/"
