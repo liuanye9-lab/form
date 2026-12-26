@@ -2014,6 +2014,7 @@ route();
   tick();
 })();
 </script><style id="form-ui-v6">
+/* 图片加载失败兜底文案：对比度 ≥ Lc60（全端） */ .image-fallback,.image-fallback *{color:#3f4739!important;font-size:12px!important;line-height:1.6!important}
 /* ============ FORM v6 · 移动端收口 + anye-design Gate 1 清零 ============ */
 /* 动效：禁止 transition:all，只过渡合成层友好属性 */
 .card-open{transition:opacity .18s ease,transform .18s ease,color .18s ease,background-color .18s ease}
@@ -2043,8 +2044,6 @@ route();
   button,a[href],input,select,textarea,[role="button"]{min-height:44px!important}
   button,a[href],[role="button"]{min-width:44px!important}
   .canvas-card .fc-quick a,.prose a,.guide-copy a,.detail-copy a,p a{min-width:0!important;min-height:0!important}
-  /* 图片兜底文案对比度、颜色色块输入触控宽度 */
-  .image-fallback,.image-fallback *{color:#3f4739!important;font-size:12px!important}
   input[data-color-role]{min-width:44px!important}
   /* 输入字号 ≥16px，避免 iOS 聚焦缩放 */
   .font-select,.font-search,.clone-prompt,#category,#q,.search-input,textarea.clone-prompt{font-size:16px!important}
