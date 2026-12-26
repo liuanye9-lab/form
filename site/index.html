@@ -796,6 +796,14 @@ body .canvas-tools .canvas-tool:hover{background:rgba(255,255,255,.09);border-co
 </style>
 
 
+  <!-- anye-scheme2-fonts -->
+  <link rel="preconnect" href="https://fonts.loli.net">
+  <link rel="preconnect" href="https://fastly.jsdelivr.net">
+  <link rel="preconnect" href="https://fontsapi.zeoseven.com">
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap">
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSansVF.min.css">
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/309/main/result.css">
+  <!-- /anye-scheme2-fonts -->
 </head>
 <body>
   <div id="app"></div>
@@ -2019,13 +2027,13 @@ route();
 
 /* Clean Editorial Header — Zero Pill Clutter */
 .mk-head{display:flex;flex-direction:column;gap:12px;padding-top:8px}
-.mk-kicker{font-size:12px;color:#5a6554;letter-spacing:.08em}
-.mk-head h1{margin:0;font-family:"Instrument Serif","Noto Serif SC",Georgia,serif;font-size:clamp(30px,3.8vw,44px);line-height:1.18;font-weight:500;color:#161816;letter-spacing:-.01em}
-.mk-head p{margin:0;max-width:600px;font-size:15px;line-height:1.75;color:#51574e}
+.mk-kicker{font-size:12px;color:#374B30;letter-spacing:.08em}
+.mk-head h1{margin:0;font-family:"Source Serif 4","KingHwaOldSong","Instrument Serif",Georgia,serif;font-size:clamp(30px,3.8vw,44px);line-height:1.18;font-weight:500;color:#161816;letter-spacing:.01em}
+.mk-head p{margin:0;max-width:600px;font-size:15px;line-height:1.75;color:#373C36}
 
 /* Apple Segmented Control Rail (Single Recessed Track + Floating White Thumb) */
 .mk-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.mk-seg{display:inline-flex;flex-wrap:nowrap;gap:4px;padding:4px;border-radius:999px;background:#e8eae4;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.mk-seg{display:inline-flex;flex-wrap:nowrap;gap:4px;padding:4px;border-radius:999px;background:#ECE9E2;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .mk-seg::-webkit-scrollbar{display:none}
 .mk-filter-btn{min-height:36px;padding:6px 16px;border-radius:999px;border:0!important;background:transparent!important;color:#51574e!important;font-size:13px;font-weight:400;cursor:pointer;white-space:nowrap;transition:background-color 180ms cubic-bezier(.22,1,.36,1),color 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms cubic-bezier(.22,1,.36,1)}
 .mk-filter-btn:hover{color:#161816!important}
@@ -2044,8 +2052,8 @@ route();
 }
 
 /* Concentric Inner Visual Stage (20px outer - 8px padding = EXACT 12px inner radius, ZERO border!) */
-.mk-stage{background:#f3f4ef;border-radius:12px;min-height:212px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;position:relative}
-.mk-stage.is-dark{background:#141714;color:#f3f4ef}
+.mk-stage{background:#F1EFE9;border-radius:12px;min-height:212px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;position:relative}
+.mk-stage.is-dark{background:#101210;color:#F4F3EE}
 
 /* Airy Editorial Caption (Visual Subtraction: Zero Tag Spam, Zero Heavy Black Buttons) */
 .mk-body{display:flex;flex-direction:column;gap:10px;padding:18px 14px 12px;flex:1}
@@ -2068,8 +2076,8 @@ route();
 .mk-link-btn{min-height:36px;padding:4px 10px;border-radius:999px;border:0!important;background:transparent!important;color:#3d443a!important;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background-color 150ms ease,color 150ms ease,transform 100ms ease}
 .mk-link-btn:hover{background:#f0f2ec!important;color:#161816!important}
 .mk-link-btn:active{transform:scale(.97)}
-.mk-copy-btn{min-height:36px;padding:6px 14px;border-radius:999px;border:0!important;background:#eef1ea!important;color:#283124!important;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color 160ms ease,color 160ms ease,transform 100ms ease}
-.mk-copy-btn:hover{background:#dfe6d8!important;color:#161816!important}
+.mk-copy-btn{min-height:36px;padding:6px 14px;border-radius:999px;border:0!important;background:#E6EFE2!important;color:#374B30!important;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color 160ms ease,color 160ms ease,transform 100ms ease}
+.mk-copy-btn:hover{background:#d7e5d1!important;color:#161816!important}
 .mk-copy-btn:active{transform:scale(.97)}
 
 /* Borderless High-Craft Visual Diagram Primitives */
@@ -2427,6 +2435,482 @@ route();
   }
 })();
 </script><!--/form-minimal-kb-->
+<style id="form-anye-brand-v7">
+/* ==========================================================================
+   FORM × 安野 Anye Space · Unified Brand Visual System (V4.3 Scheme 2)
+   Typography: KingHwaOldSong + Source Serif 4 (Display) × PingFang / MiSans VF / DM Sans (UI) × IBM Plex Mono
+   Atmosphere: Obsidian Deep Ink (#101210 Canvas) × Warm Alabaster Gallery (#F6F4EF Paper) × Wilderness Green (#374B30 / #B5D4A3)
+   Preserves 100% of FORM Infinite Canvas UX, Search, Facets & Sidebar State Machine.
+   ========================================================================== */
+:root {
+  --anye-canvas-dark: #101210;
+  --anye-surface-dark: #181B18;
+  --anye-elevated-dark: #212521;
+  --anye-sage-dark: #B5D4A3;
+  --anye-sage-dark-tint: rgba(181, 212, 163, 0.14);
+  --anye-paper: #F6F4EF;
+  --anye-paper-card: #FFFFFF;
+  --anye-paper-muted: #ECE9E2;
+  --anye-ink: #161816;
+  --anye-ink-2: #373C36;
+  --anye-ink-3: #4A5149;
+  --anye-wild: #374B30;
+  --anye-wild-soft: #E6EFE2;
+  --anye-font-display: "Source Serif 4", "KingHwaOldSong", "Instrument Serif", Georgia, serif;
+  --anye-font-ui: -apple-system, BlinkMacSystemFont, "DM Sans", "PingFang SC", "MiSans VF", "Hiragino Sans GB", system-ui, sans-serif;
+  --anye-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --anye-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Unified Scheme 2 Typography across the whole site */
+body {
+  background-color: var(--anye-canvas-dark);
+  font-family: var(--anye-font-ui) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mono,
+.guide-item-index,
+.guide-hero-index,
+.guide-hero-en,
+.card-index,
+.zoom-label,
+.favorite-count,
+.nav-item span:last-child {
+  font-family: var(--anye-font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Display Serif (KingHwaOldSong + Source Serif 4) for all major Chinese/English headlines */
+.canvas-slogan h1,
+.guide-hero h1,
+.favorites-hero h1,
+.about-hero h1,
+.welcome-title,
+.welcome-stage h1,
+.detail-title,
+.guide-section-head h2,
+.about-card h2,
+.mk-head h1 {
+  font-family: var(--anye-font-display) !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 500 !important;
+}
+
+::selection {
+  background: var(--anye-sage-dark) !important;
+  color: #101310 !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--anye-wild);
+  outline-offset: 2px;
+}
+
+/* 2. Unified Warm Alabaster Sidebar (#F6F4EF) & APCA-Verified Wilderness Green Accents */
+.sidebar {
+  background: var(--anye-paper) !important;
+  color: var(--anye-ink) !important;
+  border-right: 1px solid rgba(22, 24, 22, 0.08) !important;
+}
+
+.brand-lay {
+  font-family: "Source Serif 4", "Instrument Serif", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--anye-ink) !important;
+}
+.brand-lay::after {
+  content: ".";
+  color: var(--anye-wild);
+  font-style: normal;
+  margin-left: 1px;
+}
+.brand-hub {
+  color: var(--anye-ink-3) !important;
+  letter-spacing: 0.14em !important;
+}
+
+.sidebar .filter-block {
+  border-bottom-color: rgba(22, 24, 22, 0.08) !important;
+}
+.sidebar .filter-heading {
+  color: var(--anye-ink-3) !important;
+}
+.sidebar .filter-heading span:last-child {
+  color: var(--anye-ink-3) !important;
+}
+
+/* Guide items in sidebar: Warm Ink & Luminous Wilderness Sage dot when active */
+.sidebar .guide-item {
+  border-radius: 10px !important;
+  color: var(--anye-ink-2) !important;
+  transition: background-color 180ms var(--anye-ease), color 180ms var(--anye-ease);
+}
+.sidebar .guide-item:hover {
+  background: rgba(55, 75, 48, 0.07) !important;
+  color: var(--anye-ink) !important;
+}
+.sidebar .guide-item[aria-pressed="true"] {
+  background: #161816 !important;
+  color: #F4F3EE !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px -8px rgba(16, 18, 16, 0.45) !important;
+}
+.sidebar .guide-item[aria-pressed="true"] .guide-item-index,
+.sidebar .guide-item[aria-pressed="true"] .guide-arrow {
+  color: var(--anye-sage-dark) !important;
+}
+.sidebar .guide-item[aria-pressed="true"] small {
+  color: rgba(244, 243, 238, 0.68) !important;
+}
+
+/* Task & Source filter items: Soft Wilderness Sage Tint */
+.sidebar .nav-item {
+  border-radius: 10px !important;
+  color: var(--anye-ink-2) !important;
+  transition: background-color 160ms var(--anye-ease), color 160ms var(--anye-ease);
+}
+.sidebar .nav-item span:last-child {
+  color: var(--anye-ink-3) !important;
+}
+.sidebar .nav-item:hover {
+  background: rgba(55, 75, 48, 0.07) !important;
+  color: var(--anye-ink) !important;
+}
+.sidebar .nav-item[aria-pressed="true"] {
+  background: var(--anye-wild-soft) !important;
+  color: var(--anye-ink) !important;
+  font-weight: 500 !important;
+  box-shadow: inset 3px 0 0 var(--anye-wild) !important;
+}
+.sidebar .nav-item[aria-pressed="true"] span:last-child {
+  color: var(--anye-wild) !important;
+  font-weight: 500;
+}
+
+/* Sidebar Footer Co-Branding Seal (Anye Signature + anye.space link) */
+.sidebar-foot {
+  border-top-color: rgba(22, 24, 22, 0.08) !important;
+  color: var(--anye-ink-3) !important;
+}
+.anye-brand-seal {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid rgba(22, 24, 22, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-decoration: none !important;
+  color: var(--anye-ink) !important;
+  box-shadow: 0 1px 2px rgba(22, 24, 22, 0.04);
+  transition: border-color 180ms var(--anye-ease), background-color 180ms var(--anye-ease);
+}
+.anye-brand-seal:hover {
+  border-color: var(--anye-wild);
+  background: #FAF9F6;
+}
+.anye-brand-seal-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.anye-brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--anye-wild);
+  flex: 0 0 auto;
+}
+.anye-brand-zh {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--anye-ink);
+}
+.anye-brand-domain {
+  font-family: var(--anye-font-mono);
+  font-size: 11px;
+  color: var(--anye-wild);
+  white-space: nowrap;
+}
+
+/* 3. Obsidian Deep Ink Infinite Canvas (#library) + Overhead Wilderness Glow + Liquid Glass Chrome */
+.gallery-area:not(.guide-area):not(.favorites-area):not(.about-area):not(.detail-area) {
+  background: var(--anye-canvas-dark) !important;
+}
+.gallery-topbar:not(.guide-topbar):not(.detail-topbar) {
+  background: rgba(16, 18, 16, 0.84) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(244, 243, 238, 0.08) !important;
+}
+.gallery-topbar:not(.guide-topbar):not(.detail-topbar) .topbar-title strong {
+  font-family: "Source Serif 4", "Instrument Serif", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  color: #F4F3EE !important;
+}
+.gallery-topbar .topbar-title strong::after {
+  content: "";
+}
+.gallery-topbar:not(.guide-topbar):not(.detail-topbar) .fc-search {
+  margin: 0 !important;
+}
+.gallery-topbar:not(.guide-topbar):not(.detail-topbar) .search-input {
+  background: rgba(24, 27, 24, 0.9) !important;
+  border-color: rgba(244, 243, 238, 0.12) !important;
+  color: #F4F3EE !important;
+  border-radius: 999px !important;
+}
+.gallery-topbar:not(.guide-topbar):not(.detail-topbar) .search-input:focus {
+  border-color: var(--anye-sage-dark) !important;
+}
+.gallery-topbar:not(.guide-topbar):not(.detail-topbar) .search-key {
+  background: #212521 !important;
+  color: #C8CFC4 !important;
+  border-color: rgba(244, 243, 238, 0.14) !important;
+}
+
+/* Quick Filter Bar under Topbar */
+.fc-quickbar {
+  background: rgba(16, 18, 16, 0.8) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(244, 243, 238, 0.08) !important;
+}
+.fc-quick-divider {
+  margin: 0 !important;
+  background: rgba(244, 243, 238, 0.14) !important;
+}
+.fc-quick-chip,
+.fc-filter-button {
+  border-radius: 999px !important;
+  transition: background-color 160ms var(--anye-ease), color 160ms var(--anye-ease), border-color 160ms var(--anye-ease) !important;
+}
+.fc-quick-chip[aria-pressed="true"],
+.fc-quick-chip.is-active {
+  background: var(--anye-sage-dark) !important;
+  border-color: var(--anye-sage-dark) !important;
+  color: #101310 !important;
+  font-weight: 500 !important;
+}
+
+/* Infinite Canvas Atmosphere: Obsidian Ink + Soft Wilderness Overhead Luminance */
+.canvas-mode {
+  background-color: var(--anye-canvas-dark) !important;
+}
+.canvas-viewport {
+  background-color: var(--anye-canvas-dark) !important;
+  background-image:
+    radial-gradient(ellipse 68% 36% at 50% 0%, rgba(181, 212, 163, 0.07), transparent 68%),
+    radial-gradient(circle, rgba(244, 243, 238, 0.09) 1px, transparent 1.2px) !important;
+  background-size: 100% 620px, 28px 28px !important;
+  background-repeat: no-repeat, repeat !important;
+}
+
+/* Floating Canvas Slogan Card: Apple Liquid Glass + KingHwaOldSong Editorial Poetry */
+.canvas-slogan {
+  background: rgba(20, 23, 20, 0.78) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border: 1px solid rgba(244, 243, 238, 0.12) !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 20px 48px -16px rgba(0, 0, 0, 0.65) !important;
+}
+.canvas-slogan h1 {
+  color: #F4F3EE !important;
+  line-height: 1.26 !important;
+}
+.canvas-slogan p {
+  color: #B9C1B5 !important;
+  font-size: 12px !important;
+}
+
+/* Floating Canvas Zoom Tools & Right Navigator: Liquid Glass Chrome */
+.canvas-tools {
+  background: rgba(20, 23, 20, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(244, 243, 238, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px -10px rgba(0, 0, 0, 0.6) !important;
+}
+.canvas-tools .canvas-tool {
+  color: #E8ECE5 !important;
+}
+.canvas-tools .canvas-tool.reset:hover,
+.canvas-tools .canvas-tool:hover {
+  color: var(--anye-sage-dark) !important;
+}
+
+.canvas-navigator {
+  background: rgba(20, 23, 20, 0.8) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(244, 243, 238, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -14px rgba(0, 0, 0, 0.6) !important;
+}
+#canvas-scrub {
+  min-width: 28px !important;
+}
+
+/* Canvas Cards: Crisp Framing + Luminous Wilderness Sage Active Halo */
+.canvas-card .canvas-image {
+  border-radius: 16px !important;
+  border: 1px solid rgba(244, 243, 238, 0.12) !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65) !important;
+}
+.canvas-card.is-active .canvas-image,
+.canvas-card:hover .canvas-image {
+  border-color: rgba(181, 212, 163, 0.65) !important;
+  box-shadow: 0 0 0 1px rgba(181, 212, 163, 0.35), 0 20px 44px -14px rgba(0, 0, 0, 0.78) !important;
+}
+.canvas-card .canvas-meta {
+  color: #D6DBD3 !important;
+}
+
+/* 4. Unified Warm Alabaster Gallery for ALL Guide, Favorites, Detail & About Pages */
+.guide-area,
+.guide-scroll,
+.favorites-area,
+.favorites-scroll,
+.about-area,
+.detail-area,
+.detail-scroll {
+  background: var(--anye-paper) !important;
+  color: var(--anye-ink) !important;
+}
+.guide-topbar,
+.detail-topbar {
+  background: rgba(246, 244, 239, 0.84) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(22, 24, 22, 0.08) !important;
+}
+.guide-topbar .topbar-title strong,
+.detail-topbar .topbar-title strong {
+  font-family: "Source Serif 4", "Instrument Serif", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  color: var(--anye-ink) !important;
+}
+.guide-subnav {
+  background: var(--anye-paper) !important;
+  border-bottom-color: rgba(22, 24, 22, 0.08) !important;
+}
+.guide-subnav-link {
+  border-radius: 14px !important;
+  border-color: rgba(22, 24, 22, 0.09) !important;
+  background: #FFFFFF !important;
+  color: var(--anye-ink-2) !important;
+}
+.guide-subnav-link[aria-current="page"] {
+  background: #161816 !important;
+  border-color: #161816 !important;
+  color: #F4F3EE !important;
+  box-shadow: 0 8px 20px -10px rgba(16, 18, 16, 0.4) !important;
+}
+.guide-subnav-link[aria-current="page"] .guide-subnav-index {
+  color: var(--anye-sage-dark) !important;
+}
+
+/* Guide Primary Buttons & Cards: Anye Wilderness Green & Pure Floating Surfaces */
+.guide-primary {
+  background: var(--anye-wild) !important;
+  color: #F7F6F2 !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  transition: opacity 160ms ease, transform 100ms ease !important;
+}
+.guide-primary:hover {
+  opacity: 0.92;
+}
+.guide-primary:active {
+  transform: scale(0.975);
+}
+.palette-card,
+.pairing-card,
+.style-card,
+.system-card,
+.resource-card,
+.about-card,
+.guide-method {
+  background: #FFFFFF !important;
+  border-color: rgba(22, 24, 22, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 1px 2px rgba(22, 24, 22, 0.04), 0 10px 28px -12px rgba(22, 24, 22, 0.07) !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gallery-topbar,
+  .fc-quickbar,
+  .canvas-slogan,
+  .canvas-tools,
+  .canvas-navigator,
+  .guide-topbar,
+  .detail-topbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .guide-item,
+  .sidebar .nav-item,
+  .mk-filter-btn,
+  .mk-link-btn,
+  .mk-copy-btn,
+  .mk-race-pill {
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+  }
+}
+</style><script id="form-anye-brand-js">
+(function(){
+  const ANYE_SIG_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966 468" width="44" height="21" fill="none" aria-label="Anye" style="display:block;flex:0 0 auto"><path d="M342,24c3.81,2.51,5.8,5.33,6.77,9.84c1.71,16.26-5.35,33.4-10.56,48.52c-1.58,4.74-2.96,9.53-4.34,14.33c-1.3,4.46-2.72,8.85-4.24,13.25C322.67,130.47,317.77,151.87,313,173c.99-.33,1.98-.66,3-1c2.79-.34,5.57-.64,8.36-.9c.85-.08,1.7-.17,2.57-.25c2.8-.27,5.59-.53,8.38-.79c.95-.09,1.91-.17,2.89-.26c13.2-1.21,26.4-2.31,39.64-3.09c1.64-.1,3.28-.2,4.92-.31c2.28-.15,4.57-.28,6.85-.4c.65-.03,.65-.03,3.9-.22c3.91,.25,6.18,1.17,9.49,3.22c1.96,2.38,1.96,2.38,3,5c-1.03,8.23-6.65,15.93-10.81,22.96c-2.29,3.91-4.48,7.89-6.69,11.85c-.45,.8-.89,1.59-1.35,2.41c-.41,.74-.82,1.48-1.24,2.24c-.37,.66-.74,1.32-1.12,2C384,217,384,217,384,218c8.41-5.27,16.61-10.8,24.75-16.48c13.18-9.09,26.74-17.09,43.25-16.52c3.6,.76,6.14,2.01,8.6,4.85c4.43,6.8,3.34,14.45,2.22,22.1c-2.39,16.47-2.39,16.47,1.18,22.05c4.65,2.32,9.46,1.49,14.21-.02c12.73-5.19,23.66-12.77,34.26-21.44c2.51-2.04,4.43-3.51,7.53-4.54c0-.66,0-1.32,0-2c1.64-1.45,3.34-2.84,5.06-4.19c6.04-4.83,11.31-9.87,16.32-15.75c5.92-6.81,12.54-13.88,21.62-16.06c3.5,.38,3.5,.38,6,2c.96,2.66,.96,2.66,1,6c-1.55,2.61-3.04,4.73-4.94,7.06c-1.03,1.34-2.05,2.67-3.08,4.01c-.51,.67-1.02,1.33-1.54,2.01c-5.54,7.38-9.89,15.48-13.94,23.73c-.35,.7-.7,1.39-1.06,2.1c-2.33,4.92-2.96,8.64-2.44,14.09c2,2,2,2,4.78,2.27c10.81-.91,20.8-9.91,29.22-16.27c.59-.44,1.18-.89,1.79-1.35c4.91-3.71,9.8-7.43,14.46-11.44C596,202,596,202,598,202c0-.66,0-1.32,0-2c2.05-1.87,2.05-1.87,4.75-4c.88-.7,1.76-1.4,2.67-2.12c2.58-1.88,2.58-1.88,4.91-3c.55-.29,1.1-.58,1.67-.88c0-.66,0-1.32,0-2c1.86-1.69,1.86-1.69,4.31-3.56c.8-.62,1.6-1.24,2.43-1.88C621,181,621,181,624,180c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c1.86-1.59,3.72-3.05,5.69-4.5c.53-.4,1.06-.81,1.6-1.22c4.49-3.34,7.75-5.38,13.4-5.09C650,166,650,166,652,169c.71,5.5-1.18,9.33-3.56,14.13c-.37,.75-.73,1.5-1.1,2.27c-2.63,5.37-5.54,10.53-8.63,15.66c-1.84,3.17-3.47,6.4-5.08,9.69c-2.55,5.19-5.26,10.23-8.13,15.25c-4.11,7.2-7.87,14.54-11.5,22c7.89-3.9,15.75-7.82,23.5-12c4.46-2.4,8.94-4.75,13.48-7c1.34-.66,2.68-1.34,4.02-2.02c3.33-1.68,6.66-3.28,10.1-4.73c8.3-3.69,12.32-7.05,15.67-15.59c.25-.65,.49-1.29,.74-1.95c2.08-5.17,5.15-9.3,8.49-13.71c.66-.99,1.32-1.98,2-3c.66,0,1.32,0,2,0c.33-.66,.66-1.32,1-2c.33-.66,.66-1.32,1-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c13.8-11.35,30.62-20.8,49-20c6.45,.69,10.41,2.41,15,7c2.48,3.72,2.64,6.69,2,11c-6.54,13.09-19.99,19.8-32.81,25.21c-4.63,1.95-9.13,4.12-13.66,6.3c-5.45,2.57-11.03,4.42-16.8,6.15C700,217,700,217,698.63,219.41c-1.67,6.86-.65,11.44,2.37,17.59c.33,.99,.66,1.98,1,3c.66,0,1.32,0,2,0c0,.66,0,1.32,0,2c11.05,3.77,20.36,5.62,32,4c.69-.09,1.38-.17,2.08-.26c17.49-2.18,34.03-7.27,50.65-12.97c4.87-1.66,9.76-3.27,14.65-4.89c6.97-2.33,13.95-4.65,20.92-7c27.55-9.31,27.55-9.31,40.41-12.71c5.21-1.39,10.34-3.01,15.48-4.61c11.51-3.55,23.12-6.63,34.81-9.56c.81-.21,1.63-.42,2.46-.63c8.82-2.25,17.4-4.02,26.54-4.37c0,.99,0,1.98,0,3c-2.71,1.81-4.09,2.41-7.14,3.11c-.82,.2-1.63,.39-2.47,.59c-.87,.2-1.74,.4-2.64,.61c-7.52,1.81-14.77,3.92-22.08,6.45c-3.82,1.29-7.67,2.44-11.54,3.55c-7.46,2.16-14.86,4.46-22.25,6.82c-1.07,.33-2.14,.67-3.24,1.02c-5.36,1.71-10.5,3.59-15.64,5.85c-2.44,.79-4.9,1.47-7.37,2.16c-2.67,.85-5.18,1.93-7.74,3.05c-3.36,1.4-6.82,2.5-10.26,3.67c-11.01,3.76-21.8,8.07-32.59,12.41c-7.81,3.13-15.65,5.99-23.65,8.6c-2.9,.95-5.77,1.94-8.63,2.99c-14.29,5.21-28.44,9.61-43.76,10.12c-.84,.04-1.67,.08-2.54,.12c-13.82,.37-26.99-2.79-37.46-12.12c-6.8-7.17-7.55-14.49-8-24c-10.21,4.64-20.16,9.63-30,15c-.48,.26-.48,.26-2.93,1.59c-1.78,.97-3.56,1.95-5.34,2.92c-3,1.64-6.02,3.25-9.04,4.87c-1.09,.59-2.17,1.18-3.28,1.8c-2.35,1.25-4.66,2.42-7.07,3.55c-9.83,4.81-13.78,10.61-18.34,20.27c-.97,1.78-1.95,3.55-2.94,5.31c-1.74,3.21-3.45,6.43-5.15,9.66c-6.36,12.1-12.88,24.02-20.32,35.5c-1.5,2.39-2.87,4.8-4.21,7.28c-1.83,3.37-3.88,6.4-6.15,9.47c-1.29,1.87-2.31,3.77-3.35,5.78c-3.16,5.83-7.19,11.01-11.15,16.31c-2.93,3.92-5.68,7.95-8.39,12.03c-.22,.27-.22,.27-1.34,1.66c-.66,0-1.32,0-2,0c-.29,.72-.58,1.44-.87,2.19c-1.27,3.16-2.84,5.3-5.13,7.81c-.66,0-1.32,0-2,0c-.68,1.33-1.35,2.66-2,4c-1.48,1.64-1.48,1.64-3.19,3.25c-2.52,2.44-4.86,4.94-7.12,7.63c-4.14,4.79-8.72,9.19-13.69,13.12c-.66,0-1.32,0-2,0c0,.66,0,1.32,0,2c-1.4,1.23-1.4,1.23-3.37,2.61c-.71,.5-1.43,1.01-2.17,1.53c-.77,.53-1.54,1.06-2.33,1.61c-.79,.54-1.57,1.09-2.38,1.65c-14.48,9.99-29.57,18.95-47.62,18.98c-.85,.02-1.7,.04-2.57,.07c-7.53,.03-13.1-2.22-19.37-6.26c-5.88-5.88-7.72-12.73-8.56-20.75c.67-19.19,12.17-33.88,24.04-47.84c1.09-1.31,2.1-2.68,3.09-4.06c.41-.51,.82-1.02,1.24-1.54c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c1.66-1.52,1.66-1.52,4.06-3.37c3.13-2.44,6.24-4.87,9.31-7.37c12-9.77,24.36-19.19,37.54-27.33c2.59-1.62,5.16-3.28,7.71-4.96c8.71-5.72,17.44-11.26,26.54-16.34c2.87-1.65,5.47-3.46,8.11-5.43c3.01-2.08,6.26-3.73,9.48-5.45c3.9-2.1,7.77-4.26,11.63-6.44c.67-.38,1.35-.76,2.05-1.15c.65-.37,1.3-.73,1.97-1.11c.62-.35,1.24-.7,1.88-1.06c1.52-.88,3.02-1.81,4.51-2.76C581,266,581,266,584,266c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c.26-.84,.52-1.68,.78-2.55c1.31-3.7,2.94-7.15,4.72-10.64c.35-.69,.69-1.37,1.05-2.08c3.16-6.23,6.44-12.4,9.72-18.56c3.21-6.08,6.19-12.23,9.04-18.48c2.01-4.38,4.25-8.53,6.69-12.69c-4.14,2.7-8.09,5.54-12,8.56c-.56,.43-1.12,.86-1.69,1.31c-2.94,2.27-5.86,4.56-8.77,6.88c-41.99,33.33-41.99,33.33-59.79,32.06c-5.21-.7-8.13-2.33-12-5.87c-3.76-6.32-3.08-13.93-1.75-20.94c.63-1.35,1.29-2.69,2-4c-4.91,3.15-9.66,6.47-14.34,9.95c-7.33,5.46-14.78,10.39-22.66,15.05c-.63,.41-1.26,.82-1.91,1.24c-7.98,5.07-18.64,8.3-28.09,6.76c-6.25-1.78-10.48-4.4-14-10c-3.72-8.71-3.56-16.82-2-26c.37-8.27,.37-8.27-1-11c-5.98-.55-10.17,.43-15.5,3.25c-.69,.35-1.37,.71-2.08,1.07c-8.11,4.36-15.25,9.94-22.42,15.68c-.7,.55-1.41,1.11-2.13,1.68c-7.18,5.67-14.28,11.27-20.49,18.03C376,244,376,244,374,244c0,.66,0,1.32,0,2c-.66,0-1.32,0-2,0c0,.66,0,1.32,0,2c-1.43,1.47-1.43,1.47-3.31,3.06c-.31,.27-.31,.27-1.87,1.6c-3.84,2.82-8.23,2.97-12.82,2.34c-2.5-1.44-2.5-1.44-4-4c-1.85-11.5,5.12-22.12,11.28-31.36c2.28-3.5,4.22-7.15,6.2-10.83c3.36-6.2,6.9-12.31,10.71-18.25c.18-.28,.18-.28,1.1-1.74c1.03-1.61,2.07-3.21,3.11-4.81c1.64-3.09,2.24-5.55,2.6-9.01c-20.75,.91-41.24,3.67-61.66,7.37c-1.16,.21-2.32,.42-3.52,.64c-1.03,.19-2.06,.38-3.12,.58C314,184,314,184,310,184c-.05,.37-.05,.37-.33,2.25c-.85,5.63-1.75,11.23-2.78,16.83c-8.18,44.48-8.18,44.48-.5,59.66c3.02,4.24,6.77,4.98,11.61,6.26c-.56,2.31-.56,2.31-2,5c-4.92,2.85-9.35,3.84-15,3c-2.6-.77-4.59-1.7-7-3c0-.66,0-1.32,0-2c-.66,0-1.32,0-2,0c-11.26-14.05-9.16-36.6-7.38-53.3c2.4-21.32,2.4-21.32,4.38-30.7c-.84,.3-1.68,.6-2.54,.92c-3.58,1.12-7.06,1.8-10.75,2.44c-8.78,1.57-17.39,3.69-26.02,5.89c-1.58,.4-3.15,.8-4.73,1.2c-3.16,.8-6.32,1.6-9.47,2.41c-2.84,.72-5.69,1.44-8.53,2.16c-11.64,2.93-23.19,5.84-34.52,9.81c-3.84,1.31-7.72,2.43-11.63,3.55c-7.54,2.15-14.93,4.7-22.3,7.39c-.8,.29-1.61,.58-2.44,.87c-.36,.14-.36,.14-2.16,.8C152,226,152,226,149,226c-.92,1.61-.92,1.61-2,4c-1.39,2.08-2.81,4.14-4.25,6.19c-3.3,4.7-6.5,9.44-9.56,14.3c-.39,.5-.78,1-1.19,1.51c-.66,0-1.32,0-2,0c-.7,1.65-1.36,3.32-2,5c-.86,1.41-1.76,2.79-2.7,4.14c-.56,.81-1.12,1.62-1.69,2.45c-.31,.44-.31,.44-1.86,2.66c-1.35,1.96-2.7,3.92-4.04,5.88c-.75,1.08-1.49,2.16-2.25,3.28c-4.23,6.17-8.4,12.38-12.56,18.6c-.97,1.43-1.93,2.87-2.9,4.31c-4.9,7.28-9.63,14.52-13.72,22.3c-1.89,3.52-4.05,6.84-6.22,10.19c-3.91,6.14-7.25,12.35-10.42,18.9c-2.07,4.16-4.44,8.1-6.83,12.08c-1.73,3.08-3.24,6.19-4.74,9.39C54.84,378.01,51.89,384.19,45,388c-3.75,1.19-3.75,1.19-7,1c-2.5-1.44-2.5-1.44-4-4c-.26-14.21,8.97-27.92,15.76-39.81c1.5-2.64,2.93-5.32,4.37-8c3.38-6.21,7.04-12.24,10.71-18.28c1.16-1.91,2.3-3.83,3.45-5.76c.71-1.19,1.43-2.39,2.15-3.59c.64-1.07,1.27-2.14,1.93-3.24c.27-.39,.27-.39,1.63-2.32c.66,0,1.32,0,2,0c.09-.39,.09-.39,.56-2.37c1.67-4.22,3.97-7.43,6.63-11.08c2.1-2.96,3.95-6.02,5.77-9.15c.17-.23,.17-.23,1.04-1.4c.66,0,1.32,0,2,0c.7-1.65,1.36-3.32,2-5c2.19-3.7,4.61-7.24,7-10.81c.64-.98,1.28-1.96,1.95-2.97c.61-.92,1.23-1.85,1.86-2.8c.57-.85,1.13-1.7,1.71-2.57c.49-.61,.98-1.22,1.48-1.85c.66,0,1.32,0,2,0c.68-1.66,1.34-3.33,2-5c1.33-1.97,2.7-3.91,4.13-5.81c.72-.98,1.44-1.95,2.19-2.96c.55-.74,1.11-1.47,1.68-2.23c-16.72,6.11-33.28,12.63-49.34,20.31c-4.1,1.93-8.28,3.62-12.47,5.32c-6.23,2.51-12.22,5.3-18.19,8.37c-9.19,4.6-9.19,4.6-15,4c-.68-2.3-.68-2.3-1-5c7.85-12.01,28.47-19.37,40.95-25.06c2.61-1.2,5.18-2.46,7.74-3.75c.75-.38,1.5-.76,2.27-1.15c1.32-.67,2.64-1.36,3.95-2.05c5.12-2.67,10.41-4.68,15.8-6.71c2.95-1.15,5.8-2.39,8.67-3.72c4.28-1.98,8.61-3.81,13-5.56c.63-.26,1.27-.52,1.92-.79c3.04-1.22,6.01-2.3,9.16-3.21c10.34-3.14,14.69-9.44,20.54-18c1.51-2.13,3.04-4.25,4.56-6.37c.62-.9,1.24-1.79,1.88-2.72c.52-.63,1.03-1.26,1.56-1.91c.66,0,1.32,0,2,0c.27-.7,.53-1.39,.8-2.11c1.5-3.61,3.77-6.19,6.33-9.08c1-1.16,2-2.32,3-3.48c.49-.57,.99-1.13,1.49-1.72c1.85-2.16,3.62-4.38,5.38-6.61c3.67-4.63,7.47-9.14,11.32-13.62c2.05-2.4,3.93-4.75,5.68-7.38c.66,0,1.32,0,2,0c.67-1.33,1.34-2.66,2-4c1.35-1.62,2.75-3.2,4.19-4.75c.81-.88,1.61-1.76,2.45-2.67c.39-.43,.39-.43,2.36-2.58c1.17-1.33,2.34-2.66,3.5-4c3.44-3.95,6.96-7.83,10.48-11.7c2.02-2.3,2.02-2.3,3.66-4.6c.45-.56,.9-1.12,1.36-1.7c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c.33-.66,.66-1.32,1-2c.33-.66,.66-1.32,1-2c.66,0,1.32,0,2,0c.26-.54,.52-1.09,.79-1.65c1.65-3.2,4.06-5.48,6.59-7.99c.52-.53,1.05-1.05,1.59-1.6c1.1-1.11,2.21-2.21,3.32-3.32c1.71-1.69,3.41-3.4,5.1-5.1c1.08-1.08,2.16-2.16,3.24-3.23c.5-.51,1.01-1.03,1.54-1.55C259.77,74,259.77,74,262,74c0-.66,0-1.32,0-2c1.72-1.54,3.5-3.01,5.31-4.44c5.48-4.34,5.48-4.34,7.42-6.35C276,60,276,60,278,60c0-.66,0-1.32,0-2c2.21-1.89,4.44-3.68,6.75-5.44c.63-.49,1.27-.98,1.92-1.48c1.23-.95,2.46-1.89,3.7-2.83c1.33-1.02,2.65-2.06,3.96-3.1C296,44,296,44,298,44c0-.66,0-1.32,0-2c2.45-1.7,4.89-3.27,7.44-4.81c.73-.45,1.46-.9,2.22-1.37C312.7,32.75,317.75,29.71,323,27c1.09-.6,2.19-1.2,3.31-1.81c5.28-1.7,10.2-2.01,15.69-1.19ZM320.88,43.38c-.92,.44-1.83,.88-2.76,1.33c-.35,.21-.35,.21-2.12,1.29c0,.66,0,1.32,0,2c-1.66,.69-3.33,1.35-5,2c-8.99,5.74-17.13,12.9-25.35,19.67c-1.34,1.08-2.72,2.09-4.12,3.09c-.51,.41-1.01,.82-1.53,1.24c0,.66,0,1.32,0,2c-.66,0-1.32,0-2,0c0,.66,0,1.32,0,2c-.54,.25-1.08,.51-1.64,.77c-3.28,1.71-5.57,4.28-8.11,6.92c-3.31,3.39-6.6,6.71-10.25,9.75c-3.72,3.17-7.05,6.67-10.37,10.25c-.53,.56-1.05,1.12-1.59,1.69c-2.52,2.75-4.43,5.28-6.04,8.62c-.66,0-1.32,0-2,0c-1.41,1.4-1.41,1.4-3.06,3.38c-3.63,4.28-7.4,8.4-11.22,12.52C222,134,222,134,222,136c-.66,0-1.32,0-2,0c-1.37,1.51-2.67,3.09-3.94,4.69c-.4,.5-.4,.5-2.43,3.04c-.43,.54-.86,1.07-1.3,1.62c-2.23,2.76-4.53,5.45-6.83,8.15c-8,9.42-15.76,19-23.24,28.84c-1.29,1.7-2.59,3.39-3.89,5.08c-.83,1.09-1.66,2.18-2.49,3.27c-.75,.97-1.5,1.94-2.26,2.95C172,196,172,196,172,198c-.66,0-1.32,0-2,0c-3,4.38-3,4.38-3,7c7.61-1.4,15.04-3.27,22.5-5.31c.58-.16,.58-.16,3.5-.95c4.82-1.31,9.64-2.62,14.43-4.03c26.06-7.63,53.46-13.65,80.39-17.12c2.66-.72,3.46-1.46,5.18-3.59c.81-2.46,.81-2.46,1.43-5.38c.12-.54,.12-.54,.71-3.26c.24-1.15,.49-2.3,.74-3.48c1.84-8.38,3.79-16.64,6.3-24.84c1.5-4.9,2.81-9.83,4.07-14.79c2.8-10.91,6.23-21.62,9.6-32.37c1.95-6.2,3.8-12.42,5.61-18.66c1.01-3.45,2.07-6.88,3.23-10.28C327,54.11,328.26,48.25,328,41c-2.8,0-4.62,1.14-7.12,2.38ZM718,184c0,.66,0,1.32,0,2c-.66,0-1.32,0-2,0c0,.66,0,1.32,0,2c-.66,0-1.32,0-2,0c-1.8,2.26-3.47,4.51-5.12,6.88c-.47,.65-.94,1.3-1.42,1.97C704,201.74,704,201.74,704,204c4.52-.67,8.48-2.34,12.63-4.19c.7-.31,1.4-.62,2.13-.94c8.05-3.61,16.18-7.53,23.24-12.87c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c2.6-3.5,3.16-5.72,3-10c-11.8-1.25-22.53,3.73-31,12ZM569.94,281.19c-3.31,2.14-6.6,4.24-10.06,6.12c-4.47,2.44-8.87,4.99-13.25,7.57c-.35,.19-.35,.19-2.08,1.2c-10.41,6.13-20.48,12.8-30.54,19.5c-1.94,1.29-3.88,2.58-5.83,3.86c-7.94,5.27-15.61,10.77-23.18,16.56c-1.34,1-2.68,2-4.02,3c-1.07,.81-2.15,1.62-3.23,2.44c-.28,.21-.28,.21-1.71,1.27c-1.39,1.05-2.72,2.16-4.04,3.29c0,.66,0,1.32,0,2c-1.33,.67-2.67,1.33-4,2c-1.74,1.48-3.45,3.01-5.12,4.56c-4.69,4.34-4.69,4.34-6.88,5.44c0,.66,0,1.32,0,2c-.27,.12-.27,.12-1.62,.75c-3.37,1.77-5.98,4.31-8.38,7.25c0,.66,0,1.32,0,2c-.66,0-1.32,0-2,0c-1.95,2.12-1.95,2.12-4.12,4.88c-.37,.45-.37,.45-2.2,2.74C436,382,436,382,436,384c-.66,0-1.32,0-2,0c-5.01,6.41-9.16,13.37-12,21c-.21,.53-.21,.53-1.25,3.19c-1.29,6.56-2.78,15.51,.94,21.5C424,432,426.08,433.54,429,435c.66,.33,1.32,.66,2,1c16.21,1.46,29.26-5.43,41.66-15.32c3.24-2.77,6.28-5.72,9.34-8.68c1.41-1.24,2.82-2.47,4.25-3.69c6.36-5.54,12.65-11.57,17.75-18.31c0-.66,0-1.32,0-2c.66,0,1.32,0,2,0c1.95-2.12,1.95-2.12,4.13-4.87c.72-.91,1.44-1.81,2.19-2.75C514,378,514,378,514,376c.66,0,1.32,0,2,0c1.39-1.55,1.39-1.55,2.98-3.73c.58-.8,1.17-1.6,1.77-2.42c.62-.86,1.24-1.71,1.88-2.6c.63-.87,1.26-1.74,1.91-2.63c4.66-6.43,9.14-12.95,13.46-19.62c.96-1.44,1.91-2.88,2.88-4.31c.23-.36,.23-.36,1.42-2.15c1.37-2.04,2.74-4.08,4.12-6.11c4.03-5.98,7.99-11.9,11.38-18.27c1.44-2.58,3.03-5.05,4.64-7.53C577,283.98,577,283.98,577,278c-2.98,0-4.59,1.56-7.06,3.19Z" fill="currentColor"/></svg>';
+
+  function enhanceBrandSeal(){
+    const foot=document.querySelector('.sidebar-foot');
+    if(foot&&!foot.querySelector('.anye-brand-seal')){
+      const seal=document.createElement('a');
+      seal.className='anye-brand-seal';
+      seal.href='https://anye.space';
+      seal.target='_blank';
+      seal.rel='noopener noreferrer';
+      seal.innerHTML='<span class="anye-brand-seal-left"><span class="anye-brand-zh">安野</span><span class="anye-brand-dot" aria-hidden="true"></span>'+ANYE_SIG_SVG+'</span><span class="anye-brand-domain">anye.space</span>';
+      const owner=foot.querySelector('.sidebar-owner');
+      if(owner&&owner.parentNode===foot){
+        foot.insertBefore(seal,owner);
+      }else{
+        foot.appendChild(seal);
+      }
+    }
+    const aboutHero=document.querySelector('.about-hero');
+    if(aboutHero&&!aboutHero.querySelector('.anye-brand-seal')){
+      const seal=document.createElement('a');
+      seal.className='anye-brand-seal';
+      seal.style.maxWidth='240px';
+      seal.href='https://anye.space';
+      seal.target='_blank';
+      seal.rel='noopener noreferrer';
+      seal.innerHTML='<span class="anye-brand-seal-left"><span class="anye-brand-zh">安野</span><span class="anye-brand-dot" aria-hidden="true"></span>'+ANYE_SIG_SVG+'</span><span class="anye-brand-domain">anye.space</span>';
+      aboutHero.appendChild(seal);
+    }
+  }
+
+  if(typeof route==='function'){
+    const prevRoute=route;
+    route=function(){prevRoute();enhanceBrandSeal();};
+    enhanceBrandSeal();
+  }else{
+    enhanceBrandSeal();
+  }
+})();
+</script><!--/form-anye-brand-v7-->
 <style id="form-ui-v6">
 /* 图片加载失败兜底文案：对比度 ≥ Lc60（全端） */ .image-fallback,.image-fallback *{color:#3f4739!important;font-size:12px!important;line-height:1.6!important}
 /* ============ FORM v6 · 移动端收口 + anye-design Gate 1 清零 ============ */
