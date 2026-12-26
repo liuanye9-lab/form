@@ -17,6 +17,7 @@ ssh "$HOST" "mkdir -p $ROOT/releases/$TS"
 scp site/index.html "$HOST:$ROOT/releases/$TS/index.html"
 if [[ -d site/assets ]]; then
   scp -r site/assets "$HOST:$ROOT/releases/$TS/assets"
+  ssh "$HOST" "find $ROOT/releases/$TS/assets -type d -exec chmod 755 {} + && find $ROOT/releases/$TS/assets -type f -exec chmod 644 {} +"
 fi
 ssh "$HOST" "ln -sfn releases/$TS $ROOT/current.next && mv -Tf $ROOT/current.next $ROOT/current && cd $ROOT/releases && ls -1 | sort | head -n -5 | xargs -r -I{} rm -rf {} && readlink $ROOT/current"
 echo "live: https://form.lay28.top/"
