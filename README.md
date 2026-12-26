@@ -156,3 +156,17 @@ FORM 的界面、策展结构与文案归 Lay 所有；第三方案例与截图�
 ## License
 
 代码与知识库内容采用 MIT License。案例截图与第三方素材不在授权范围内，使用时请遵循原站点条款。
+## 部署与回归门禁
+
+- 线上站点：`https://form.lay28.top/`（阿里云 ECS，Nginx，`releases/<UTC>/` + `current` 软链原子切换）
+- 部署：`bash scripts/deploy.sh`（需在持有 `lay-ecs-key.pem` 的机器上执行，脚本会先跑回归门禁，再上传并切换软链）
+- 回滚：`bash scripts/deploy.sh --rollback`
+- 回归门禁：`pwsh -NoProfile -File tests/regression.ps1 -Html site/index.html`
+  桌面 + 移动各 12–13 项断言（侧栏折叠/恢复、抽屉、导航切路由、搜索结果数、横向溢出、JS 报错），任一 FAIL 退出码非 0。
+
+## v5 修复记录（2026-12-26）
+
+- 根因：v3 把桌面侧栏改成「默认隐藏的抽屉」（靠 `body.sidebar-open` 显示），但菜单按钮在桌面端触发的是原站的 `body.nav-collapsed`（折叠）。两套状态机各管各的，桌面端侧栏永远打不开。
+- 修复：删除 v3 的桌面抽屉 CSS，侧栏回到常驻轨道，由 `nav-collapsed` 折叠/恢复；移动端抽屉逻辑不变。「全部筛选」按钮在桌面端改为展开侧栏。
+- 移动端：搜索框占位符截断、详情页图片与右侧表格横向溢出（grid 子项补 `min-width:0`）。
+- 未做：同一选择器被 7–9 处重复定义的样式层叠尚未收敛（`.sidebar` 9 处、`.gallery-topbar` 8 处、`.canvas-card` 7 处），属于下一步的样式合并工作，不影响当前功能。
