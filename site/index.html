@@ -863,9 +863,24 @@ function normalizeKombai(row,cat,index){
   const kind=meta.k||'pages',page=`https://kombai.com/gallery/inspirations/${row[1]}/`;
   return{id:`design~${cat}~${index}`,title:row[0],source:'Kombai Gallery',cat,category,kind,kindName:DESIGN_KIND[kind]||kind,thumb:designThumb(row),preview:designPreview(row,kind),page,originalUrl:page,htmlUrl:'',groups,tags:[category,DESIGN_KIND[kind]||kind],published:'',summary:`Kombai Gallery 收录的${category}设计，保留真实界面截图和原始条目。`};
 }
+const SITE_URL_OVERRIDES={
+  'land-book-105228':'https://www.thebiglime.com/?ref=land-book.com'
+};
+const SOURCE_HOSTS=['land-book.com','httpster.net','onepagelove.com','webdesign-inspiration.com','kombai.com'];
+function directSiteURL(entry){
+  if(!entry)return '';
+  if(entry.source==='Kombai Gallery')return entry.preview||'';
+  const raw=entry.originalUrl||'';
+  if(!raw)return '';
+  try{
+    const host=new URL(raw).hostname.toLowerCase().replace(/^www\./,'');
+    if(SOURCE_HOSTS.some(d=>host===d||host.endsWith('.'+d)))return '';
+    return raw;
+  }catch(e){return ''}
+}
 function normalizeExternal(row){
   const tags=row.tags?.length?row.tags:[row.category||'网页设计灵感'];
-  return{id:`web~${row.key}`,title:row.title,source:row.source,cat:'web-inspiration',category:row.category||tags[0],kind:'website',kindName:'真实网站',thumb:row.image,preview:'',page:row.url,originalUrl:row.original_url||row.url,htmlUrl:'',groups:row.groups||['task-website'],tags,collections:row.collections||[],published:row.published_at||'',summary:row.summary||`${row.source} 收录的真实网站设计，保留截图和来源链接。`};
+  return{id:`web~${row.key}`,title:row.title,source:row.source,cat:'web-inspiration',category:row.category||tags[0],kind:'website',kindName:'真实网站',thumb:row.image,preview:'',page:row.url,originalUrl:SITE_URL_OVERRIDES[row.key]||row.original_url||row.url,htmlUrl:'',groups:row.groups||['task-website'],tags,collections:row.collections||[],published:row.published_at||'',summary:row.summary||`${row.source} 收录的真实网站设计，保留截图和来源链接。`};
 }
 const KOMBAI_ENTRIES=[];
 (KOMBAI_CATALOG?.cats||[]).forEach(cat=>(KOMBAI_CATALOG.items[cat.s]||[]).forEach((row,index)=>KOMBAI_ENTRIES.push(normalizeKombai(row,cat.s,index))));
@@ -1168,9 +1183,11 @@ function bindCanvas(){
 }
 function detailHTML(entry){
   const related=orderEntries(ALL_ENTRIES.filter(e=>e.id!==entry.id&&e.source===entry.source&&(e.cat===entry.cat||e.tags.some(tag=>entry.tags.includes(tag))))).slice(0,4);
-  const originalDifferent=entry.originalUrl&&entry.originalUrl!==entry.page;
+  const directURL=directSiteURL(entry);
+  const originalDifferent=entry.source==='Kombai Gallery'?(entry.originalUrl&&entry.originalUrl!==entry.page):!!directURL;
+  const primaryURL=entry.source==='Kombai Gallery'?entry.originalUrl:directURL;
   const workflow=`<section class="clone-panel"><div class="clone-title-row"><span class="card-index mono">AI WORKFLOW</span><h2>看懂，再实现</h2></div><p>一段提示词不能保证还原。把工作拆成取证、实现和对比修正，才能知道像在哪里、差在哪里。</p><ol class="clone-steps"><li><span>01</span>视觉取证</li><li><span>02</span>动效取证</li><li><span>03</span>编码实现</li><li><span>04</span>截图对比</li></ol><textarea class="clone-prompt" readonly aria-label="AI 前端视觉实现提示词">${esc(entryPrompt(entry,'build'))}</textarea><div class="clone-actions"><button class="copy-button primary" data-copy-prompt data-prompt-mode="analyze" data-entry="${esc(entry.id)}">复制视觉拆解</button><button class="copy-button" data-copy-prompt data-prompt-mode="motion" data-entry="${esc(entry.id)}">复制动效拆解</button><button class="copy-button" data-copy-prompt data-prompt-mode="build" data-entry="${esc(entry.id)}">复制实现提示词</button><button class="copy-button" data-copy-prompt data-prompt-mode="refine" data-entry="${esc(entry.id)}">复制对比修正</button></div><button class="copy-button clone-link" data-copy-link data-entry="${esc(entry.id)}">复制原网站链接给 AI</button><div class="clone-note"><strong>输出证据标准</strong><span>实测与推测分开；读不到的字体、色值和动画参数标为未知。最终实现需要在同视口下截图验收。</span></div></section>`;
-  const aside=`<aside class="detail-aside"><p class="detail-summary">${esc(entry.summary)}</p><dl class="meta-list"><div class="meta-row"><dt>来源</dt><dd>${esc(entry.source)}</dd></div><div class="meta-row"><dt>分类</dt><dd>${esc(entry.category)}</dd></div><div class="meta-row"><dt>形态</dt><dd>${esc(entry.kindName)}</dd></div><div class="meta-row"><dt>收录日期</dt><dd>${esc(formatDate(entry.published))}</dd></div></dl><div class="detail-actions">${favoriteButtonHTML(entry,'detail')}${originalDifferent?`<a class="action-link primary" href="${esc(entry.originalUrl)}" target="_blank" rel="noopener noreferrer"><span>访问原网站</span>${icon('external')}</a>`:''}<a class="action-link ${originalDifferent?'':'primary'}" href="${esc(entry.page)}" target="_blank" rel="noopener noreferrer"><span>${entry.source==='Kombai Gallery'?'打开原始条目':'查看收录详情'}</span>${icon('external')}</a>${entry.preview?`<a class="action-link" href="${esc(entry.preview)}" target="_blank" rel="noopener noreferrer"><span>打开在线预览</span>${icon('external')}</a>`:''}</div><div class="meta-row" style="margin-top:20px"><dt>标签</dt><dd><div class="tag-list">${entry.tags.map(tag=>`<button class="tag-button" data-tag="${esc(tag)}">${esc(tag)}</button>`).join('')}</div></dd></div><footer class="detail-copyright">FORM by Lay · © 2026 Lay<br>界面与策展文案归 Lay；第三方案例与截图权利归各自权利方。</footer></aside>`;
+  const aside=`<aside class="detail-aside"><p class="detail-summary">${esc(entry.summary)}</p><dl class="meta-list"><div class="meta-row"><dt>来源</dt><dd>${esc(entry.source)}</dd></div><div class="meta-row"><dt>分类</dt><dd>${esc(entry.category)}</dd></div><div class="meta-row"><dt>形态</dt><dd>${esc(entry.kindName)}</dd></div><div class="meta-row"><dt>收录日期</dt><dd>${esc(formatDate(entry.published))}</dd></div></dl><div class="detail-actions">${favoriteButtonHTML(entry,'detail')}${originalDifferent?`<a class="action-link primary" href="${esc(primaryURL)}" target="_blank" rel="noopener noreferrer"><span>访问原网站</span>${icon('external')}</a>`:''}<a class="action-link ${originalDifferent?'':'primary'}" href="${esc(entry.page)}" target="_blank" rel="noopener noreferrer"><span>${entry.source==='Kombai Gallery'?'打开原始条目':'查看收录详情'}</span>${icon('external')}</a>${entry.preview?`<a class="action-link" href="${esc(entry.preview)}" target="_blank" rel="noopener noreferrer"><span>打开在线预览</span>${icon('external')}</a>`:''}</div><div class="meta-row" style="margin-top:20px"><dt>标签</dt><dd><div class="tag-list">${entry.tags.map(tag=>`<button class="tag-button" data-tag="${esc(tag)}">${esc(tag)}</button>`).join('')}</div></dd></div><footer class="detail-copyright">FORM by Lay · © 2026 Lay<br>界面与策展文案归 Lay；第三方案例与截图权利归各自权利方。</footer></aside>`;
   return `<main class="hub-shell">${sidebarHTML()}<section class="gallery-area detail-area"><header class="gallery-topbar detail-topbar"><div class="topbar-left"><button class="menu-button" data-menu aria-label="打开搜索与筛选">${icon('list')}</button><a class="back-link" href="#library">${icon('left')}<span>返回设计库</span></a></div><div class="personal-links">${favoriteTopbarHTML()}<a class="owner-chip" href="#about">BY LAY</a></div></header><div class="detail-scroll"><div class="detail-head"><div><div class="detail-kicker mono">${esc(entry.source)} / ${esc(entry.kindName)}</div><h1 class="detail-title">${esc(entry.title)}</h1></div><span class="detail-index">${ALL_ENTRIES.indexOf(entry)>=0?ALL_ENTRIES.indexOf(entry)+1:'—'} / ${ALL_ENTRIES.length}</span></div><div class="detail-layout"><div class="detail-main"><figure class="detail-image"><img src="${esc(entry.thumb)}" alt="${esc(entry.title)} 真实设计截图" decoding="async"></figure>${workflow}</div>${aside}</div>${related.length?`<section class="related"><div class="related-head"><h2>同类素材</h2><span>${esc(shortSource(entry.source))} · ${esc(entry.category)}</span></div><div class="material-grid">${related.map(cardHTML).join('')}</div></section>`:''}</div></section></main>`;
 }
 function notFoundHTML(){return `<main class="hub-shell">${sidebarHTML()}<section class="gallery-area"><header class="gallery-topbar"><a class="back-link" href="#library" style="color:var(--paper)">${icon('left')}<span>返回设计库</span></a></header><div class="empty" role="status"><span class="empty-mark">404</span><h2>没有找到这条素材。</h2><p>链接可能已失效，或素材已从当前快照中移除。你可以返回设计库继续浏览真实案例。</p><a class="load-button" href="#library">返回设计库</a></div></section></main>`}
@@ -1797,11 +1814,12 @@ route();
     (root||document).querySelectorAll('.material-card,.canvas-card').forEach(function(card){
       if(card.querySelector(':scope > .fc-quick'))return;
       var entry=entryFromCard(card);if(!entry)return;
-      var external=entry.preview||entry.originalUrl||entry.page||'';
+      var direct=directSiteURL(entry);
+      var external=direct||entry.page||entry.originalUrl||'';
       if(!external)return;
       var box=document.createElement('div');box.className='fc-quick';
       box.innerHTML='<a class="fc-quick-detail" href="#item/'+encodeURIComponent(entry.id)+'" title="查看案例详情">详细页</a>'
-        +'<a class="fc-quick-external" href="'+esc(external)+'" target="_blank" rel="noopener noreferrer" title="在新标签页打开原始视觉页面">直接预览 ↗</a>';
+        +'<a class="fc-quick-external" href="'+esc(external)+'" target="_blank" rel="noopener noreferrer" title="在新标签页打开原始视觉页面">'+(direct?'直接预览 ↗':'来源详情 ↗')+'</a>';
       // 快捷区不能触发画布拖拽或主链接点击
       box.addEventListener('pointerdown',function(e){e.stopPropagation()});
       box.addEventListener('click',function(e){e.stopPropagation()});
