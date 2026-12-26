@@ -4387,5 +4387,35 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
 })();
 </script><!--/form-anye-brand-v7-->
 
+
+<style id="form-card-actions-v9">
+/* 卡片操作：收藏只在右上；详情/预览在图片中央组成一组 */
+.material-card .fc-quick,
+.canvas-card .fc-quick{
+  position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:16px;opacity:0;transform:none;pointer-events:none;transition:opacity .16s ease;
+}
+.material-card:hover .fc-quick,.material-card:focus-within .fc-quick,
+.canvas-card:hover .fc-quick,.canvas-card:focus-within .fc-quick{opacity:1;transform:none;pointer-events:auto}
+.material-card .fc-quick-detail,
+.material-card .fc-quick-external,
+.canvas-card .fc-quick-detail,
+.canvas-card .fc-quick-external{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-width:96px;min-height:40px!important;height:40px!important;padding:0 16px!important;
+  border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;
+  background:rgba(18,22,17,.88)!important;color:#fff!important;
+  font:12px/1 "Space Grotesk","Microsoft YaHei",sans-serif!important;
+  text-decoration:none;white-space:nowrap;backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.material-card .fc-quick-external,.canvas-card .fc-quick-external{background:#eef2e7!important;color:#1b2018!important;border-color:transparent!important}
+.material-card .favorite-button,.canvas-card .favorite-button{z-index:10;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important}
+@media(hover:none),(max-width:760px){
+  .material-card .fc-quick,.canvas-card .fc-quick{opacity:1;pointer-events:auto;inset:auto 0 12px;top:auto;padding:0 12px}
+  .material-card .fc-quick-detail,.material-card .fc-quick-external,.canvas-card .fc-quick-detail,.canvas-card .fc-quick-external{min-height:44px!important;height:44px!important;flex:1;max-width:150px}
+}
+</style>
+
 </body>
 </html>
