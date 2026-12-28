@@ -1501,7 +1501,7 @@ function refreshFontResults(){const root=document.querySelector('.font-results')
 function refreshTypographyLab(){const root=document.querySelector('.type-lab');if(root){root.outerHTML=typographyLabHTML();loadFontsInDOM();queueGuideLayout()}}
 function collectionEntries(id){return orderEntries(ALL_ENTRIES.filter(entry=>{if(entry.collections?.includes(id))return true;if(entry.source!=='Kombai Gallery')return false;if(id==='layout')return LAYOUT_CATS.has(entry.cat);if(id==='components')return COMPONENT_CATS.has(entry.cat);if(id==='typography')return TYPOGRAPHY_CATS.has(entry.cat);if(id==='colors')return entry.cat==='dark-mode';return false}))}
 function collectionTags(id,entries){const counts=new Map();entries.forEach(entry=>[...entry.tags,entry.category].forEach(tag=>counts.set(tag,(counts.get(tag)||0)+1)));const preferred=[...(COLLECTION_PREFERRED[id]||[])];if(id==='layout')preferred.push(...['bento-grid','multi-column-layout','grid-list','hero','side-navigation','navbar','footer','card','carousel'].map(sceneName));if(id==='components')preferred.push(...['button','forms','card','dialog','tabs','accordion','table','search-bar','toast-notification','skeleton-loader','scroll-deck','marquee','parallax-effect'].map(sceneName));if(id==='typography')preferred.push(...['blog-post','magazine-pages','manifesto','rich-text-editor'].map(sceneName));if(id==='colors')preferred.push(sceneName('dark-mode'));const labels=[...new Set(preferred)].filter(tag=>counts.has(tag));const rest=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(([tag])=>tag).filter(tag=>!labels.includes(tag)&&!['真实网站','完整页面','组件','交互动效'].includes(tag));return[...labels,...rest].slice(0,16)}
-function caseCardHTML(entry,id){return`<article class="case-card"><a class="case-shot" href="#item/${encodeURIComponent(entry.id)}" aria-label="查看 ${esc(entry.title)} 设计详情"><img src="${esc(entry.thumb)}" alt="${esc(entry.title)} 真实设计截图" loading="lazy" decoding="async"><span class="case-source">${esc(shortSource(entry.source))}</span></a><div class="case-info"><div class="case-title-row"><a class="case-title" href="#item/${encodeURIComponent(entry.id)}">${esc(entry.title)}</a><span class="case-tag">${esc(entry.category)}</span></div><div class="case-card-actions">${favoriteButtonHTML(entry,'case-action')}<button data-case-copy="${esc(entry.id)}">复制给 Agent</button><a href="#item/${encodeURIComponent(entry.id)}">设计拆解</a><a href="${esc(entry.originalUrl||entry.page)}" target="_blank" rel="noopener noreferrer">原站 ↗</a></div></div></article>`}
+function caseCardHTML(entry,id){return`<article class="case-card"><div class="case-shot-wrap"><a class="case-shot" href="#item/${encodeURIComponent(entry.id)}" aria-label="查看 ${esc(entry.title)} 设计详情"><img src="${esc(entry.thumb)}" alt="${esc(entry.title)} 真实设计截图" loading="lazy" decoding="async"><span class="case-source">${esc(shortSource(entry.source))}</span></a>${favoriteButtonHTML(entry,'case')}</div><div class="case-info"><div class="case-title-row"><a class="case-title" href="#item/${encodeURIComponent(entry.id)}">${esc(entry.title)}</a><span class="case-tag">${esc(entry.category)}</span></div><div class="case-card-actions"><button data-case-copy="${esc(entry.id)}">复制给 Agent</button><a href="#item/${encodeURIComponent(entry.id)}">设计拆解</a><a href="${esc(entry.originalUrl||entry.page)}" target="_blank" rel="noopener noreferrer">原站 ↗</a></div></div></article>`}
 const COLLECTION_TAG_META={
   Dark:['深色','DARK','#151515'],Colorful:['多彩','COLORFUL','linear-gradient(135deg,#ef5b4c 0 25%,#f2c84b 25% 50%,#4b8def 50% 75%,#74b78a 75%)'],
   Blue:['蓝色','BLUE','#3b82f6'],Green:['绿色','GREEN','#42a579'],Red:['红色','RED','#df554d'],Purple:['紫色','PURPLE','#8a63d2'],
@@ -1838,14 +1838,15 @@ route();
     var source=document.querySelector('.browse-filter .browse-list');
     if(!source)return;
     var bar=document.createElement('div');bar.className='fc-quickbar';
-    var filter=document.createElement('button');filter.className='fc-filter-button';filter.type='button';
-    filter.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>全部筛选</span>';
+    var filter=document.createElement('button');filter.className='fc-filter-button';filter.type='button';filter.setAttribute('aria-label','打开全部分类索引 / Browse all categories');
+    filter.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>分类索引 <em>Index</em></span>';
     filter.addEventListener('click',function(){if(window.matchMedia('(max-width:760px)').matches)document.body.classList.add('sidebar-open');else document.body.classList.remove('nav-collapsed')});
     bar.appendChild(filter);
     var div=document.createElement('span');div.className='fc-quick-divider';bar.appendChild(div);
     var scroll=document.createElement('div');scroll.className='fc-quick-scroll';
     [...source.querySelectorAll('[data-browse]')].forEach(function(btn){
       var b=btn.cloneNode(true);b.classList.add('fc-quick-item');b.type='button';
+      var topic=b.dataset.browse==='all'?{zh:'全部设计',en:'Explore All'}:browseTopic(b.dataset.browse);if(topic)b.setAttribute('aria-label',topic.zh+' / '+topic.en);
       b.querySelector('.browse-en')?.remove();b.querySelector('.browse-count')?.remove();
       scroll.appendChild(b);
     });
@@ -1919,7 +1920,7 @@ route();
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('sidebar-open')});
   /* 卡片快捷动作：从主链接反查 entry，避免改 2 万条数据的渲染模板 */
   function entryFromCard(card){
-    var a=card.querySelector('.card-link,.canvas-card-link');
+    var a=card.querySelector('.card-link,.canvas-card-link,.case-shot');
     if(!a)return null;
     var href=a.getAttribute('href')||'',id='';
     try{id=decodeURIComponent(href.replace(/^#item\//,''))}catch(e){return null}
@@ -1927,8 +1928,8 @@ route();
   }
   function installQuickActions(root){
     if(typeof getEntryById!=='function')return;
-    (root||document).querySelectorAll('.material-card,.canvas-card').forEach(function(card){
-      if(card.querySelector(':scope > .fc-quick'))return;
+    (root||document).querySelectorAll('.material-card,.canvas-card,.case-card').forEach(function(card){
+      if(card.querySelector('.fc-quick'))return;
       var entry=entryFromCard(card);if(!entry)return;
       var direct=directSiteURL(entry);
       var external=direct||entry.page||entry.originalUrl||'';
@@ -1939,15 +1940,16 @@ route();
       // 快捷区不能触发画布拖拽或主链接点击
       box.addEventListener('pointerdown',function(e){e.stopPropagation()});
       box.addEventListener('click',function(e){e.stopPropagation()});
-      card.appendChild(box);
+      var host=card.classList.contains('case-card')?card.querySelector('.case-shot-wrap'):(card.querySelector('.card-media')||card);
+      host.appendChild(box);
     });
   }
   document.addEventListener('pointerover',function(e){
-    var card=e.target.closest&&e.target.closest('.material-card,.canvas-card');
+    var card=e.target.closest&&e.target.closest('.material-card,.canvas-card,.case-card');
     if(card)installQuickActions(card);
   });
   document.addEventListener('focusin',function(e){
-    var card=e.target.closest&&e.target.closest('.material-card,.canvas-card');
+    var card=e.target.closest&&e.target.closest('.material-card,.canvas-card,.case-card');
     if(card)installQuickActions(card);
   });
 
@@ -4525,16 +4527,20 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
 <style id="form-card-actions-v9">
 /* 卡片操作：收藏只在右上；详情/预览在图片中央组成一组 */
 .material-card .fc-quick,
-.canvas-card .fc-quick{
+.canvas-card .fc-quick,
+.case-card .fc-quick{
   position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:8px;
   padding:16px;opacity:0;transform:none;pointer-events:none;transition:opacity .16s ease;
 }
 .material-card:hover .fc-quick,.material-card:focus-within .fc-quick,
-.canvas-card:hover .fc-quick,.canvas-card:focus-within .fc-quick{opacity:1;transform:none;pointer-events:auto}
+.canvas-card:hover .fc-quick,.canvas-card:focus-within .fc-quick,
+.case-card:hover .fc-quick,.case-card:focus-within .fc-quick{opacity:1;transform:none;pointer-events:auto}
 .material-card .fc-quick-detail,
 .material-card .fc-quick-external,
 .canvas-card .fc-quick-detail,
-.canvas-card .fc-quick-external{
+.canvas-card .fc-quick-external,
+.case-card .fc-quick-detail,
+.case-card .fc-quick-external{
   display:inline-flex!important;align-items:center;justify-content:center;
   min-width:96px;min-height:40px!important;height:40px!important;padding:0 16px!important;
   border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;
@@ -4543,11 +4549,13 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
   text-decoration:none;white-space:nowrap;backdrop-filter:blur(10px);
   box-shadow:0 8px 24px rgba(0,0,0,.18);
 }
-.material-card .fc-quick-external,.canvas-card .fc-quick-external{background:#eef2e7!important;color:#1b2018!important;border-color:transparent!important}
-.material-card .favorite-button,.canvas-card .favorite-button{z-index:10;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important}
+.material-card .fc-quick-external,.canvas-card .fc-quick-external,.case-card .fc-quick-external{background:#eef2e7!important;color:#1b2018!important;border-color:transparent!important}
+.material-card .favorite-button,.canvas-card .favorite-button,.case-shot-wrap .favorite-button{z-index:10;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important}
+.case-shot-wrap{position:relative}
+.case-card .case-source{z-index:2}
 @media(hover:none),(max-width:760px){
-  .material-card .fc-quick,.canvas-card .fc-quick{opacity:1;pointer-events:auto;inset:auto 0 12px;top:auto;padding:0 12px}
-  .material-card .fc-quick-detail,.material-card .fc-quick-external,.canvas-card .fc-quick-detail,.canvas-card .fc-quick-external{min-height:44px!important;height:44px!important;flex:1;max-width:150px}
+  .material-card .fc-quick,.canvas-card .fc-quick,.case-card .fc-quick{opacity:1;pointer-events:auto;inset:auto 0 12px;top:auto;padding:0 12px}
+  .material-card .fc-quick-detail,.material-card .fc-quick-external,.canvas-card .fc-quick-detail,.canvas-card .fc-quick-external,.case-card .fc-quick-detail,.case-card .fc-quick-external{min-height:44px!important;height:44px!important;flex:1;max-width:150px}
 }
 </style>
 
@@ -4608,6 +4616,13 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
 .browse-item:focus-visible,.browse-all-button:focus-visible{outline:2px solid var(--f-accent);outline-offset:2px}
 .fc-facet-trigger{display:none!important}
 .fc-quickbar .fc-filter-button span{display:inline!important}
+.fc-quickbar .fc-filter-button em{margin-left:4px;font-style:normal;font-size:9px;letter-spacing:.03em;opacity:.62}
+.fc-quickbar .fc-quick-item[aria-pressed="true"],
+.fc-quickbar .fc-quick-item.is-active{color:var(--f-accent-text)!important}
+.fc-quickbar .fc-quick-item[aria-pressed="true"] .browse-zh,
+.fc-quickbar .fc-quick-item[aria-pressed="true"] .browse-icon,
+.fc-quickbar .fc-quick-item.is-active .browse-zh,
+.fc-quickbar .fc-quick-item.is-active .browse-icon{color:var(--f-accent-text)!important;opacity:1}
 .fc-quickbar .fc-quick-item{display:inline-flex!important;width:auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important}
 .fc-quickbar .fc-quick-item .browse-icon{width:14px!important;height:14px!important;flex:0 0 14px}
 .fc-quickbar .fc-quick-item .browse-copy{display:block!important;flex:0 0 auto}
@@ -4731,6 +4746,15 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
     const item=e.target.closest&&e.target.closest('.browse-item[data-browse]');
     if(item){e.preventDefault();e.stopImmediatePropagation();choose(item.dataset.browse)}
   },true);
+  // 宽屏也可能放不下快捷分类：鼠标在分类条上时，纵向滚轮转为横向移动，不截断右侧入口。
+  document.addEventListener('wheel',function(e){
+    const sc=e.target.closest&&e.target.closest('.fc-quick-scroll');
+    if(!sc||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    const max=sc.scrollWidth-sc.clientWidth;if(max<=2)return;
+    const next=sc.scrollLeft+e.deltaY;
+    if((e.deltaY>0&&sc.scrollLeft>=max-1)||(e.deltaY<0&&sc.scrollLeft<=0))return;
+    e.preventDefault();sc.scrollLeft=Math.max(0,Math.min(max,next));
+  },{passive:false});
   // 首屏由旧脚本渲染，补丁接入后同步一次，确保高亮和数量一致。
   if(document.getElementById('sidebar'))renderLibrary();
 })();
