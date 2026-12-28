@@ -4757,8 +4757,8 @@ html[data-theme="dark"] .mk-stage:not(.is-dark) [style*="background:#242e20"] {
     if((e.deltaY>0&&sc.scrollLeft>=max-1)||(e.deltaY<0&&sc.scrollLeft<=0))return;
     e.preventDefault();sc.scrollLeft=Math.max(0,Math.min(max,next));
   },{passive:false});
-  // 首屏由旧脚本渲染，补丁接入后同步一次，确保高亮和数量一致。
-  if(document.getElementById('sidebar'))renderLibrary();
+  // 只在案例库网格/画布中同步首屏；详情、指南、收藏也有侧栏，不能被强制改写成列表。
+  if(document.getElementById('results'))renderLibrary();
 })();
 </script>
 <style id="form-detail-contrast-fix">
