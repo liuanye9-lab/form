@@ -4,7 +4,7 @@
 
 ## 仓库是什么
 
-FORM（`form.lay28.top`）是一个**单文件 HTML** 的设计案例库站点：20,774 条真实网页案例（含 26 条 FORM 精选）+ 设计指南 + 一个面向 AI 的设计知识库（CLI / MCP / Skill）。
+FORM（`form.lay28.top`）是一个**单文件 HTML** 的设计案例库站点：20,796 条案例（Kombai 13,560 条、外部网站 7,188 条、FORM 精选 48 条，其中 21 条带源码仓库的开源项目官网）+ 设计指南 + 一个面向 AI 的设计知识库（CLI / MCP / Skill）。
 
 ```
 site/index.html          ← 整个站点（约 6 MB，2,057 行）。线上就是这一个文件。
@@ -18,7 +18,7 @@ scripts/deploy.sh        ← 一键部署（需 SSH 密钥）
 
 文件只有 2,057 行，但**第 804 行是 3.78 MB 的数据**：`const EXTERNAL_DESIGNS={...}`（7,188 条 Land-book / Httpster / One Page Love / WDI 案例）。Kombai 的 13,560 条在另一处常量里。**不要用会整行读取的工具去读第 804 行**，会撑爆上下文；改样式/逻辑时只读其它行。
 
-FORM 精选不要直接手改 HTML：编辑 `data/curated-sites.json`，把 1440px 宽的 WebP 放到 `site/assets/curated/<key去掉curated->.webp`，再运行 `python scripts/sync_curated.py`。脚本只替换独立的 `CURATED_DESIGNS` 块并做少量幂等接线，不重写外部大数据。部署时必须连同 `site/assets/` 上传。
+FORM 精选不要直接手改 HTML：历史条目编辑 `data/curated-sites.json`，新批次放在 `data/curated-sites.d/*.json`。把 1440px 宽的 WebP 放到 `site/assets/curated/<key去掉curated->.webp`，再运行 `python scripts/sync_curated.py`。脚本会合并主文件与批次文件，只替换独立的 `CURATED_DESIGNS` 块并做少量幂等接线，不重写外部大数据。开源条目可写 `repository`、`license`；虚构演示合集必须写 `reference_type:"fictional-demo-gallery"` 并在 summary 明确“不是真实企业官网”。部署时必须连同 `site/assets/` 上传。
 
 脚本分层（按出现顺序，后者覆盖前者）：
 

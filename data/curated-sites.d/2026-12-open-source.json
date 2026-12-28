@@ -1,0 +1,519 @@
+[
+  {
+    "key": "curated-meilisearch",
+    "title": "Meilisearch",
+    "url": "https://www.meilisearch.com/",
+    "category": "搜索基础设施 · 紫色 playground",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Dark",
+      "Gradients",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "开发者工具"
+    ],
+    "summary": "紫色空间中的真实搜索框和结果列表直接展示产品能力，而不是只讲检索概念；适合学习开发者工具如何把可试用 demo 放进首屏。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/meilisearch/meilisearch",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-appwrite",
+    "title": "Appwrite",
+    "url": "https://appwrite.io/",
+    "category": "开发平台 · 深色控制台",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Dark",
+      "Futuristic",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "开发者工具"
+    ],
+    "summary": "近黑背景、粉色行动色与控制台界面形成清晰的产品层级；适合学习 BaaS 官网如何同时承载云服务、后端能力和开发者入口。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/appwrite/appwrite",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "key": "curated-cal",
+    "title": "Cal.com",
+    "url": "https://cal.com/",
+    "category": "日程预约 · 黑白文字节奏",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Typography",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "效率工具"
+    ],
+    "summary": "粗黑标题中嵌入小幅图像，让“找到时间会面”这件事变得具体；适合学习用文字节奏和少量图片打破 SaaS 首屏的模板感。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/calcom/cal.diy",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-dub",
+    "title": "Dub",
+    "url": "https://dub.co/",
+    "category": "链接归因 · 浅色产品工作台",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "数据后台"
+    ],
+    "summary": "大标题、短说明和大面积数据面板组成清楚的解释顺序；适合学习链接与归因类产品如何用真实界面承载复杂指标。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/dubinc/dub.link",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-documenso",
+    "title": "Documenso",
+    "url": "https://documenso.com/",
+    "category": "电子签名 · 清新绿白界面",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "开发者工具"
+    ],
+    "summary": "绿白配色、左侧价值主张和右侧签署界面，把合同签署流程讲得轻量可信；适合学习开源商业产品的透明定位与产品证据。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/documenso/documenso",
+    "license": "AGPL-3.0"
+  },
+  {
+    "key": "curated-affine",
+    "title": "AFFiNE",
+    "url": "https://affine.pro/",
+    "category": "知识工作区 · 浅色简洁产品页",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "效率工具"
+    ],
+    "summary": "居中的标题直接说明文档、白板与规划的关系，下方用统一工作区承接；适合学习多功能协作产品如何避免首屏信息堆叠。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/toeverything/AFFiNE",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-plane",
+    "title": "Plane",
+    "url": "https://plane.so/",
+    "category": "项目管理 · 浅色界面叙事",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "数据后台"
+    ],
+    "summary": "克制的浅色背景把注意力让给项目、工作项和知识内容；适合学习项目管理软件如何展示高密度界面而不制造视觉噪声。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/makeplane/plane",
+    "license": "AGPL-3.0"
+  },
+  {
+    "key": "curated-twenty",
+    "title": "Twenty",
+    "url": "https://twenty.com/",
+    "category": "开源 CRM · 蓝色线稿与数据表",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Editorial",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "数据后台"
+    ],
+    "summary": "两侧蓝色线稿打破白底，中央 CRM 表格提供真实业务上下文；适合学习 CRM 官网如何在数据密度、品牌识别和留白之间取舍。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/twentyhq/twenty",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-trigger",
+    "title": "Trigger.dev",
+    "url": "https://trigger.dev/",
+    "category": "AI 工作流 · 深色荧光绿",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Dark",
+      "Futuristic",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "AI 工具",
+      "开发者工具"
+    ],
+    "summary": "深色背景、荧光绿操作和代码/任务界面突出长时间运行的技术产品属性；适合学习开发者工具如何用单一高饱和色建立行动层级。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/triggerdotdev/trigger.dev",
+    "license": "Apache-2.0"
+  },
+  {
+    "key": "curated-payload",
+    "title": "Payload",
+    "url": "https://payloadcms.com/",
+    "category": "内容框架 · 深色开发者界面",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Dark",
+      "Product-first",
+      "Futuristic"
+    ],
+    "scenes": [
+      "落地页",
+      "数据后台",
+      "开发者工具"
+    ],
+    "summary": "左侧短标题与右侧代码、内容编辑界面并置，清楚连接开发者和内容团队；适合学习内容基础设施的双受众表达。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/payloadcms/payload",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-ghost",
+    "title": "Ghost",
+    "url": "https://ghost.org/",
+    "category": "内容出版 · 深色编辑器预览",
+    "groups": [
+      "task-website",
+      "task-tool",
+      "task-content"
+    ],
+    "styles": [
+      "Dark",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "博客",
+      "杂志"
+    ],
+    "summary": "大标题下方直接展示出版后台和增长数据，让内容创作与经营结果同时可见；适合学习博客、Newsletter 与媒体产品的首屏结构。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/TryGhost/Ghost",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-posthog",
+    "title": "PostHog",
+    "url": "https://posthog.com/",
+    "category": "产品分析 · 浅绿色品牌控制台",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Colorful",
+      "Playful",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "数据后台"
+    ],
+    "summary": "浅绿背景、产品弹窗和多模块界面保留鲜明的品牌个性；适合学习分析类 B 端产品如何摆脱冰冷的企业模板，同时不牺牲信息清晰度。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/PostHog/posthog",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-umami",
+    "title": "Umami",
+    "url": "https://umami.is/",
+    "category": "网站分析 · 极简白底仪表盘",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "数据后台"
+    ],
+    "summary": "黑色粗标题、单一行动按钮和干净的图表界面组成低干扰首屏；适合学习隐私友好型分析工具如何用更少视觉元素传达简单易用。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/umami-software/umami",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-infisical",
+    "title": "Infisical",
+    "url": "https://infisical.com/",
+    "category": "密钥管理 · 黄色重点与安全控制台",
+    "groups": [
+      "task-website",
+      "task-dashboard",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "数据后台",
+      "开发者工具"
+    ],
+    "summary": "黄色标记只强调关键开发者和 Agent 场景，右侧密钥与权限界面说明产品用途；适合学习安全基础设施如何避免过度使用暗色和威慑性视觉。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/Infisical/infisical",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-cap",
+    "title": "Cap",
+    "url": "https://cap.so/",
+    "category": "录屏工具 · 柔和天空产品演示",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "效率工具"
+    ],
+    "summary": "天空渐变、衬线斜体和大幅录屏窗口让开源录屏工具显得轻松；适合学习创作工具如何用柔和背景与真实演示降低下载决策成本。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/CapSoftware/Cap",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-gitbutler",
+    "title": "GitButler",
+    "url": "https://gitbutler.com/",
+    "category": "Git 客户端 · 暖白编辑排版",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Editorial",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "开发者工具"
+    ],
+    "summary": "暖白纸张感、衬线标题和命令行界面形成不同于传统开发工具的气质；适合学习技术产品如何通过字体和留白建立亲和力。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/gitbutlerapp/gitbutler",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-void",
+    "title": "Void",
+    "url": "https://voideditor.com/",
+    "category": "AI IDE · 黑色空间与金属几何",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Dark",
+      "Futuristic",
+      "Experimental"
+    ],
+    "scenes": [
+      "落地页",
+      "AI 工具",
+      "开发者工具"
+    ],
+    "summary": "黑色空间、细碎星光和金属几何体把 AI 编程环境塑造成独立产品；适合学习深色科技官网如何用一个主视觉建立记忆点。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/voideditor/void",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-excalidraw",
+    "title": "Excalidraw",
+    "url": "https://excalidraw.com/",
+    "category": "手绘白板 · 极简画布",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Hand-drawn",
+      "Product-first"
+    ],
+    "scenes": [
+      "应用",
+      "效率工具"
+    ],
+    "summary": "进入网站就是可操作的白板，手绘语言和少量提示让工具本身成为首屏；适合学习“产品即官网”的低门槛演示方式。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/excalidraw/excalidraw",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-slidev",
+    "title": "Slidev",
+    "url": "https://sli.dev/",
+    "category": "开发者演示 · 浅色幻灯片窗口",
+    "groups": [
+      "task-website",
+      "task-tool",
+      "task-content"
+    ],
+    "styles": [
+      "Minimal",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "演示文稿",
+      "开发者工具"
+    ],
+    "summary": "用幻灯片窗口和代码感标题直接说明“为开发者制作演示”；适合学习开源工具如何用产品本身的形态替代复杂隐喻。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/slidevjs/slidev",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-magicui",
+    "title": "Magic UI",
+    "url": "https://magicui.design/",
+    "category": "动效组件库 · 居中标题与组件橱窗",
+    "groups": [
+      "task-website",
+      "task-system",
+      "task-tool"
+    ],
+    "styles": [
+      "Minimal",
+      "Experimental",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "组件库",
+      "开发者工具"
+    ],
+    "summary": "居中的明确主张、细腻光效和下方组件橱窗，让开发者先看到可复用的视觉结果；适合学习组件库如何同时展示代码效率和设计质量。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/magicuidesign/magicui",
+    "license": "MIT"
+  },
+  {
+    "key": "curated-activepieces",
+    "title": "Activepieces",
+    "url": "https://www.activepieces.com/",
+    "category": "AI 自动化 · 蓝天白云与工作流",
+    "groups": [
+      "task-website",
+      "task-tool"
+    ],
+    "styles": [
+      "Colorful",
+      "Playful",
+      "Product-first"
+    ],
+    "scenes": [
+      "落地页",
+      "AI 工具",
+      "效率工具"
+    ],
+    "summary": "明亮天空和卡通化视觉削弱自动化平台的复杂感，下方工作流界面给出具体用途；适合学习 AI 与流程工具如何保持亲和、清晰。",
+    "published_at": "2026-12-28",
+    "repository": "https://github.com/activepieces/activepieces",
+    "license": "多许可证 / 以仓库 LICENSE 为准"
+  },
+  {
+    "key": "curated-raresites",
+    "title": "RareSites",
+    "url": "https://www.raresites.app/",
+    "category": "交互灵感库 · 视频拆解与实现提示词",
+    "groups": [
+      "task-website",
+      "task-content",
+      "task-system"
+    ],
+    "styles": [
+      "Dark",
+      "Bold",
+      "Experimental"
+    ],
+    "scenes": [
+      "灵感库",
+      "交互动效",
+      "组件库"
+    ],
+    "summary": "注意：这里收录的是 RareSites 自制的虚构品牌演示，不是真实企业官网。适合研究玻璃折射、3D、滚动叙事和卡片交互；站内提供视频、效果教程与实现提示词，不应把虚构文案当成真实产品信息。",
+    "published_at": "2026-12-28",
+    "reference_type": "fictional-demo-gallery"
+  }
+]

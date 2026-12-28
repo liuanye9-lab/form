@@ -10,6 +10,9 @@ parser.add_argument('--html', type=Path, default=ROOT / 'site/index.html')
 parser.add_argument('--data', type=Path, default=ROOT / 'data/curated-sites.json')
 args = parser.parse_args()
 rows = json.loads(args.data.read_text(encoding='utf-8'))
+# 新增批次放 d/，避免每次改写包含大量历史策展文案的主 JSON。
+for batch in sorted((args.data.parent / 'curated-sites.d').glob('*.json')):
+    rows.extend(json.loads(batch.read_text(encoding='utf-8')))
 items = []
 seen = set()
 for row in rows:
@@ -17,6 +20,9 @@ for row in rows:
     if key in seen:
         raise SystemExit(f'duplicate key: {key}')
     seen.add(key)
+    tags = [row['category'], *row['styles'], *row['scenes']]
+    if row.get('repository'):
+        tags.extend(['开源', 'Open Source'])
     items.append({
         'key': key,
         'source': 'FORM 精选',
@@ -24,11 +30,14 @@ for row in rows:
         'url': row['url'],
         'original_url': row['url'],
         'image': f"assets/curated/{key.removeprefix('curated-')}.webp",
-        'published_at': '2026-12-26',
+        'published_at': row.get('published_at', '2026-12-26'),
         'category': row['category'],
         'groups': row['groups'],
-        'tags': [row['category'], *row['styles'], *row['scenes']],
+        'tags': tags,
         'summary': row['summary'],
+        'repository': row.get('repository', ''),
+        'license': row.get('license', ''),
+        'reference_type': row.get('reference_type', ''),
         'source_refs': ['FORM 精选'],
         'collections': [],
         'curated': True,
@@ -56,8 +65,12 @@ def rep(old, new):
 
 rep("const EXTERNAL_ENTRIES=(EXTERNAL_DESIGNS?.items||[]).map(normalizeExternal);\nconst ALL_ENTRIES=[...KOMBAI_ENTRIES,...EXTERNAL_ENTRIES];",
     "const EXTERNAL_ENTRIES=(EXTERNAL_DESIGNS?.items||[]).map(normalizeExternal);\nconst CURATED_ENTRIES=(CURATED_DESIGNS||[]).map(normalizeExternal);\nconst ALL_ENTRIES=[...KOMBAI_ENTRIES,...EXTERNAL_ENTRIES,...CURATED_ENTRIES];")
-rep("entry.kindName,groupNames,...entry.tags].join(' ').toLowerCase()",
-    "entry.kindName,groupNames,entry.summary,...entry.tags].join(' ').toLowerCase()")
+search_old = "entry.kindName,groupNames,...entry.tags].join(' ').toLowerCase()"
+search_new = "entry.kindName,groupNames,entry.summary,entry.repository,entry.license,...entry.tags].join(' ').toLowerCase()"
+if search_old in s:
+    rep(search_old, search_new)
+else:
+    rep(search_new, search_new)
 rep("const SOURCES=['Kombai Gallery','Land-book','Httpster','One Page Love','Web Design Inspiration'];",
     "const SOURCES=['FORM 精选','Kombai Gallery','Land-book','Httpster','One Page Love','Web Design Inspiration'];")
 rep("const SOURCE_INFO={'Kombai Gallery':{short:'Kombai'}",
